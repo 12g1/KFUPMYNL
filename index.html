@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Update Timestamp: 2026-12-17 - Merged Platform with Separate Experiments Section (No Accounts) -->
+<!-- Update Timestamp: 2026-12-17 - Merged Platform with Separate Visual PhET-Style Experiments Section (No Accounts) -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -172,7 +172,7 @@ button { font: inherit; cursor: pointer; }
 .lab-controls label output { color: var(--accent); float: left; direction: ltr; }
 .lab-controls input[type=range] { width: 100%; accent-color: var(--accent); }
 .lab-controls select, .lab-controls input[type=number] { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
-.lab-stage { background: #060912; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.lab-stage { background: #060912; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; position: relative; }
 .lab-stage canvas { display: block; width: 100%; height: auto; }
 .lab-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
 .lab-out div { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
@@ -318,7 +318,7 @@ button { font: inherit; cursor: pointer; }
       <div class="card-item">
         <div class="card-icon-box">🔬</div>
         <h3>التجارب</h3>
-        <p>محاكيات تفاعلية لتجارب الفيزياء والكيمياء في مختلف المستويات.</p>
+        <p>محاكيات بصرية تفاعلية لتجارب الفيزياء والكيمياء.</p>
         <span class="card-action-link" onclick="showPage('lab')">افتح قسم التجارب ←</span>
       </div>
     </div>
@@ -515,11 +515,11 @@ button { font: inherit; cursor: pointer; }
     </div>
   </section>
 
-  <!-- 8. قسم التجارب المنفصل -->
+  <!-- 8. قسم التجارب المنفصل (محاكيات بصرية تفاعلية) -->
   <section id="lab" class="page-section">
     <div class="main-panel">
       <h2>🔬 قسم التجارب التفاعلية</h2>
-      <p style="color: var(--muted);">اختر التجربة، غيّر القيم والمؤشرات، وراقب النتائج والرسوم المتحركة مباشرة.</p>
+      <p style="color: var(--muted);">اختر التجربة، حرّك المؤشرات، وشاهد المحاكاة البصرية تتغير لحظياً.</p>
 
       <div class="lab-tabs">
         <button class="ctrl-btn active-tool" data-lab="proj">المقذوفات</button>
@@ -533,7 +533,7 @@ button { font: inherit; cursor: pointer; }
         <button class="ctrl-btn" data-lab="photo">التأثير الكهروضوئي</button>
         <button class="ctrl-btn" data-lab="flame">اختبار اللهب</button>
         <button class="ctrl-btn" data-lab="cond">التوصيل الكهربائي</button>
-        <button class="ctrl-btn" data-lab="melt">الانصهار (أيونيات/تساهميات)</button>
+        <button class="ctrl-btn" data-lab="melt">الانصهار</button>
         <button class="ctrl-btn" data-lab="limit">المادة المحددة</button>
         <button class="ctrl-btn" data-lab="rate">سرعة التفاعل</button>
         <button class="ctrl-btn" data-lab="mirror">المرايا الكروية</button>
@@ -621,11 +621,11 @@ button { font: inherit; cursor: pointer; }
             <label>الكتلة المولية M (g/mol)</label><input type="number" id="mlMM" value="18" step="any">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="mlC" width="760" height="250"></canvas></div>
             <div class="lab-out">
               <div><small>عدد المولات n</small><b id="mlN">-</b></div>
               <div><small>عدد الجسيمات N</small><b id="mlP">-</b></div>
             </div>
-            <p style="color:var(--muted)">n = m ÷ M ، N = n × 6.02×10²³ . جرّب الماء (18) أو ملح الطعام (58.5).</p>
           </div>
         </div>
       </div>
@@ -634,18 +634,18 @@ button { font: inherit; cursor: pointer; }
       <div class="lab-pane" id="lab-gas">
         <div class="lab-grid">
           <div class="lab-controls">
-            <label>عدد المولات n (mol)</label><input type="number" id="gsN" value="1" min="0.1" step="0.1">
+            <label>عدد المولات n (mol)</label><input type="number" id="gsN" value="1" min="0.1" max="5" step="0.1">
             <label>درجة الحرارة T (K) <output id="gsTo">300</output></label>
             <input type="range" id="gsT" min="100" max="1000" value="300">
             <label>الحجم V (L) <output id="gsVo">22.4</output></label>
-            <input type="range" id="gsV" min="1" max="100" value="22.4" step="0.5">
+            <input type="range" id="gsV" min="5" max="100" value="22.4" step="0.5">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="gsC" width="760" height="260"></canvas></div>
             <div class="lab-out">
               <div><small>الضغط P (atm)</small><b id="gsP">-</b></div>
               <div><small>الضغط P (kPa)</small><b id="gsPk">-</b></div>
             </div>
-            <p style="color:var(--muted)">PV = nRT ، حيث ثابت الغاز R = 0.0821 L·atm/(mol·K) = 8.314 kPa·L/(mol·K).</p>
           </div>
         </div>
       </div>
@@ -660,7 +660,7 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="hkX" min="0.05" max="1.5" step="0.05" value="0.4">
           </div>
           <div>
-            <div class="lab-stage"><canvas id="hkC" width="760" height="220"></canvas></div>
+            <div class="lab-stage"><canvas id="hkC" width="760" height="230"></canvas></div>
             <div class="lab-out">
               <div><small>قوة الاسترجاع F (N)</small><b id="hkF">-</b></div>
               <div><small>الطاقة المرونية PE (J)</small><b id="hkE">-</b></div>
@@ -679,12 +679,12 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="lnD" min="5" max="80" value="25">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="lnC" width="760" height="260"></canvas></div>
             <div class="lab-out">
               <div><small>بعد الصورة dᵢ (cm)</small><b id="lnDi">-</b></div>
               <div><small>التكبير m</small><b id="lnM">-</b></div>
               <div><small>نوع الصورة</small><b id="lnType" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">1/f = 1/d₀ + 1/dᵢ ، m = -dᵢ / d₀ . إذا كان dᵢ موجباً فالصورة حقيقية ومقلوبة.</p>
           </div>
         </div>
       </div>
@@ -699,11 +699,11 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="omR" min="1" max="100" value="6">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="omC" width="760" height="250"></canvas></div>
             <div class="lab-out">
               <div><small>شدة التيار I (A)</small><b id="omI">-</b></div>
               <div><small>القدرة P (W)</small><b id="omP">-</b></div>
             </div>
-            <p style="color:var(--muted)">I = V ÷ R ، P = V × I = I²R.</p>
           </div>
         </div>
       </div>
@@ -723,12 +723,12 @@ button { font: inherit; cursor: pointer; }
             </select>
           </div>
           <div>
+            <div class="lab-stage"><canvas id="phC" width="760" height="260"></canvas></div>
             <div class="lab-out">
               <div><small>طاقة الفوتون E (eV)</small><b id="phE">-</b></div>
               <div><small>الطاقة الحركية KE (eV)</small><b id="phK">-</b></div>
               <div><small>حالة الانبعاث</small><b id="phS" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">E = 1240 ÷ λ(nm) ، KE = E - Φ . ينبعث الإلكترون فقط إذا كانت E ≥ Φ.</p>
           </div>
         </div>
       </div>
@@ -769,6 +769,7 @@ button { font: inherit; cursor: pointer; }
             </select>
           </div>
           <div>
+            <div class="lab-stage"><canvas id="cdC" width="760" height="240"></canvas></div>
             <div class="lab-out">
               <div><small>حالة المصباح</small><b id="cdLamp" style="font-size:1.05rem">-</b></div>
               <div><small>التفسير</small><b id="cdWhy" style="font-size:0.95rem">-</b></div>
@@ -788,6 +789,7 @@ button { font: inherit; cursor: pointer; }
             </select>
           </div>
           <div>
+            <div class="lab-stage"><canvas id="mtC" width="760" height="230"></canvas></div>
             <div class="lab-out">
               <div><small>درجة الانصهار</small><b id="mtDeg" style="font-size:1.05rem">-</b></div>
               <div><small>قوة التجاذب</small><b id="mtBond" style="font-size:0.95rem">-</b></div>
@@ -800,15 +802,15 @@ button { font: inherit; cursor: pointer; }
       <div class="lab-pane" id="lab-limit">
         <div class="lab-grid">
           <div class="lab-controls">
-            <label>مولات المغنيسيوم Mg (mol)</label><input type="number" id="lmMg" value="2" min="0" step="0.5">
-            <label>مولات الحمض HCl (mol)</label><input type="number" id="lmHcl" value="3" min="0" step="0.5">
+            <label>مولات المغنيسيوم Mg (mol)</label><input type="number" id="lmMg" value="2" min="0" max="10" step="0.5">
+            <label>مولات الحمض HCl (mol)</label><input type="number" id="lmHcl" value="3" min="0" max="10" step="0.5">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="lmC" width="760" height="240"></canvas></div>
             <div class="lab-out">
               <div><small>المادة المحددة</small><b id="lmLim" style="font-size:1.05rem">-</b></div>
               <div><small>مولات H₂ الناتجة</small><b id="lmH2">-</b></div>
             </div>
-            <p style="color:var(--muted)">المعادلة الموزونة: Mg + 2HCl → MgCl₂ + H₂ . كل 1 mol من Mg يحتاج 2 mol من HCl.</p>
           </div>
         </div>
       </div>
@@ -823,11 +825,11 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="rtC" min="0.2" max="5.0" step="0.2" value="1.0">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="rtCnv" width="760" height="240"></canvas></div>
             <div class="lab-out">
               <div><small>مؤشر سرعة التفاعل</small><b id="rtVal">-</b></div>
               <div><small>الحالة</small><b id="rtDesc" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">زيادة درجة الحرارة والتركيز ترفع عدد التصادمات الفعالة فتزيد سرعة التفاعل.</p>
           </div>
         </div>
       </div>
@@ -847,6 +849,7 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="mrD" min="4" max="60" value="24">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="mrC" width="760" height="260"></canvas></div>
             <div class="lab-out">
               <div><small>موقع الصورة dᵢ (cm)</small><b id="mrDi">-</b></div>
               <div><small>التكبير m</small><b id="mrM">-</b></div>
@@ -864,11 +867,11 @@ button { font: inherit; cursor: pointer; }
             <label>الحجم V (cm³)</label><input type="number" id="dnV" value="10" min="0.1" step="0.5">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="dnC" width="760" height="240"></canvas></div>
             <div class="lab-out">
               <div><small>الكثافة ρ (g/cm³)</small><b id="dnR">-</b></div>
               <div><small>مقارنة بالماء (1.0)</small><b id="dnFloat" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">ρ = m ÷ V . الأجسام ذات الكثافة الأقل من 1 g/cm³ تطفو فوق الماء.</p>
           </div>
         </div>
       </div>
@@ -885,7 +888,7 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="rgB" min="0" max="255" value="0">
           </div>
           <div>
-            <div id="rgBox" style="height:170px;border-radius:18px;border:1px solid var(--border);background:#ffff00;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#111;">اللون الناتج</div>
+            <div class="lab-stage"><canvas id="rgC" width="760" height="230"></canvas></div>
             <div class="lab-out">
               <div><small>كود اللون</small><b id="rgHex">#FFFF00</b></div>
               <div><small>ملاحظة</small><b style="font-size:0.95rem">أحمر + أخضر = أصفر</b></div>
@@ -904,11 +907,11 @@ button { font: inherit; cursor: pointer; }
             <input type="range" id="emI" min="0" max="10" step="0.5" value="3">
           </div>
           <div>
+            <div class="lab-stage"><canvas id="emC" width="760" height="240"></canvas></div>
             <div class="lab-out">
               <div><small>قوة المجال المغناطيسي (نسبي)</small><b id="emStr">-</b></div>
               <div><small>حالة الجذب</small><b id="emState" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">زيادة عدد اللفات أو شدة التيار تزيد قوة المغناطيس الكهربائي.</p>
           </div>
         </div>
       </div>
@@ -933,11 +936,11 @@ button { font: inherit; cursor: pointer; }
             </select>
           </div>
           <div>
+            <div class="lab-stage"><canvas id="snC" width="760" height="250"></canvas></div>
             <div class="lab-out">
               <div><small>زاوية الانكسار θ₂ (°)</small><b id="snA2">-</b></div>
               <div><small>المسار</small><b id="snDir" style="font-size:1rem">-</b></div>
             </div>
-            <p style="color:var(--muted)">قانون سنل: n₁ sin(θ₁) = n₂ sin(θ₂).</p>
           </div>
         </div>
       </div>
@@ -1895,15 +1898,28 @@ makeDraggable('aiModal', 'aiHeader');
 makeDraggable('wbModal', 'wbHeader');
 
 /* ============================================================
-   قسم التجارب التفاعلية
+   قسم التجارب التفاعلية (محاكيات بصرية شاملة)
    ============================================================ */
+let activeLab = 'proj';
 document.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
+  activeLab = b.dataset.lab;
   document.querySelectorAll('[data-lab]').forEach(x => x.classList.toggle('active-tool', x === b));
-  document.querySelectorAll('.lab-pane').forEach(p => p.classList.toggle('show', p.id === 'lab-' + b.dataset.lab));
-  if (b.dataset.lab === 'atw') atwoodStart();
-  if (b.dataset.lab === 'fall') freeFall();
-  if (b.dataset.lab === 'hooke') hookeDraw();
-  if (b.dataset.lab === 'flame') flameDraw();
+  document.querySelectorAll('.lab-pane').forEach(p => p.classList.toggle('show', p.id === 'lab-' + activeLab));
+  if (activeLab === 'atw') atwoodStart();
+  if (activeLab === 'fall') freeFall();
+  if (activeLab === 'mol') mol();
+  if (activeLab === 'hooke') hookeDraw();
+  if (activeLab === 'lens') lensCalc();
+  if (activeLab === 'ohm') ohmCalc();
+  if (activeLab === 'flame') flameDraw();
+  if (activeLab === 'cond') condCalc();
+  if (activeLab === 'melt') meltCalc();
+  if (activeLab === 'limit') limitCalc();
+  if (activeLab === 'mirror') mirrorCalc();
+  if (activeLab === 'dens') densCalc();
+  if (activeLab === 'rgb') rgbCalc();
+  if (activeLab === 'emag') emagCalc();
+  if (activeLab === 'snell') snellCalc();
 });
 
 /* ---- 1. المقذوفات ---- */
@@ -2007,11 +2023,13 @@ document.getElementById('flGo').onclick = freeFall;
 document.getElementById('flH').oninput = e => { document.getElementById('flHo').textContent = e.target.value; freeFall(); };
 document.getElementById('flG').onchange = freeFall;
 
-/* ---- 4. المولات ---- */
+/* ---- 4. المولات (محاكاة بصرية للدورق والجسيمات) ---- */
+const mlC = document.getElementById('mlC'), mlx = mlC.getContext('2d');
 function mol() {
   const m = +document.getElementById('mlM').value;
   const M = +document.getElementById('mlMM').value;
-  if (!(M > 0)) {
+  mlx.clearRect(0, 0, mlC.width, mlC.height);
+  if (!(M > 0) || !(m >= 0)) {
     document.getElementById('mlN').textContent = '-';
     document.getElementById('mlP').textContent = '-';
     return;
@@ -2019,54 +2037,140 @@ function mol() {
   const n = m / M;
   document.getElementById('mlN').textContent = +n.toPrecision(4);
   document.getElementById('mlP').textContent = (n * 6.02e23).toExponential(3);
+
+  const bx = 260, by = 35, bw = 240, bh = 180;
+  const fillRatio = Math.min(n / 5, 1);
+  const fillH = Math.max(12, fillRatio * (bh - 20));
+  mlx.strokeStyle = '#9aa3b8'; mlx.lineWidth = 3;
+  mlx.strokeRect(bx, by, bw, bh);
+  mlx.fillStyle = 'rgba(111, 216, 201, 0.22)';
+  mlx.fillRect(bx + 2, by + bh - fillH, bw - 4, fillH - 2);
+
+  const dots = Math.min(Math.max(Math.round(n * 18), n > 0 ? 4 : 0), 120);
+  for (let i = 0; i < dots; i++) {
+    const px = bx + 16 + ((i * 37) % (bw - 32));
+    const py = by + bh - fillH + 10 + ((i * 23) % Math.max(10, fillH - 18));
+    mlx.fillStyle = i % 2 === 0 ? '#f3dca3' : '#6fd8c9';
+    mlx.beginPath(); mlx.arc(px, py, 4.5, 0, Math.PI * 2); mlx.fill();
+  }
+  mlx.fillStyle = '#f4efe4'; mlx.font = '700 14px Cairo, sans-serif'; mlx.textAlign = 'center';
+  mlx.fillText(`n = ${+n.toPrecision(3)} mol  |  جسيمات مرئية تمثيلية`, mlC.width / 2, 238);
 }
 ['mlM', 'mlMM'].forEach(id => document.getElementById(id).oninput = mol);
 mol();
 
-/* ---- 5. الغاز المثالي ---- */
-function gasCalc() {
-  const n = +document.getElementById('gsN').value;
+/* ---- 5. الغاز المثالي (مكبس متحرك + حركة جزيئات حسب الحرارة والحجم) ---- */
+const gsC = document.getElementById('gsC'), gsx = gsC.getContext('2d');
+const gasParticles = Array.from({length: 32}, (_, i) => ({
+  rx: (i * 0.17) % 1, ry: (i * 0.31) % 1,
+  vx: (i % 2 === 0 ? 1 : -1) * (0.7 + (i % 5) * 0.2),
+  vy: (i % 3 === 0 ? -1 : 1) * (0.6 + (i % 4) * 0.25)
+}));
+(function gasLoop() {
+  const n = Math.max(+document.getElementById('gsN').value || 1, 0.1);
   const T = +document.getElementById('gsT').value;
-  const V = Math.max(+document.getElementById('gsV').value, 0.1);
+  const V = Math.max(+document.getElementById('gsV').value, 5);
   document.getElementById('gsTo').textContent = T;
   document.getElementById('gsVo').textContent = V;
   const P = (n * 0.0821 * T) / V;
   document.getElementById('gsP').textContent = P.toFixed(2);
   document.getElementById('gsPk').textContent = (P * 101.325).toFixed(1);
-}
-['gsN', 'gsT', 'gsV'].forEach(id => document.getElementById(id).oninput = gasCalc);
-gasCalc();
 
-/* ---- 6. قانون هوك والنابض ---- */
+  if (activeLab === 'gas') {
+    const W = gsC.width, Hh = gsC.height;
+    gsx.clearRect(0, 0, W, Hh);
+    const chamberW = 140 + ((V - 5) / 95) * 420;
+    const cx = 110, cy = 45, ch = 165;
+    gsx.strokeStyle = '#9aa3b8'; gsx.lineWidth = 3;
+    gsx.strokeRect(cx, cy, chamberW, ch);
+    // المكبس
+    gsx.fillStyle = '#d9b56a';
+    gsx.fillRect(cx + chamberW, cy - 5, 14, ch + 10);
+    // الجزيئات
+    const speed = (T / 300) * 2.2;
+    const count = Math.min(Math.round(n * 14), gasParticles.length);
+    for (let i = 0; i < count; i++) {
+      const p = gasParticles[i];
+      p.rx += p.vx * speed * 0.004;
+      p.ry += p.vy * speed * 0.005;
+      if (p.rx < 0.05) { p.rx = 0.05; p.vx *= -1; }
+      if (p.rx > 0.95) { p.rx = 0.95; p.vx *= -1; }
+      if (p.ry < 0.08) { p.ry = 0.08; p.vy *= -1; }
+      if (p.ry > 0.92) { p.ry = 0.92; p.vy *= -1; }
+      const px = cx + p.rx * chamberW;
+      const py = cy + p.ry * ch;
+      gsx.fillStyle = T > 550 ? '#ef4444' : (T > 320 ? '#f59e0b' : '#6fd8c9');
+      gsx.beginPath(); gsx.arc(px, py, 5, 0, Math.PI * 2); gsx.fill();
+    }
+    gsx.fillStyle = '#f4efe4'; gsx.font = '700 13px Cairo, sans-serif'; gsx.textAlign = 'center';
+    gsx.fillText(`الحجم V = ${V} L  |  الحرارة T = ${T} K  |  الضغط P = ${P.toFixed(2)} atm`, W / 2, 240);
+  }
+  requestAnimationFrame(gasLoop);
+})();
+
+/* ---- 6. قانون هوك والنابض (نابض يتمدد + متجه قوة الاسترجاع) ---- */
 const hkC = document.getElementById('hkC'), hx = hkC.getContext('2d');
 function hookeDraw() {
   const k = +document.getElementById('hkK').value;
   const x = +document.getElementById('hkX').value;
   document.getElementById('hkKo').textContent = k;
   document.getElementById('hkXo').textContent = x.toFixed(2);
-  document.getElementById('hkF').textContent = (k * x).toFixed(1);
-  document.getElementById('hkE').textContent = (0.5 * k * x * x).toFixed(2);
+  const F = k * x, PE = 0.5 * k * x * x;
+  document.getElementById('hkF').textContent = F.toFixed(1);
+  document.getElementById('hkE').textContent = PE.toFixed(2);
 
-  const W = hkC.width, Hh = hkC.height, mid = Hh / 2, start = 80, end = start + 180 + x * 280;
+  const W = hkC.width, Hh = hkC.height, mid = Hh / 2, start = 80, restEnd = 290, end = start + 210 + x * 240;
   hx.clearRect(0, 0, W, Hh);
+  // خط الاتزان
+  hx.strokeStyle = 'rgba(217, 181, 106, 0.35)'; hx.setLineDash([5, 5]);
+  hx.beginPath(); hx.moveTo(restEnd, 35); hx.lineTo(restEnd, Hh - 35); hx.stroke(); hx.setLineDash([]);
+  // الجدار
   hx.strokeStyle = '#9aa3b8'; hx.lineWidth = 6;
-  hx.beginPath(); hx.moveTo(start, mid - 50); hx.lineTo(start, mid + 50); hx.stroke();
+  hx.beginPath(); hx.moveTo(start, mid - 55); hx.lineTo(start, mid + 55); hx.stroke();
+  // النابض
   hx.strokeStyle = '#6fd8c9'; hx.lineWidth = 3;
   hx.beginPath(); hx.moveTo(start, mid);
   const coils = 14, dx = (end - start) / coils;
   for (let i = 1; i < coils; i++) hx.lineTo(start + i * dx, mid + (i % 2 === 0 ? -22 : 22));
   hx.lineTo(end, mid); hx.stroke();
+  // الكتلة
   hx.fillStyle = '#f3dca3'; hx.fillRect(end, mid - 28, 56, 56);
+  // سهم قوة الاسترجاع نحو اليسار
+  const arrowLen = Math.min(Math.max(F * 0.35, 18), 110);
+  hx.strokeStyle = '#ef4444'; hx.lineWidth = 3;
+  hx.beginPath(); hx.moveTo(end + 28, mid - 42); hx.lineTo(end + 28 - arrowLen, mid - 42); hx.stroke();
+  hx.fillStyle = '#ef4444'; hx.font = '700 13px Cairo, sans-serif'; hx.textAlign = 'center';
+  hx.fillText(`F = ${F.toFixed(0)} N`, end + 28 - arrowLen / 2, mid - 50);
 }
 ['hkK', 'hkX'].forEach(id => document.getElementById(id).oninput = hookeDraw);
 hookeDraw();
 
-/* ---- 7. العدسات ---- */
+/* ---- 7. العدسات (رسم المحور البصري والبؤرة والجسم والصورة والأشعة) ---- */
+const lnC = document.getElementById('lnC'), lnx = lnC.getContext('2d');
 function lensCalc() {
   const f = +document.getElementById('lnF').value;
   const d = +document.getElementById('lnD').value;
   document.getElementById('lnFo').textContent = f;
   document.getElementById('lnDo').textContent = d;
+
+  lnx.clearRect(0, 0, lnC.width, lnC.height);
+  const W = lnC.width, Hh = lnC.height, cx = W / 2, cy = Hh / 2 + 10, scale = 4.2;
+
+  // المحور البصري
+  lnx.strokeStyle = 'rgba(154,163,184,0.45)'; lnx.lineWidth = 1.5;
+  lnx.beginPath(); lnx.moveTo(20, cy); lnx.lineTo(W - 20, cy); lnx.stroke();
+  // العدسة المحدبة
+  lnx.strokeStyle = '#6fd8c9'; lnx.lineWidth = 3;
+  lnx.beginPath(); lnx.ellipse(cx, cy, 10, 88, 0, 0, Math.PI * 2); lnx.stroke();
+  // البؤرتان F
+  const fxPos = f * scale;
+  lnx.fillStyle = '#d9b56a';
+  [cx - fxPos, cx + fxPos].forEach(px => {
+    lnx.beginPath(); lnx.arc(px, cy, 4.5, 0, Math.PI * 2); lnx.fill();
+  });
+  lnx.font = '700 12px Cairo, sans-serif'; lnx.textAlign = 'center';
+  lnx.fillText('F', cx - fxPos, cy + 18); lnx.fillText('F', cx + fxPos, cy + 18);
+
   if (d === f) {
     document.getElementById('lnDi').textContent = '∞';
     document.getElementById('lnM').textContent = '∞';
@@ -2078,36 +2182,122 @@ function lensCalc() {
   document.getElementById('lnDi').textContent = di.toFixed(1);
   document.getElementById('lnM').textContent = m.toFixed(2);
   document.getElementById('lnType').textContent = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
+
+  // الجسم (يسار العدسة)
+  const objX = cx - d * scale, objH = 42;
+  lnx.strokeStyle = '#f3dca3'; lnx.lineWidth = 3;
+  lnx.beginPath(); lnx.moveTo(objX, cy); lnx.lineTo(objX, cy - objH); lnx.stroke();
+  lnx.fillStyle = '#f3dca3'; lnx.fillText('الجسم', objX, cy + 18);
+
+  // الصورة
+  const imgX = cx + di * scale;
+  const imgH = Math.max(-95, Math.min(95, objH * m));
+  if (Math.abs(imgX - 20) < W - 40) {
+    lnx.strokeStyle = di > 0 ? '#10b981' : '#c084fc'; lnx.lineWidth = 3;
+    lnx.beginPath(); lnx.moveTo(imgX, cy); lnx.lineTo(imgX, cy - imgH); lnx.stroke();
+    lnx.fillStyle = di > 0 ? '#10b981' : '#c084fc';
+    lnx.fillText('الصورة', imgX, imgH < 0 ? cy + 20 : cy - imgH - 8);
+  }
+  // شعاع من قمة الجسم عبر مركز العدسة
+  lnx.strokeStyle = 'rgba(255,255,255,0.28)'; lnx.setLineDash([4, 4]);
+  lnx.beginPath(); lnx.moveTo(objX, cy - objH); lnx.lineTo(imgX, cy - imgH); lnx.stroke(); lnx.setLineDash([]);
 }
 ['lnF', 'lnD'].forEach(id => document.getElementById(id).oninput = lensCalc);
 lensCalc();
 
-/* ---- 8. قانون أوم ---- */
+/* ---- 8. قانون أوم (دائرة كهربائية ومصباح يضيء حسب القدرة) ---- */
+const omC = document.getElementById('omC'), omx = omC.getContext('2d');
 function ohmCalc() {
   const V = +document.getElementById('omV').value;
   const R = Math.max(+document.getElementById('omR').value, 0.1);
   document.getElementById('omVo').textContent = V;
   document.getElementById('omRo').textContent = R;
-  const I = V / R;
+  const I = V / R, P = V * I;
   document.getElementById('omI').textContent = I.toFixed(2);
-  document.getElementById('omP').textContent = (V * I).toFixed(1);
+  document.getElementById('omP').textContent = P.toFixed(1);
+
+  omx.clearRect(0, 0, omC.width, omC.height);
+  const lx = 140, ty = 55, rx = 620, by = 195;
+  omx.strokeStyle = '#6fd8c9'; omx.lineWidth = 3;
+  omx.strokeRect(lx, ty, rx - lx, by - ty);
+
+  // البطارية يسار
+  omx.fillStyle = '#d9b56a'; omx.fillRect(lx - 14, (ty + by) / 2 - 24, 28, 48);
+  omx.fillStyle = '#1a1405'; omx.font = '700 12px Cairo, sans-serif'; omx.textAlign = 'center';
+  omx.fillText(V + 'V', lx, (ty + by) / 2 + 4);
+
+  // المقاومة أعلى
+  omx.fillStyle = '#0d1222'; omx.strokeStyle = '#f3dca3'; omx.lineWidth = 2;
+  omx.fillRect((lx + rx) / 2 - 55, ty - 14, 110, 28);
+  omx.strokeRect((lx + rx) / 2 - 55, ty - 14, 110, 28);
+  omx.fillStyle = '#f3dca3'; omx.fillText(`R = ${R} Ω`, (lx + rx) / 2, ty + 4);
+
+  // المصباح يمين
+  const glow = Math.min(P / 400, 1);
+  if (glow > 0.02) {
+    const grd = omx.createRadialGradient(rx, (ty + by) / 2, 4, rx, (ty + by) / 2, 24 + glow * 45);
+    grd.addColorStop(0, `rgba(255, 230, 110, ${0.4 + glow * 0.6})`);
+    grd.addColorStop(1, 'rgba(255, 230, 110, 0)');
+    omx.fillStyle = grd; omx.beginPath(); omx.arc(rx, (ty + by) / 2, 24 + glow * 45, 0, Math.PI * 2); omx.fill();
+  }
+  omx.fillStyle = glow > 0.05 ? '#fde047' : '#334155';
+  omx.beginPath(); omx.arc(rx, (ty + by) / 2, 18, 0, Math.PI * 2); omx.fill();
+  omx.fillStyle = '#f4efe4'; omx.fillText(`I = ${I.toFixed(2)} A`, (lx + rx) / 2, by + 25);
 }
 ['omV', 'omR'].forEach(id => document.getElementById(id).oninput = ohmCalc);
 ohmCalc();
 
-/* ---- 9. التأثير الكهروضوئي ---- */
-function photoCalc() {
+/* ---- 9. التأثير الكهروضوئي (فوتونات + انبعاث إلكترونات) ---- */
+const phC = document.getElementById('phC'), phx = phC.getContext('2d');
+function waveColor(nm) {
+  if (nm < 380) return '#a855f7';
+  if (nm < 450) return '#3b82f6';
+  if (nm < 495) return '#06b6d4';
+  if (nm < 570) return '#22c55e';
+  if (nm < 590) return '#eab308';
+  if (nm < 620) return '#f97316';
+  if (nm <= 750) return '#ef4444';
+  return '#be123c';
+}
+let phTick = 0;
+(function photoLoop() {
   const lam = +document.getElementById('phL').value;
   const phi = +document.getElementById('phW').value;
   document.getElementById('phLo').textContent = lam;
-  const E = 1240 / lam;
-  const ke = E - phi;
+  const E = 1240 / lam, ke = E - phi;
+  const emitted = ke >= 0;
   document.getElementById('phE').textContent = E.toFixed(2);
-  document.getElementById('phK').textContent = ke >= 0 ? ke.toFixed(2) : '0.00';
-  document.getElementById('phS').textContent = ke >= 0 ? 'ينبعث إلكترون ✅' : 'لا ينبعث ❌';
-}
-['phL', 'phW'].forEach(id => document.getElementById(id).oninput = photoCalc);
-photoCalc();
+  document.getElementById('phK').textContent = emitted ? ke.toFixed(2) : '0.00';
+  document.getElementById('phS').textContent = emitted ? 'ينبعث إلكترون ✅' : 'لا ينبعث ❌';
+
+  if (activeLab === 'photo') {
+    phTick += 0.03;
+    const W = phC.width, Hh = phC.height, col = waveColor(lam);
+    phx.clearRect(0, 0, W, Hh);
+    // اللوح المعدني يسار
+    phx.fillStyle = '#9aa3b8'; phx.fillRect(150, 35, 18, Hh - 70);
+    // فوتونات ساقطة من اليمين لليسار
+    for (let i = 0; i < 4; i++) {
+      const prog = ((phTick + i * 0.25) % 1);
+      const px = 620 - prog * 450;
+      const py = 65 + i * 38;
+      phx.fillStyle = col; phx.beginPath(); phx.arc(px, py, 6, 0, Math.PI * 2); phx.fill();
+    }
+    // إلكترونات منطلقة إذا E >= Phi
+    if (emitted) {
+      const eSpeed = 0.4 + Math.min(ke, 5) * 0.25;
+      for (let i = 0; i < 3; i++) {
+        const prog = ((phTick * eSpeed + i * 0.33) % 1);
+        const ex = 140 - prog * 115;
+        const ey = 85 + i * 42;
+        phx.fillStyle = '#38bdf8'; phx.beginPath(); phx.arc(ex, ey, 5, 0, Math.PI * 2); phx.fill();
+      }
+    }
+    phx.fillStyle = '#f4efe4'; phx.font = '700 13px Cairo, sans-serif'; phx.textAlign = 'center';
+    phx.fillText(`λ = ${lam} nm  |  E = ${E.toFixed(2)} eV  |  Φ = ${phi} eV`, W / 2, Hh - 12);
+  }
+  requestAnimationFrame(photoLoop);
+})();
 
 /* ---- 10. اختبار اللهب ---- */
 const flmC = document.getElementById('flmC'), flmx = flmC.getContext('2d');
@@ -2128,22 +2318,41 @@ function flameDraw() {
 document.getElementById('flElem').onchange = flameDraw;
 flameDraw();
 
-/* ---- 11. التوصيل الكهربائي ---- */
+/* ---- 11. التوصيل الكهربائي (كأس وأقطاب ومصباح وأيونات) ---- */
+const cdC = document.getElementById('cdC'), cdx = cdC.getContext('2d');
 function condCalc() {
   const v = document.getElementById('cdSample').value;
   const map = {
-    nacl_aq: ['مضيء بقوة 💡', 'أيونات حرة الحركة في المحلول'],
-    nacl_s:  ['منطفئ ❌', 'الأيونات مقيدة في الشبكة البلورية الصلبة'],
-    sugar:   ['منطفئ ❌', 'مركب تساهمي لا يتفكك إلى أيونات'],
-    water:   ['خافت جداً / منطفئ', 'تأين ذاتي ضعيف جداً']
+    nacl_aq: ['مضيء بقوة 💡', 'أيونات حرة الحركة في المحلول', true, 'rgba(111,216,201,0.22)'],
+    nacl_s:  ['منطفئ ❌', 'الأيونات مقيدة في الشبكة البلورية الصلبة', false, 'rgba(244,239,228,0.08)'],
+    sugar:   ['منطفئ ❌', 'مركب تساهمي لا يتفكك إلى أيونات', false, 'rgba(244,239,228,0.16)'],
+    water:   ['خافت جداً / منطفئ', 'تأين ذاتي ضعيف جداً', false, 'rgba(56,189,248,0.14)']
   };
-  document.getElementById('cdLamp').textContent = map[v][0];
-  document.getElementById('cdWhy').textContent = map[v][1];
+  const info = map[v];
+  document.getElementById('cdLamp').textContent = info[0];
+  document.getElementById('cdWhy').textContent = info[1];
+
+  cdx.clearRect(0, 0, cdC.width, cdC.height);
+  const bx = 250, by = 85, bw = 260, bh = 125;
+  cdx.fillStyle = info[3]; cdx.fillRect(bx, by + 25, bw, bh - 25);
+  cdx.strokeStyle = '#9aa3b8'; cdx.lineWidth = 3; cdx.strokeRect(bx, by, bw, bh);
+  // قطبان
+  cdx.fillStyle = '#d9b56a'; cdx.fillRect(bx + 70, by - 25, 14, 110); cdx.fillRect(bx + bw - 84, by - 25, 14, 110);
+  // مصباح أعلى
+  cdx.fillStyle = info[2] ? '#fde047' : '#334155';
+  cdx.beginPath(); cdx.arc(cdC.width / 2, 42, 18, 0, Math.PI * 2); cdx.fill();
+  if (info[2]) {
+    for (let i = 0; i < 8; i++) {
+      cdx.fillStyle = i % 2 === 0 ? '#6fd8c9' : '#f59e0b';
+      cdx.beginPath(); cdx.arc(bx + 35 + i * 27, by + 65 + (i % 2) * 18, 4, 0, Math.PI * 2); cdx.fill();
+    }
+  }
 }
 document.getElementById('cdSample').onchange = condCalc;
 condCalc();
 
 /* ---- 12. الانصهار ---- */
+const mtC = document.getElementById('mtC'), mtx = mtC.getContext('2d');
 function meltCalc() {
   const v = document.getElementById('mtType').value;
   if (v === 'ionic') {
@@ -2153,38 +2362,87 @@ function meltCalc() {
     document.getElementById('mtDeg').textContent = 'منخفضة نسبياً (أسرع انصهاراً)';
     document.getElementById('mtBond').textContent = 'قوى بين جزيئية أضعف من الأيونية';
   }
+  mtx.clearRect(0, 0, mtC.width, mtC.height);
+  const cx = mtC.width / 2, cy = 115;
+  const cols = v === 'ionic' ? 4 : 3, rows = 3, gap = 36;
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const x = cx - ((cols - 1) * gap) / 2 + c * gap;
+      const y = cy - ((rows - 1) * gap) / 2 + r * gap;
+      mtx.fillStyle = v === 'ionic' ? ((r + c) % 2 === 0 ? '#6fd8c9' : '#f3dca3') : '#e8a87c';
+      mtx.beginPath(); mtx.arc(x, y, 12, 0, Math.PI * 2); mtx.fill();
+    }
+  }
+  mtx.fillStyle = '#f4efe4'; mtx.font = '700 13px Cairo, sans-serif'; mtx.textAlign = 'center';
+  mtx.fillText(v === 'ionic' ? 'شبكة بلورية أيونية متماسكة بقوة' : 'جزيئات تساهمية أسرع تفككاً عند التسخين', cx, 205);
 }
 document.getElementById('mtType').onchange = meltCalc;
 meltCalc();
 
 /* ---- 13. المادة المحددة ---- */
+const lmC = document.getElementById('lmC'), lmx = lmC.getContext('2d');
 function limitCalc() {
-  const mg = Math.max(+document.getElementById('lmMg').value, 0);
-  const hcl = Math.max(+document.getElementById('lmHcl').value, 0);
+  const mg = Math.max(+document.getElementById('lmMg').value || 0, 0);
+  const hcl = Math.max(+document.getElementById('lmHcl').value || 0, 0);
   const h2 = Math.min(mg, hcl / 2);
   let lim = 'متساويان تماماً';
   if (mg < hcl / 2) lim = 'المغنيسيوم (Mg)';
   else if (hcl / 2 < mg) lim = 'حمض الهيدروكلوريك (HCl)';
   document.getElementById('lmLim').textContent = lim;
   document.getElementById('lmH2').textContent = h2.toFixed(2);
+
+  lmx.clearRect(0, 0, lmC.width, lmC.height);
+  const drawBar = (x, label, val, maxVal, col) => {
+    const h = Math.min((val / maxVal) * 120, 120);
+    lmx.strokeStyle = '#9aa3b8'; lmx.strokeRect(x, 55, 75, 120);
+    lmx.fillStyle = col; lmx.fillRect(x + 2, 175 - h, 71, Math.max(0, h - 2));
+    lmx.fillStyle = '#f4efe4'; lmx.font = '700 13px Cairo, sans-serif'; lmx.textAlign = 'center';
+    lmx.fillText(label, x + 37.5, 42);
+    lmx.fillText(val.toFixed(1) + ' mol', x + 37.5, 195);
+  };
+  drawBar(140, 'Mg', mg, 6, '#f3dca3');
+  drawBar(340, 'HCl', hcl, 10, '#6fd8c9');
+  drawBar(540, 'H₂ الناتج', h2, 6, '#10b981');
 }
 ['lmMg', 'lmHcl'].forEach(id => document.getElementById(id).oninput = limitCalc);
 limitCalc();
 
 /* ---- 14. سرعة التفاعل ---- */
-function rateCalc() {
+const rtCnv = document.getElementById('rtCnv'), rtx = rtCnv.getContext('2d');
+const rateDots = Array.from({length: 28}, (_, i) => ({
+  x: 120 + ((i * 53) % 520), y: 45 + ((i * 37) % 140),
+  vx: (i % 2 === 0 ? 1 : -1) * (1 + (i % 3)), vy: (i % 3 === 0 ? -1 : 1) * (1 + (i % 2))
+}));
+(function rateLoop() {
   const T = +document.getElementById('rtT').value;
   const C = +document.getElementById('rtC').value;
   document.getElementById('rtTo').textContent = T;
   document.getElementById('rtCo').textContent = C.toFixed(1);
-  const idx = (C * Math.pow(2, (T - 25) / 10));
+  const idx = C * Math.pow(2, (T - 25) / 10);
   document.getElementById('rtVal').textContent = idx.toFixed(2) + 'x';
   document.getElementById('rtDesc').textContent = idx >= 2 ? 'سريع جداً 🔥' : (idx >= 0.8 ? 'متوسط ⚡' : 'بطيء ❄️');
-}
-['rtT', 'rtC'].forEach(id => document.getElementById(id).oninput = rateCalc);
-rateCalc();
+
+  if (activeLab === 'rate') {
+    rtx.clearRect(0, 0, rtCnv.width, rtCnv.height);
+    rtx.strokeStyle = 'rgba(154,163,184,0.4)'; rtx.strokeRect(100, 30, 560, 175);
+    const nDots = Math.min(Math.max(Math.round(C * 5), 3), rateDots.length);
+    const spd = Math.max(0.3, idx * 1.4);
+    for (let i = 0; i < nDots; i++) {
+      const d = rateDots[i];
+      d.x += d.vx * spd; d.y += d.vy * spd;
+      if (d.x < 112 || d.x > 648) d.vx *= -1;
+      if (d.y < 42 || d.y > 193) d.vy *= -1;
+      rtx.fillStyle = T > 60 ? '#ef4444' : (T > 30 ? '#f59e0b' : '#6fd8c9');
+      rtx.beginPath(); rtx.arc(d.x, d.y, 6, 0, Math.PI * 2); rtx.fill();
+    }
+    rtx.fillStyle = '#f4efe4'; rtx.font = '700 13px Cairo, sans-serif'; rtx.textAlign = 'center';
+    rtx.fillText(`تصادمات الجسيمات عند ${T}°C وتركيز ${C.toFixed(1)} M`, rtCnv.width / 2, 226);
+  }
+  requestAnimationFrame(rateLoop);
+})();
 
 /* ---- 15. المرايا الكروية ---- */
+const mrC = document.getElementById('mrC'), mrx = mrC.getContext('2d');
 function mirrorCalc() {
   const kind = document.getElementById('mrKind').value;
   const fAbs = +document.getElementById('mrF').value;
@@ -2192,6 +2450,20 @@ function mirrorCalc() {
   document.getElementById('mrFo').textContent = fAbs;
   document.getElementById('mrDo').textContent = d;
   const f = kind === 'concave' ? fAbs : -fAbs;
+
+  mrx.clearRect(0, 0, mrC.width, mrC.height);
+  const W = mrC.width, Hh = mrC.height, mx = W - 130, cy = Hh / 2 + 10, scale = 4.2;
+  mrx.strokeStyle = 'rgba(154,163,184,0.45)'; mrx.beginPath(); mrx.moveTo(30, cy); mrx.lineTo(W - 40, cy); mrx.stroke();
+  mrx.strokeStyle = '#6fd8c9'; mrx.lineWidth = 4;
+  mrx.beginPath();
+  if (kind === 'concave') mrx.arc(mx - 120, cy, 120, -0.65, 0.65);
+  else mrx.arc(mx + 120, cy, 120, Math.PI - 0.65, Math.PI + 0.65);
+  mrx.stroke();
+
+  const focusX = mx - f * scale;
+  mrx.fillStyle = '#d9b56a'; mrx.beginPath(); mrx.arc(focusX, cy, 4.5, 0, Math.PI * 2); mrx.fill();
+  mrx.font = '700 12px Cairo, sans-serif'; mrx.textAlign = 'center'; mrx.fillText('F', focusX, cy + 18);
+
   if (d === f) {
     document.getElementById('mrDi').textContent = '∞';
     document.getElementById('mrM').textContent = '∞';
@@ -2205,22 +2477,49 @@ function mirrorCalc() {
   const real = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
   const size = Math.abs(m) > 1 ? 'مكبرة' : (Math.abs(m) < 1 ? 'مصغرة' : 'مساوية');
   document.getElementById('mrProp').textContent = real + ' - ' + size;
+
+  const objX = mx - d * scale, objH = 40;
+  mrx.strokeStyle = '#f3dca3'; mrx.lineWidth = 3;
+  mrx.beginPath(); mrx.moveTo(objX, cy); mrx.lineTo(objX, cy - objH); mrx.stroke();
+  mrx.fillStyle = '#f3dca3'; mrx.fillText('الجسم', objX, cy + 18);
+
+  const imgX = mx - di * scale, imgH = Math.max(-90, Math.min(90, objH * m));
+  mrx.strokeStyle = di > 0 ? '#10b981' : '#c084fc'; mrx.lineWidth = 3;
+  mrx.beginPath(); mrx.moveTo(imgX, cy); mrx.lineTo(imgX, cy - imgH); mrx.stroke();
+  mrx.fillStyle = di > 0 ? '#10b981' : '#c084fc';
+  mrx.fillText('الصورة', imgX, imgH < 0 ? cy + 20 : cy - imgH - 8);
 }
 ['mrKind', 'mrF', 'mrD'].forEach(id => document.getElementById(id).oninput = mirrorCalc);
 mirrorCalc();
 
-/* ---- 16. الكثافة ---- */
+/* ---- 16. الكثافة (حوض ماء + مكعب يطفو أو ينغمر) ---- */
+const dnC = document.getElementById('dnC'), dnx = dnC.getContext('2d');
 function densCalc() {
-  const m = Math.max(+document.getElementById('dnM').value, 0);
-  const V = Math.max(+document.getElementById('dnV').value, 0.1);
+  const m = Math.max(+document.getElementById('dnM').value || 0, 0);
+  const V = Math.max(+document.getElementById('dnV').value || 0.1, 0.1);
   const r = m / V;
   document.getElementById('dnR').textContent = r.toFixed(2);
   document.getElementById('dnFloat').textContent = r < 1 ? 'يطفو فوق الماء 🛟' : (r > 1 ? 'ينغمر في الماء ⬇️' : 'معلق في الماء');
+
+  dnx.clearRect(0, 0, dnC.width, dnC.height);
+  const waterTop = 105;
+  dnx.fillStyle = 'rgba(56, 189, 248, 0.25)'; dnx.fillRect(140, waterTop, 480, 115);
+  dnx.strokeStyle = '#38bdf8'; dnx.lineWidth = 2;
+  dnx.beginPath(); dnx.moveTo(140, waterTop); dnx.lineTo(620, waterTop); dnx.stroke();
+
+  const size = 28 + Math.min(V, 40) * 0.8;
+  const subRatio = Math.min(r, 1);
+  const blockTop = r < 1 ? waterTop - size * (1 - subRatio) : Math.min(waterTop + 10 + (r - 1) * 18, 220 - size);
+  dnx.fillStyle = r < 1 ? '#6fd8c9' : '#f3dca3';
+  dnx.fillRect(dnC.width / 2 - size / 2, blockTop, size, size);
+  dnx.fillStyle = '#1a1405'; dnx.font = '700 13px Cairo, sans-serif'; dnx.textAlign = 'center';
+  dnx.fillText(r.toFixed(2), dnC.width / 2, blockTop + size / 2 + 5);
 }
 ['dnM', 'dnV'].forEach(id => document.getElementById(id).oninput = densCalc);
 densCalc();
 
 /* ---- 17. خلط ألوان الضوء ---- */
+const rgC = document.getElementById('rgC'), rgx = rgC.getContext('2d');
 function rgbCalc() {
   const r = +document.getElementById('rgR').value;
   const g = +document.getElementById('rgG').value;
@@ -2229,16 +2528,29 @@ function rgbCalc() {
   document.getElementById('rgGo').textContent = g;
   document.getElementById('rgBo').textContent = b;
   const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
-  const box = document.getElementById('rgBox');
-  box.style.background = hex;
-  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-  box.style.color = lum > 140 ? '#111111' : '#ffffff';
   document.getElementById('rgHex').textContent = hex;
+
+  rgx.clearRect(0, 0, rgC.width, rgC.height);
+  rgx.globalCompositeOperation = 'lighter';
+  const drawBeam = (x, y, col, alpha) => {
+    if (alpha <= 0) return;
+    const grd = rgx.createRadialGradient(x, y, 5, x, y, 85);
+    grd.addColorStop(0, `rgba(${col}, ${alpha})`);
+    grd.addColorStop(1, `rgba(${col}, 0)`);
+    rgx.fillStyle = grd; rgx.beginPath(); rgx.arc(x, y, 85, 0, Math.PI * 2); rgx.fill();
+  };
+  drawBeam(350, 95, '255,30,30', r / 255);
+  drawBeam(410, 95, '30,255,90', g / 255);
+  drawBeam(380, 145, '40,120,255', b / 255);
+  rgx.globalCompositeOperation = 'source-over';
+  rgx.fillStyle = '#f4efe4'; rgx.font = '700 13px Cairo, sans-serif'; rgx.textAlign = 'center';
+  rgx.fillText(`اللون الناتج: ${hex}  (R:${r}, G:${g}, B:${b})`, rgC.width / 2, 218);
 }
 ['rgR', 'rgG', 'rgB'].forEach(id => document.getElementById(id).oninput = rgbCalc);
 rgbCalc();
 
 /* ---- 18. المغناطيسية الكهربائية ---- */
+const emC = document.getElementById('emC'), emx = emC.getContext('2d');
 function emagCalc() {
   const N = +document.getElementById('emN').value;
   const I = +document.getElementById('emI').value;
@@ -2247,25 +2559,73 @@ function emagCalc() {
   const str = (N * I) / 10;
   document.getElementById('emStr').textContent = str.toFixed(1);
   document.getElementById('emState').textContent = str > 0 ? 'يجذب المشابك 🧲' : 'لا يوجد مجال (I = 0)';
+
+  emx.clearRect(0, 0, emC.width, emC.height);
+  const kx = 210, ky = 90, kw = 240, kh = 26;
+  // المسمار الحديدي
+  emx.fillStyle = '#9aa3b8'; emx.fillRect(kx, ky, kw, kh);
+  emx.beginPath(); emx.moveTo(kx + kw, ky - 4); emx.lineTo(kx + kw + 28, ky + kh / 2); emx.lineTo(kx + kw, ky + kh + 4); emx.fill();
+
+  // اللفات
+  const turns = Math.min(Math.max(Math.round(N / 10), 1), 16);
+  emx.strokeStyle = '#f59e0b'; emx.lineWidth = 2.5;
+  for (let i = 0; i < turns; i++) {
+    const x = kx + 20 + i * ((kw - 40) / Math.max(turns - 1, 1));
+    emx.beginPath(); emx.ellipse(x, ky + kh / 2, 6, 19, 0, 0, Math.PI * 2); emx.stroke();
+  }
+
+  // مشابك الورق المجذوبة
+  const clips = Math.min(Math.floor(str / 2), 8);
+  for (let i = 0; i < clips; i++) {
+    const cy = 145 + (i % 2) * 28;
+    const cx = kx + kw + 10 - (i * 14);
+    emx.strokeStyle = '#6fd8c9'; emx.lineWidth = 2;
+    emx.strokeRect(cx, cy, 18, 8);
+  }
 }
 ['emN', 'emI'].forEach(id => document.getElementById(id).oninput = emagCalc);
 emagCalc();
 
 /* ---- 19. الانكسار (قانون سنل) ---- */
+const snC = document.getElementById('snC'), snx = snC.getContext('2d');
 function snellCalc() {
   const a1 = +document.getElementById('snA').value;
   const n1 = +document.getElementById('snN1').value;
   const n2 = +document.getElementById('snN2').value;
   document.getElementById('snAo').textContent = a1;
-  const sin2 = (n1 * Math.sin(a1 * Math.PI / 180)) / n2;
+
+  snx.clearRect(0, 0, snC.width, snC.height);
+  const W = snC.width, Hh = snC.height, midY = Hh / 2, cx = W / 2;
+  // الوسط الثاني أسفل
+  snx.fillStyle = 'rgba(56, 189, 248, 0.18)'; snx.fillRect(0, midY, W, Hh - midY);
+  // العمود المقام
+  snx.strokeStyle = 'rgba(244,239,228,0.4)'; snx.setLineDash([5, 5]);
+  snx.beginPath(); snx.moveTo(cx, 15); snx.lineTo(cx, Hh - 15); snx.stroke(); snx.setLineDash([]);
+  // الفاصل
+  snx.strokeStyle = '#d9b56a'; snx.lineWidth = 2;
+  snx.beginPath(); snx.moveTo(20, midY); snx.lineTo(W - 20, midY); snx.stroke();
+
+  const rad1 = a1 * Math.PI / 180;
+  const len = 105;
+  // الشعاع الساقط
+  snx.strokeStyle = '#f3dca3'; snx.lineWidth = 3;
+  snx.beginPath(); snx.moveTo(cx - Math.sin(rad1) * len, midY - Math.cos(rad1) * len); snx.lineTo(cx, midY); snx.stroke();
+
+  const sin2 = (n1 * Math.sin(rad1)) / n2;
   if (sin2 > 1) {
     document.getElementById('snA2').textContent = 'انعكاس كلي داخلي';
     document.getElementById('snDir').textContent = 'ينعكس بالكامل داخل الوسط الأول';
+    snx.strokeStyle = '#ef4444'; snx.lineWidth = 3;
+    snx.beginPath(); snx.moveTo(cx, midY); snx.lineTo(cx + Math.sin(rad1) * len, midY - Math.cos(rad1) * len); snx.stroke();
     return;
   }
-  const a2 = Math.asin(sin2) * 180 / Math.PI;
+  const rad2 = Math.asin(sin2);
+  const a2 = rad2 * 180 / Math.PI;
   document.getElementById('snA2').textContent = a2.toFixed(1) + '°';
   document.getElementById('snDir').textContent = n2 > n1 ? 'ينكسر مقترباً من العمود المقام' : (n2 < n1 ? 'ينكسر مبتعداً عن العمود المقام' : 'يمر دون انحراف');
+
+  snx.strokeStyle = '#6fd8c9'; snx.lineWidth = 3;
+  snx.beginPath(); snx.moveTo(cx, midY); snx.lineTo(cx + Math.sin(rad2) * len, midY + Math.cos(rad2) * len); snx.stroke();
 }
 ['snA', 'snN1', 'snN2'].forEach(id => document.getElementById(id).oninput = snellCalc);
 snellCalc();
