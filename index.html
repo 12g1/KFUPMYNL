@@ -1,81 +1,114 @@
 <!doctype html>
-<!-- Update Timestamp: 2026-10-16 - Full Platform Code with Toggleable Explanation Cards for All Sections -->
+<!-- Update Timestamp: 2026-12-17 - Merged Platform with Separate Experiments Section (No Accounts) -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>KFUPMYNL | المنصة الأكاديمية المتكاملة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Amiri:wght@700&display=swap">
 <!-- مكتبة KaTeX لعرض معادلات لاتكس بوضوح تام -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
 <style>
 :root {
-  --bg-dark: #070b19; --panel-dark: rgba(17, 24, 39, 0.95); --panel2-dark: #111827;
-  --text-dark: #f9fafb; --muted-dark: #9ca3af; --border-dark: rgba(255, 255, 255, 0.08);
-  --bg-light: #f3f4f6; --panel-light: rgba(255, 255, 255, 0.95); --panel2-light: #ffffff;
-  --text-light: #111827; --muted-light: #4b5563; --border-light: rgba(0, 0, 0, 0.08);
-  --accent: #6366f1; --accent-glow: rgba(99, 102, 241, 0.35);
-  --cyan: #06b6d4; --pink: #ec4899; --success: #10b981; --danger: #ef4444;
-  --shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+  --bg-dark: #070a14; --panel-dark: rgba(14, 19, 34, 0.86); --panel2-dark: #0d1222;
+  --text-dark: #f4efe4; --muted-dark: #9aa3b8; --border-dark: rgba(217, 181, 106, 0.14);
+  --bg-light: #f7f3ea; --panel-light: rgba(255, 255, 255, 0.92); --panel2-light: #fffdf8;
+  --text-light: #1b1a17; --muted-light: #5d5a52; --border-light: rgba(120, 90, 30, 0.16);
+  --accent: #d9b56a; --accent-glow: rgba(217, 181, 106, 0.3);
+  --cyan: #6fd8c9; --pink: #e8a87c; --success: #10b981; --danger: #ef4444;
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
 }
-body.dark-mode { --bg: var(--bg-dark); --panel: var(--panel-dark); --panel2: var(--panel2-dark); --text: var(--text-dark); --muted: var(--muted-dark); --border: var(--border-dark); }
-body.light-mode { --bg: var(--bg-light); --panel: var(--panel-light); --panel2: var(--panel2-light); --text: var(--text-light); --muted: var(--muted-light); --border: var(--border-light); }
+body.dark-mode {
+  --bg: var(--bg-dark); --panel: var(--panel-dark); --panel2: var(--panel2-dark);
+  --text: var(--text-dark); --muted: var(--muted-dark); --border: var(--border-dark);
+  --accent: #d9b56a; --accent-glow: rgba(217, 181, 106, 0.3);
+  --cyan: #6fd8c9; --pink: #e8a87c; --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  background-image:
+    radial-gradient(900px 500px at 85% -10%, rgba(217, 181, 106, 0.10), transparent 60%),
+    radial-gradient(700px 500px at 0% 20%, rgba(111, 216, 201, 0.07), transparent 60%);
+  background-attachment: fixed;
+}
+body.light-mode {
+  --bg: var(--bg-light); --panel: var(--panel-light); --panel2: var(--panel2-light);
+  --text: var(--text-light); --muted: var(--muted-light); --border: var(--border-light);
+  --accent: #8a6a1f; --accent-glow: rgba(138, 106, 31, 0.25);
+  --cyan: #0f7f72; --pink: #b4602f; --shadow: 0 20px 50px rgba(80, 60, 20, 0.14);
+  background-image: radial-gradient(900px 500px at 85% -10%, rgba(217, 181, 106, 0.22), transparent 60%);
+  background-attachment: fixed;
+}
 
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; min-height: 100vh; }
+* { box-sizing: border-box; scrollbar-width: thin; scrollbar-color: var(--accent) transparent; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Cairo', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.8; min-height: 100vh; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; cursor: pointer; }
+::selection { background: var(--accent); color: #1a1405; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .shell { max-width: 1300px; margin: auto; padding: 0 20px; }
 
 .header-container { position: sticky; top: 0; z-index: 100; background: var(--panel); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
 .navbar { display: flex; align-items: center; justify-content: space-between; height: 85px; }
-.brand-box { display: flex; align-items: center; gap: 12px; direction: ltr; font-weight: 900; font-size: 1.4rem; background: linear-gradient(135deg, var(--accent), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, var(--accent), var(--pink)); color: #fff; display: grid; place-items: center; border-radius: 12px; font-weight: bold; box-shadow: 0 4px 15px var(--accent-glow); }
+.brand-box { display: flex; align-items: center; gap: 12px; direction: ltr; font-family: 'Amiri', 'Cairo', serif; letter-spacing: 0.5px; font-weight: 900; font-size: 1.4rem; background: linear-gradient(135deg, #f3dca3, var(--accent)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #f3dca3, #b8893a); color: #1a1405; display: grid; place-items: center; border-radius: 14px; font-weight: bold; font-family: 'Amiri', serif; font-size: 1.4rem; box-shadow: 0 4px 15px var(--accent-glow); }
 
 .nav-links { display: flex; gap: 4px; align-items: center; }
-.nav-links a { color: var(--muted); text-decoration: none; padding: 10px 13px; border-radius: 12px; font-weight: 700; font-size: 1rem; transition: all 0.25s; }
-.nav-links a:hover, .nav-links a.active { background: rgba(99, 102, 241, 0.15); color: var(--accent); }
+.nav-links a { color: var(--muted); text-decoration: none; padding: 10px 12px; border-radius: 12px; font-weight: 600; font-size: 0.96rem; transition: all 0.25s; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { background: rgba(217, 181, 106, 0.12); color: var(--accent); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 10px 10px 4px 4px; }
 
 .menu-toggle { display: none; background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: 1.5rem; padding: 8px 14px; border-radius: 12px; cursor: pointer; align-items: center; justify-content: center; }
 .nav-controls { display: flex; gap: 10px; align-items: center; }
-.ctrl-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 12px; font-weight: 700; }
-.ctrl-btn.active-tool { background: var(--accent); color: #fff; border-color: var(--accent); }
+.ctrl-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 10px 16px; border-radius: 999px; font-weight: 700; transition: border-color 0.2s, background 0.2s; }
+.ctrl-btn:hover { border-color: var(--accent); }
+.ctrl-btn.active-tool { background: var(--accent); color: #1a1405; border-color: var(--accent); }
 
 .page-section { display: none; padding: 40px 0; }
 .page-section.active { display: block; }
 
-.hero-wrapper { padding: 50px 0; text-align: center; }
-.hero-title { font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.15; font-weight: 900; margin: 0 0 20px; }
-.hero-title span { background: linear-gradient(120deg, var(--accent), var(--cyan), var(--pink)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-subtitle { font-size: 1.15rem; color: var(--muted); margin: 0 auto 30px; max-width: 650px; }
+.hero-wrapper { padding: 70px 0 40px; text-align: center; position: relative; }
+.hero-wrapper::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 420px; z-index: -1; opacity: 0.5;
+  background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 46px 46px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 20%, transparent 70%);
+}
+.hero-title { font-family: 'Amiri', 'Cairo', serif; font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.25; letter-spacing: -0.5px; font-weight: 700; margin: 0 0 20px; animation: kfIn 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.hero-title span { background: linear-gradient(110deg, #f6e3b0, var(--accent) 45%, #b8893a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-subtitle { font-size: 1.1rem; color: var(--muted); margin: 0 auto 30px; max-width: 650px; }
+@keyframes kfIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
-.grid-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 20px 0; }
-.card-item { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 28px; transition: all 0.3s; }
-.card-item:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow); }
-.card-icon-box { width: 55px; height: 55px; background: rgba(99, 102, 241, 0.12); color: var(--accent); border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 20px; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 22px; padding: 20px 0; }
+.card-item { background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 28px; transition: all 0.3s; position: relative; overflow: hidden; }
+.card-item::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0; transition: opacity 0.3s; }
+.card-item:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow); }
+.card-item:hover::after { opacity: 1; }
+.card-icon-box { width: 55px; height: 55px; background: rgba(217, 181, 106, 0.12); border: 1px solid var(--border); color: var(--accent); border-radius: 16px; display: grid; place-items: center; font-size: 1.6rem; margin-bottom: 20px; }
 .card-item h3 { font-size: 1.35rem; margin: 0 0 8px; font-weight: 800; }
 .card-item p { color: var(--muted); margin: 0 0 18px; font-size: 0.94rem; }
 .card-action-link { color: var(--accent); font-weight: 800; font-size: 0.95rem; cursor: pointer; }
 
-.main-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 32px; margin-bottom: 30px; box-shadow: var(--shadow); }
+.main-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 26px; padding: 32px; margin-bottom: 30px; box-shadow: var(--shadow); }
+.main-panel h2 { font-family: 'Amiri', 'Cairo', serif; font-size: 1.9rem; margin-top: 0; }
+.main-panel h2::after { content: ""; display: block; width: 64px; height: 3px; border-radius: 3px; margin-top: 10px; background: linear-gradient(90deg, var(--accent), transparent); }
 .pdf-download-bar { background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 22px; flex-wrap: wrap; }
 .quiz-iframe { width: 100%; height: 75vh; min-height: 600px; border: 1px solid var(--border); border-radius: 20px; background: #0b0f19; }
 
 /* عارض PDF داخل الصفحة */
-.pdf-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 10px; }
+.pdf-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 10px; }
 .pdf-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .pdf-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 11px 18px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; display: inline-flex; align-items: center; gap: 6px; }
 .pdf-btn:hover { border-color: var(--accent); color: var(--accent); }
-.pdf-btn.primary { background: linear-gradient(135deg, var(--accent), var(--cyan)); color: #fff; border: none; }
-.pdf-btn.primary:hover { color: #fff; opacity: .92; }
+.pdf-btn.primary { background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; }
+.pdf-btn.primary:hover { color: #1a1405; opacity: 0.92; }
 .pdf-status { margin-top: 10px; color: var(--muted); font-size: 0.92rem; }
 .pdf-status.err { color: #fca5a5; }
 .pdf-pages { direction: ltr; height: 75vh; min-height: 420px; overflow-y: auto; -webkit-overflow-scrolling: touch; background: #525659; border-radius: 14px; padding: 10px; margin-top: 12px; }
 .pdf-pages[hidden] { display: none; }
-.pdf-page { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.pdf-page { position: relative; margin: 0 auto 10px; background: #fff; box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
 .pdf-page canvas { display: block; width: 100%; height: 100%; }
-.pdf-page .pg-num { position: absolute; top: 6px; left: 6px; background: rgba(0,0,0,.55); color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 10px; pointer-events: none; }
+.pdf-page .pg-num { position: absolute; top: 6px; left: 6px; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 10px; pointer-events: none; }
 
 .concepts-section-title { font-size: 1.3rem; font-weight: 800; color: var(--cyan); margin: 30px 0 15px; }
 .cards-wrap[hidden] { display: none; }
@@ -83,25 +116,25 @@ button { font: inherit; cursor: pointer; }
 .concept-tab-btn { background: var(--panel2); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 14px; font-weight: 700; text-align: center; flex: 1 1 calc(22% - 12px); min-width: 200px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: all 0.25s; }
 .concept-tab-btn > span { font-size: 0.85rem; color: var(--cyan); display: block; font-weight: 600; direction: ltr; margin-top: 4px; overflow: hidden; text-overflow: ellipsis; unicode-bidi: embed; }
 .concept-tab-btn .katex { font-size: 1em; white-space: nowrap; }
-.concept-tab-btn:hover, .concept-tab-btn.active { border-color: var(--accent); background: rgba(99, 102, 241, 0.12); color: var(--accent); }
+.concept-tab-btn:hover, .concept-tab-btn.active { border-color: var(--accent); background: rgba(217, 181, 106, 0.12); color: var(--accent); }
 .concept-display-box { background: var(--panel2); border: 1px solid var(--accent); border-radius: 18px; padding: 25px; margin-top: 15px; }
 .concept-display-box h4 { color: var(--cyan); margin-top: 0; font-size: 1.25rem; }
 .math-block { background: var(--bg); border: 1px solid var(--border); color: var(--cyan); font-size: 1.15rem; padding: 16px 20px; border-radius: 12px; text-align: center; margin: 15px 0; font-weight: bold; direction: ltr; overflow-x: auto; }
 
-.q-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+.q-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 22px; margin-bottom: 20px; }
 .opts-grid { display: grid; gap: 10px; margin-top: 12px; }
 .opt-btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; text-align: right; width: 100%; cursor: pointer; }
-.opt-btn:hover { border-color: var(--accent); background: rgba(99, 102, 241, 0.1); }
-.opt-btn.selected { background: rgba(99, 102, 241, 0.25); border-color: var(--accent); font-weight: bold; }
+.opt-btn:hover { border-color: var(--accent); background: rgba(217, 181, 106, 0.1); }
+.opt-btn.selected { background: rgba(217, 181, 106, 0.2); border-color: var(--accent); font-weight: bold; }
 .opt-btn.correct { background: rgba(16, 185, 129, 0.25); border-color: var(--success); color: #a7f3d0; font-weight: bold; }
 .opt-btn.wrong { background: rgba(239, 68, 68, 0.25); border-color: var(--danger); color: #fecdd3; }
-.submit-quiz-btn { width: 100%; background: linear-gradient(135deg, var(--accent), var(--cyan)); color: #fff; border: none; padding: 15px; font-weight: 900; border-radius: 14px; margin-top: 20px; cursor: pointer; }
+.submit-quiz-btn { width: 100%; background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; padding: 15px; font-weight: 900; border-radius: 14px; margin-top: 20px; cursor: pointer; }
 
 /* الأزرار العائمة والنوافذ القابلة للسحب والتحكم بالحجم */
-.float-btn { position: fixed; bottom: 25px; z-index: 1000; width: 60px; height: 60px; border-radius: 50%; border: none; color: #fff; font-weight: 900; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: grid; place-items: center; cursor: pointer; transition: transform 0.2s; }
+.float-btn { position: fixed; bottom: 25px; z-index: 1000; width: 60px; height: 60px; border-radius: 50%; border: none; font-weight: 900; font-size: 1.1rem; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3); display: grid; place-items: center; cursor: pointer; transition: transform 0.2s; }
 .float-btn:hover { transform: scale(1.08); }
-.ai-float-btn { right: 25px; background: linear-gradient(135deg, var(--accent), var(--cyan)); }
-.wb-float-btn { left: 25px; background: linear-gradient(135deg, var(--pink), var(--accent)); }
+.ai-float-btn { right: 25px; background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; }
+.wb-float-btn { left: 25px; background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; }
 
 .float-modal {
   position: fixed; bottom: 95px; z-index: 1001;
@@ -109,8 +142,7 @@ button { font: inherit; cursor: pointer; }
   height: 420px; min-height: 250px; max-height: 85vh;
   background: var(--panel); border: 1px solid var(--border); border-radius: 20px;
   box-shadow: var(--shadow); padding: 16px; display: none; text-align: right;
-  resize: both; overflow: hidden; /* يتيح التحكم بالحجم بالزاوية أو عبر الأزرار */
-  box-sizing: border-box;
+  resize: both; overflow: hidden; box-sizing: border-box;
 }
 .float-modal.show { display: flex; flex-direction: column; }
 
@@ -120,33 +152,54 @@ button { font: inherit; cursor: pointer; }
   cursor: move; user-select: none; padding-bottom: 6px; border-bottom: 1px solid var(--border);
 }
 .modal-controls-group { display: flex; gap: 4px; align-items: center; }
-.modal-ctrl-icon { background: rgba(99,102,241,0.15); border: none; color: var(--text); width: 24px; height: 24px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; display: grid; place-items: center; }
-.modal-ctrl-icon:hover { background: var(--accent); color: #fff; }
+.modal-ctrl-icon { background: rgba(217, 181, 106, 0.15); border: none; color: var(--text); width: 24px; height: 24px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; display: grid; place-items: center; }
+.modal-ctrl-icon:hover { background: var(--accent); color: #1a1405; }
 .modal-close { background: none; border: none; color: var(--muted); font-size: 1.2rem; cursor: pointer; }
 
 .wb-toolbar { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
 .wb-canvas-wrap { position: relative; width: 100%; flex: 1; background: #0f172a; border-radius: 12px; overflow: hidden; border: 1px solid var(--border); cursor: crosshair; touch-action: none; min-height: 150px; }
 .wb-canvas-wrap canvas { width: 100%; height: 100%; display: block; }
 
+#ai-send { background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; }
+
+/* قسم التجارب */
+.lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
+.lab-pane { display: none; }
+.lab-pane.show { display: block; }
+.lab-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
+.lab-controls { background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+.lab-controls label { display: block; font-weight: 700; font-size: 0.92rem; margin: 12px 0 4px; }
+.lab-controls label output { color: var(--accent); float: left; direction: ltr; }
+.lab-controls input[type=range] { width: 100%; accent-color: var(--accent); }
+.lab-controls select, .lab-controls input[type=number] { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+.lab-stage { background: #060912; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; }
+.lab-stage canvas { display: block; width: 100%; height: auto; }
+.lab-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
+.lab-out div { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
+.lab-out small { color: var(--muted); display: block; }
+.lab-out b { color: var(--cyan); font-size: 1.25rem; direction: ltr; display: inline-block; }
+.lab-gold { background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; }
+@media (max-width: 800px) { .lab-grid { grid-template-columns: 1fr; } }
+
 .main-footer { background: var(--panel); border-top: 1px solid var(--border); padding: 40px 0; text-align: center; margin-top: 40px; }
-.telegram-btn { display: inline-flex; align-items: center; gap: 10px; background: #24A1DE; color: #fff; padding: 14px 28px; border-radius: 16px; font-size: 1.1rem; font-weight: 900; margin: 15px 0; }
+.telegram-btn { display: inline-flex; align-items: center; gap: 10px; background: #24A1DE; color: #fff; padding: 14px 28px; border-radius: 999px; font-size: 1.1rem; font-weight: 900; margin: 15px 0; }
 
-.file-check-banner { position: fixed; bottom: 0; right: 0; left: 0; z-index: 1000; background: #7f1d1d; color: #fff; padding: 14px 20px; max-height: 45vh; overflow: auto; font-size: 0.9rem; line-height: 1.7; box-shadow: 0 -6px 20px rgba(0,0,0,.4); }
+.file-check-banner { position: fixed; bottom: 0; right: 0; left: 0; z-index: 1000; background: #7f1d1d; color: #fff; padding: 14px 20px; max-height: 45vh; overflow: auto; font-size: 0.9rem; line-height: 1.7; box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.4); }
 .file-check-banner.ok { background: #065f46; }
-.file-check-banner code { direction: ltr; unicode-bidi: embed; background: rgba(0,0,0,.25); padding: 1px 6px; border-radius: 6px; }
-.file-check-banner button { background: rgba(255,255,255,.2); color: #fff; border: 0; border-radius: 8px; padding: 4px 12px; margin-inline-start: 10px; }
+.file-check-banner code { direction: ltr; unicode-bidi: embed; background: rgba(0, 0, 0, 0.25); padding: 1px 6px; border-radius: 6px; }
+.file-check-banner button { background: rgba(255, 255, 255, 0.2); color: #fff; border: 0; border-radius: 8px; padding: 4px 12px; margin-inline-start: 10px; }
 
-@media (max-width: 1100px) { .nav-links a { padding: 10px 9px; font-size: 0.92rem; } }
-@media (max-width: 900px) {
+@media (max-width: 1200px) {
   .menu-toggle { display: flex; }
-  .nav-links { display: none; position: absolute; top: 85px; right: 0; left: 0; background: var(--panel); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
+  .nav-links { display: none; position: absolute; top: 85px; right: 0; left: 0; background: var(--panel2); flex-direction: column; padding: 20px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow); }
   .nav-links.show { display: flex; }
 }
+@media (max-width: 1100px) { .nav-links a { padding: 10px 9px; font-size: 0.92rem; } }
 @media (max-width: 768px) {
-  .grid-cards { grid-template-columns: 1fr; }
   .concept-tab-btn { flex: 1 1 100%; min-width: 100%; white-space: normal; }
   .main-panel { padding: 18px; }
 }
+@media (max-width: 480px) { .brand-box > span { display: none; } }
 </style>
 </head>
 <body class="dark-mode">
@@ -166,6 +219,7 @@ button { font: inherit; cursor: pointer; }
       <a href="#summaries" id="nav-summaries" onclick="showPage('summaries'); return false;">الملخصات</a>
       <a href="#skills" id="nav-skills" onclick="showPage('skills'); return false;">المهارات</a>
       <a href="#curriculum" id="nav-curriculum" onclick="showPage('curriculum'); return false;">المنهج</a>
+      <a href="#lab" id="nav-lab" onclick="showPage('lab'); return false;">التجارب</a>
     </nav>
     <div class="nav-controls">
       <button class="ctrl-btn" id="themeToggle">☀️ نهاري</button>
@@ -187,7 +241,7 @@ button { font: inherit; cursor: pointer; }
   <div style="display:flex; gap:6px;">
     <input id="ai-input" type="text" placeholder="اسأل أي شيء..." maxlength="1000"
       style="flex:1; padding:8px 10px; background:var(--panel2); border:1px solid var(--border); color:var(--text); border-radius:10px; font:inherit; font-size:0.9rem;">
-    <button id="ai-send" class="ctrl-btn" style="padding:8px 12px; background:linear-gradient(135deg, var(--accent), var(--cyan)); color:#fff; border:0; font-size:0.9rem;">إرسال</button>
+    <button id="ai-send" class="ctrl-btn" style="padding:8px 12px; border:0; font-size:0.9rem;">إرسال</button>
   </div>
 </div>
 
@@ -204,7 +258,7 @@ button { font: inherit; cursor: pointer; }
   <div class="wb-toolbar">
     <button id="wb-pen-btn" class="ctrl-btn active-tool" onclick="setWbTool('pen')" style="padding:3px 6px; font-size:0.75rem;">قلم</button>
     <button id="wb-eraser-btn" class="ctrl-btn" onclick="setWbTool('eraser')" style="padding:3px 6px; font-size:0.75rem;">مساحة</button>
-    <input type="color" id="wb-color" value="#06b6d4" style="border:none; width:24px; height:24px; background:transparent; cursor:pointer;" title="لون القلم">
+    <input type="color" id="wb-color" value="#6fd8c9" style="border:none; width:24px; height:24px; background:transparent; cursor:pointer;" title="لون القلم">
     <select id="wb-size" class="ctrl-btn" style="padding:2px 4px; font-size:0.75rem;">
       <option value="2">رفيع</option>
       <option value="5" selected>متوسط</option>
@@ -261,6 +315,12 @@ button { font: inherit; cursor: pointer; }
         <p>كتب الأحياء والفيزياء والكيمياء والرياضيات وأسئلتها.</p>
         <span class="card-action-link" onclick="showPage('curriculum')">افتح المنهج الدراسي ←</span>
       </div>
+      <div class="card-item">
+        <div class="card-icon-box">🔬</div>
+        <h3>التجارب</h3>
+        <p>محاكيات تفاعلية لتجارب الفيزياء والكيمياء في مختلف المستويات.</p>
+        <span class="card-action-link" onclick="showPage('lab')">افتح قسم التجارب ←</span>
+      </div>
     </div>
   </section>
 
@@ -310,7 +370,7 @@ button { font: inherit; cursor: pointer; }
       <div style="margin-top: 40px;">
         <h3>✍️ اختبار مسائل ميكانيكا البكرات (تفاعلي شامل)</h3>
         <p style="color: var(--muted);">اختبر فهمك لمسائل وحالات البكرات المذكورة في الملف:</p>
-        <button class="ctrl-btn" onclick="loadPulleyTest()" style="margin: 10px 0; background: var(--accent); color: #fff;">ابدأ اختبار مسائل البكرات الآن</button>
+        <button class="ctrl-btn lab-gold" onclick="loadPulleyTest()" style="margin: 10px 0;">ابدأ اختبار مسائل البكرات الآن</button>
         <div id="pulleyTestHost"></div>
       </div>
 
@@ -354,13 +414,11 @@ button { font: inherit; cursor: pointer; }
     <div class="main-panel">
       <h2>▤ الملخصات الأكاديمية الشاملة</h2>
 
-      <!-- ملخص الرياضيات -->
       <div class="pdf-download-bar">
         <div><h4>ملف ملخص الرياضيات (PDF)</h4></div>
       </div>
       <div class="pdf-box" data-pdf="math-summary.pdf"></div>
 
-      <!-- التبرير والبرهان (رياضيات أول ثانوي) -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف التبرير والبرهان - رياضيات أول ثانوي (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="math1" onclick="toggleCards('math1', this)">🗂️ عرض بطاقات الشرح</button>
@@ -372,25 +430,21 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="math1Display"></div>
       </div>
 
-      <!-- ملخص أحياء (صور أحمد الحوت) -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف أحياء (صور احمد الحوت) (PDF)</h4></div>
       </div>
       <div class="pdf-box" data-pdf="ahmad-alhout-images.pdf"></div>
 
-      <!-- قانون هس -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف قانون هس (PDF)</h4></div>
       </div>
       <div class="pdf-box" data-pdf="HassLaw.pdf"></div>
 
-      <!-- سلسلة النشاط الكيميائي -->
       <div style="margin-top: 40px;">
         <h4>سلسلة النشاط الكيميائي (الفلزات والهالوجينات)</h4>
         <img src="IMG_8441.jpeg" alt="سلسلة النشاط الكيميائي" style="width:100%; border-radius:16px;">
       </div>
 
-      <!-- الأسماء الشائعة -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف الأسماء الشائعة (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="names" onclick="toggleCards('names', this)">🗂️ عرض بطاقات الشرح</button>
@@ -402,7 +456,6 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="namesDisplay"></div>
       </div>
 
-      <!-- مشتقات الهيدروكربونات -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف مشتقات الهايدروكربونات الشامل (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="hydro" onclick="toggleCards('hydro', this)">🗂️ عرض بطاقات الشرح</button>
@@ -454,12 +507,441 @@ button { font: inherit; cursor: pointer; }
       <div class="grid-cards" id="curriculumGrid" style="text-align: right;"></div>
       <div id="curriculumViewer"></div>
 
-      <!-- بطاقات شرح ملف "أهم ما في كتاب الرياضيات" (مخفية افتراضياً، تظهر بزر بجانب اسم الملف) -->
       <div id="impCardsWrap" hidden>
         <div class="concepts-section-title">📌 بطاقات شرح أهم ما في كتاب الرياضيات:</div>
         <div class="concept-cards-grid" id="impGrid"></div>
         <div class="concept-display-box" id="impDisplay"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- 8. قسم التجارب المنفصل -->
+  <section id="lab" class="page-section">
+    <div class="main-panel">
+      <h2>🔬 قسم التجارب التفاعلية</h2>
+      <p style="color: var(--muted);">اختر التجربة، غيّر القيم والمؤشرات، وراقب النتائج والرسوم المتحركة مباشرة.</p>
+
+      <div class="lab-tabs">
+        <button class="ctrl-btn active-tool" data-lab="proj">المقذوفات</button>
+        <button class="ctrl-btn" data-lab="atw">آلة أتوود</button>
+        <button class="ctrl-btn" data-lab="fall">السقوط الحر</button>
+        <button class="ctrl-btn" data-lab="mol">المولات</button>
+        <button class="ctrl-btn" data-lab="gas">الغاز المثالي</button>
+        <button class="ctrl-btn" data-lab="hooke">قانون هوك</button>
+        <button class="ctrl-btn" data-lab="lens">العدسات</button>
+        <button class="ctrl-btn" data-lab="ohm">قانون أوم</button>
+        <button class="ctrl-btn" data-lab="photo">التأثير الكهروضوئي</button>
+        <button class="ctrl-btn" data-lab="flame">اختبار اللهب</button>
+        <button class="ctrl-btn" data-lab="cond">التوصيل الكهربائي</button>
+        <button class="ctrl-btn" data-lab="melt">الانصهار (أيونيات/تساهميات)</button>
+        <button class="ctrl-btn" data-lab="limit">المادة المحددة</button>
+        <button class="ctrl-btn" data-lab="rate">سرعة التفاعل</button>
+        <button class="ctrl-btn" data-lab="mirror">المرايا الكروية</button>
+        <button class="ctrl-btn" data-lab="dens">الكثافة</button>
+        <button class="ctrl-btn" data-lab="rgb">خلط ألوان الضوء</button>
+        <button class="ctrl-btn" data-lab="emag">المغناطيسية الكهربائية</button>
+        <button class="ctrl-btn" data-lab="snell">الانكسار (قانون سنل)</button>
+      </div>
+
+      <!-- 1. المقذوفات -->
+      <div class="lab-pane show" id="lab-proj">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>السرعة الابتدائية (m/s) <output id="pjVo">40</output></label>
+            <input type="range" id="pjV" min="5" max="100" value="40">
+            <label>الزاوية (°) <output id="pjAo">45</output></label>
+            <input type="range" id="pjA" min="5" max="85" value="45">
+            <label>الجاذبية</label>
+            <select id="pjG">
+              <option value="9.8">الأرض 9.8</option>
+              <option value="1.62">القمر 1.62</option>
+              <option value="3.71">المريخ 3.71</option>
+              <option value="24.8">المشتري 24.8</option>
+            </select>
+            <button class="ctrl-btn lab-gold" id="pjGo" style="width:100%;margin-top:16px">أطلق</button>
+          </div>
+          <div>
+            <div class="lab-stage"><canvas id="pjC" width="760" height="340"></canvas></div>
+            <div class="lab-out">
+              <div><small>زمن التحليق (s)</small><b id="pjT">-</b></div>
+              <div><small>أقصى ارتفاع (m)</small><b id="pjH">-</b></div>
+              <div><small>المدى (m)</small><b id="pjR">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. آلة أتوود -->
+      <div class="lab-pane" id="lab-atw">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الكتلة m₁ (kg)</label><input type="number" id="atM1" value="5" min="0.1" step="0.1">
+            <label>الكتلة m₂ (kg)</label><input type="number" id="atM2" value="3" min="0.1" step="0.1">
+            <label>g (m/s²)</label><input type="number" id="atG" value="9.8" step="0.1">
+          </div>
+          <div>
+            <div class="lab-stage"><canvas id="atC" width="760" height="300"></canvas></div>
+            <div class="lab-out">
+              <div><small>التسارع a (m/s²)</small><b id="atA">-</b></div>
+              <div><small>الشد T (N)</small><b id="atT">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. السقوط الحر -->
+      <div class="lab-pane" id="lab-fall">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الارتفاع الابتدائي h (m) <output id="flHo">50</output></label>
+            <input type="range" id="flH" min="5" max="200" value="50">
+            <label>الجاذبية (m/s²)</label>
+            <select id="flG">
+              <option value="9.8">الأرض 9.8</option>
+              <option value="1.62">القمر 1.62</option>
+              <option value="3.71">المريخ 3.71</option>
+            </select>
+            <button class="ctrl-btn lab-gold" id="flGo" style="width:100%;margin-top:16px">أسقط الجسم</button>
+          </div>
+          <div>
+            <div class="lab-stage"><canvas id="flC" width="760" height="280"></canvas></div>
+            <div class="lab-out">
+              <div><small>زمن السقوط (s)</small><b id="flT">-</b></div>
+              <div><small>السرعة النهائية (m/s)</small><b id="flV">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. المولات -->
+      <div class="lab-pane" id="lab-mol">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الكتلة m (g)</label><input type="number" id="mlM" value="18" step="any">
+            <label>الكتلة المولية M (g/mol)</label><input type="number" id="mlMM" value="18" step="any">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>عدد المولات n</small><b id="mlN">-</b></div>
+              <div><small>عدد الجسيمات N</small><b id="mlP">-</b></div>
+            </div>
+            <p style="color:var(--muted)">n = m ÷ M ، N = n × 6.02×10²³ . جرّب الماء (18) أو ملح الطعام (58.5).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. الغاز المثالي -->
+      <div class="lab-pane" id="lab-gas">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>عدد المولات n (mol)</label><input type="number" id="gsN" value="1" min="0.1" step="0.1">
+            <label>درجة الحرارة T (K) <output id="gsTo">300</output></label>
+            <input type="range" id="gsT" min="100" max="1000" value="300">
+            <label>الحجم V (L) <output id="gsVo">22.4</output></label>
+            <input type="range" id="gsV" min="1" max="100" value="22.4" step="0.5">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>الضغط P (atm)</small><b id="gsP">-</b></div>
+              <div><small>الضغط P (kPa)</small><b id="gsPk">-</b></div>
+            </div>
+            <p style="color:var(--muted)">PV = nRT ، حيث ثابت الغاز R = 0.0821 L·atm/(mol·K) = 8.314 kPa·L/(mol·K).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. قانون هوك والنابض -->
+      <div class="lab-pane" id="lab-hooke">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>ثابت النابض k (N/m) <output id="hkKo">50</output></label>
+            <input type="range" id="hkK" min="10" max="200" value="50">
+            <label>الإزاحة x (m) <output id="hkXo">0.40</output></label>
+            <input type="range" id="hkX" min="0.05" max="1.5" step="0.05" value="0.4">
+          </div>
+          <div>
+            <div class="lab-stage"><canvas id="hkC" width="760" height="220"></canvas></div>
+            <div class="lab-out">
+              <div><small>قوة الاسترجاع F (N)</small><b id="hkF">-</b></div>
+              <div><small>الطاقة المرونية PE (J)</small><b id="hkE">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. العدسات -->
+      <div class="lab-pane" id="lab-lens">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>البعد البؤري f (cm) <output id="lnFo">10</output></label>
+            <input type="range" id="lnF" min="2" max="40" value="10">
+            <label>بعد الجسم d₀ (cm) <output id="lnDo">25</output></label>
+            <input type="range" id="lnD" min="5" max="80" value="25">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>بعد الصورة dᵢ (cm)</small><b id="lnDi">-</b></div>
+              <div><small>التكبير m</small><b id="lnM">-</b></div>
+              <div><small>نوع الصورة</small><b id="lnType" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">1/f = 1/d₀ + 1/dᵢ ، m = -dᵢ / d₀ . إذا كان dᵢ موجباً فالصورة حقيقية ومقلوبة.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8. قانون أوم -->
+      <div class="lab-pane" id="lab-ohm">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الجهد V (Volt) <output id="omVo">12</output></label>
+            <input type="range" id="omV" min="1" max="240" value="12">
+            <label>المقاومة R (Ω) <output id="omRo">6</output></label>
+            <input type="range" id="omR" min="1" max="100" value="6">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>شدة التيار I (A)</small><b id="omI">-</b></div>
+              <div><small>القدرة P (W)</small><b id="omP">-</b></div>
+            </div>
+            <p style="color:var(--muted)">I = V ÷ R ، P = V × I = I²R.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. التأثير الكهروضوئي -->
+      <div class="lab-pane" id="lab-photo">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الطول الموجي λ (nm) <output id="phLo">400</output></label>
+            <input type="range" id="phL" min="150" max="800" value="400">
+            <label>دالة الشغل Φ (eV)</label>
+            <select id="phW">
+              <option value="2.1">السيزيوم (2.1 eV)</option>
+              <option value="2.3">الصوديوم (2.3 eV)</option>
+              <option value="4.3">الألمنيوم (4.3 eV)</option>
+              <option value="4.5">التنغستن (4.5 eV)</option>
+            </select>
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>طاقة الفوتون E (eV)</small><b id="phE">-</b></div>
+              <div><small>الطاقة الحركية KE (eV)</small><b id="phK">-</b></div>
+              <div><small>حالة الانبعاث</small><b id="phS" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">E = 1240 ÷ λ(nm) ، KE = E - Φ . ينبعث الإلكترون فقط إذا كانت E ≥ Φ.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 10. اختبار اللهب -->
+      <div class="lab-pane" id="lab-flame">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>اختر العنصر / الملح</label>
+            <select id="flElem">
+              <option value="Na" data-col="#ffaa00" data-name="أصفر ذهبي">الصوديوم (Na⁺)</option>
+              <option value="K" data-col="#c084fc" data-name="بنفسجي فاتح">البوتاسيوم (K⁺)</option>
+              <option value="Li" data-col="#ef4444" data-name="أحمر قرمزي">الليثيوم (Li⁺)</option>
+              <option value="Cu" data-col="#10b981" data-name="أخضر مزرق">النحاس (Cu²⁺)</option>
+              <option value="Ca" data-col="#f97316" data-name="برتقالي محمر">الكالسيوم (Ca²⁺)</option>
+            </select>
+          </div>
+          <div>
+            <div class="lab-stage"><canvas id="flmC" width="760" height="240"></canvas></div>
+            <div class="lab-out">
+              <div><small>لون اللهب المميز</small><b id="flmName" style="font-size:1.1rem">-</b></div>
+              <div><small>السبب الفيزيائي</small><b style="font-size:0.95rem">عودة الإلكترونات المثارة لمستويات أدنى</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 11. التوصيل الكهربائي -->
+      <div class="lab-pane" id="lab-cond">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>نوع العينة في الكأس</label>
+            <select id="cdSample">
+              <option value="nacl_aq">محلول كلوريد الصوديوم (NaCl)</option>
+              <option value="nacl_s">ملح صلب جاف (NaCl)</option>
+              <option value="sugar">محلول السكر (سكروز)</option>
+              <option value="water">ماء مقطر نقي</option>
+            </select>
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>حالة المصباح</small><b id="cdLamp" style="font-size:1.05rem">-</b></div>
+              <div><small>التفسير</small><b id="cdWhy" style="font-size:0.95rem">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 12. الانصهار -->
+      <div class="lab-pane" id="lab-melt">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>اختر نوع المركب</label>
+            <select id="mtType">
+              <option value="ionic">مركب أيوني (مثل NaCl)</option>
+              <option value="covalent">مركب تساهمي (مثل السكر)</option>
+            </select>
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>درجة الانصهار</small><b id="mtDeg" style="font-size:1.05rem">-</b></div>
+              <div><small>قوة التجاذب</small><b id="mtBond" style="font-size:0.95rem">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 13. المادة المحددة -->
+      <div class="lab-pane" id="lab-limit">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>مولات المغنيسيوم Mg (mol)</label><input type="number" id="lmMg" value="2" min="0" step="0.5">
+            <label>مولات الحمض HCl (mol)</label><input type="number" id="lmHcl" value="3" min="0" step="0.5">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>المادة المحددة</small><b id="lmLim" style="font-size:1.05rem">-</b></div>
+              <div><small>مولات H₂ الناتجة</small><b id="lmH2">-</b></div>
+            </div>
+            <p style="color:var(--muted)">المعادلة الموزونة: Mg + 2HCl → MgCl₂ + H₂ . كل 1 mol من Mg يحتاج 2 mol من HCl.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 14. سرعة التفاعل -->
+      <div class="lab-pane" id="lab-rate">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>درجة الحرارة (°C) <output id="rtTo">25</output></label>
+            <input type="range" id="rtT" min="0" max="100" value="25">
+            <label>التركيز (M) <output id="rtCo">1.0</output></label>
+            <input type="range" id="rtC" min="0.2" max="5.0" step="0.2" value="1.0">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>مؤشر سرعة التفاعل</small><b id="rtVal">-</b></div>
+              <div><small>الحالة</small><b id="rtDesc" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">زيادة درجة الحرارة والتركيز ترفع عدد التصادمات الفعالة فتزيد سرعة التفاعل.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 15. المرايا الكروية -->
+      <div class="lab-pane" id="lab-mirror">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>نوع المرآة</label>
+            <select id="mrKind">
+              <option value="concave">مرآة مقعرة (f موجبة)</option>
+              <option value="convex">مرآة محدبة (f سالبة)</option>
+            </select>
+            <label>البعد البؤري |f| (cm) <output id="mrFo">12</output></label>
+            <input type="range" id="mrF" min="5" max="30" value="12">
+            <label>بعد الجسم d₀ (cm) <output id="mrDo">24</output></label>
+            <input type="range" id="mrD" min="4" max="60" value="24">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>موقع الصورة dᵢ (cm)</small><b id="mrDi">-</b></div>
+              <div><small>التكبير m</small><b id="mrM">-</b></div>
+              <div><small>الصفات</small><b id="mrProp" style="font-size:0.95rem">-</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 16. الكثافة -->
+      <div class="lab-pane" id="lab-dens">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>الكتلة m (g)</label><input type="number" id="dnM" value="27" min="0.1" step="0.5">
+            <label>الحجم V (cm³)</label><input type="number" id="dnV" value="10" min="0.1" step="0.5">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>الكثافة ρ (g/cm³)</small><b id="dnR">-</b></div>
+              <div><small>مقارنة بالماء (1.0)</small><b id="dnFloat" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">ρ = m ÷ V . الأجسام ذات الكثافة الأقل من 1 g/cm³ تطفو فوق الماء.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 17. خلط ألوان الضوء -->
+      <div class="lab-pane" id="lab-rgb">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>أحمر (R) <output id="rgRo">255</output></label>
+            <input type="range" id="rgR" min="0" max="255" value="255">
+            <label>أخضر (G) <output id="rgGo">255</output></label>
+            <input type="range" id="rgG" min="0" max="255" value="255">
+            <label>أزرق (B) <output id="rgBo">0</output></label>
+            <input type="range" id="rgB" min="0" max="255" value="0">
+          </div>
+          <div>
+            <div id="rgBox" style="height:170px;border-radius:18px;border:1px solid var(--border);background:#ffff00;display:grid;place-items:center;font-weight:900;font-size:1.3rem;color:#111;">اللون الناتج</div>
+            <div class="lab-out">
+              <div><small>كود اللون</small><b id="rgHex">#FFFF00</b></div>
+              <div><small>ملاحظة</small><b style="font-size:0.95rem">أحمر + أخضر = أصفر</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 18. المغناطيسية الكهربائية -->
+      <div class="lab-pane" id="lab-emag">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>عدد لفات السلك <output id="emNo">40</output></label>
+            <input type="range" id="emN" min="10" max="150" step="10" value="40">
+            <label>شدة التيار I (A) <output id="emIo">3.0</output></label>
+            <input type="range" id="emI" min="0" max="10" step="0.5" value="3">
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>قوة المجال المغناطيسي (نسبي)</small><b id="emStr">-</b></div>
+              <div><small>حالة الجذب</small><b id="emState" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">زيادة عدد اللفات أو شدة التيار تزيد قوة المغناطيس الكهربائي.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 19. الانكسار (قانون سنل) -->
+      <div class="lab-pane" id="lab-snell">
+        <div class="lab-grid">
+          <div class="lab-controls">
+            <label>زاوية السقوط θ₁ (°) <output id="snAo">30</output></label>
+            <input type="range" id="snA" min="0" max="85" value="30">
+            <label>معامل الانكسار الأول n₁</label>
+            <select id="snN1">
+              <option value="1.0">هواء (1.00)</option>
+              <option value="1.33">ماء (1.33)</option>
+              <option value="1.5">زجاج (1.50)</option>
+            </select>
+            <label>معامل الانكسار الثاني n₂</label>
+            <select id="snN2">
+              <option value="1.33" selected>ماء (1.33)</option>
+              <option value="1.5">زجاج (1.50)</option>
+              <option value="1.0">هواء (1.00)</option>
+            </select>
+          </div>
+          <div>
+            <div class="lab-out">
+              <div><small>زاوية الانكسار θ₂ (°)</small><b id="snA2">-</b></div>
+              <div><small>المسار</small><b id="snDir" style="font-size:1rem">-</b></div>
+            </div>
+            <p style="color:var(--muted)">قانون سنل: n₁ sin(θ₁) = n₂ sin(θ₂).</p>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 </main>
@@ -468,7 +950,7 @@ button { font: inherit; cursor: pointer; }
   <div class="shell">
     <div style="font-size: 1.3rem; font-weight: 800; margin-bottom: 8px;">دعواتكم لـ ينال و نواف ❤️</div>
     <div>
-      <a class="telegram-btn" href="https://t.me/KFUPMYNL" target="_blank">
+      <a class="telegram-btn" href="https://t.me/KFUPMYNL" target="_blank" rel="noopener">
         ✈️ انضم لقناة التليجرام الرسمية (KFUPMYNL)
       </a>
     </div>
@@ -860,10 +1342,6 @@ const math1Data = [
   {t: "28. معادلة الدائرة", s: String.raw`(x-h)^2 + (y-k)^2 = r^2`, d: "• مركزها $(h, k)$ ونصف قطرها $r$.<br>• إذا كان المركز نقطة الأصل: $x^2 + y^2 = r^2$.", m: String.raw`(x - h)^2 + (y - k)^2 = r^2`}
 ];
 
-/* ============================================================
-   بطاقات شرح ملف "أهم ما في كتاب الرياضيات للمبكر"
-   (تظهر فقط عند الضغط على زر "عرض بطاقات الشرح")
-   ============================================================ */
 const impData = [
   {t: "1. الحالة المبهمة", st: "الحالة المبهمة", d: "• <b>الحالة المبهمة:</b> الحالة التي يكون للمثلث فيها <b>حلان</b> تُسمّى الحالة المبهمة.", m: String.raw`\text{مثلث له حلان} \Rightarrow \text{الحالة المبهمة}`},
   {t: "2. رموز الدوال العكسية المثلثية", s: String.raw`y = \text{Arcsin}\,x`, d: "• يُرمز للدوال العكسية أحياناً بـ: <b>Arcsin</b> للجيب العكسية، و<b>Arccos</b> لجيب التمام العكسية، و<b>Arctan</b> للظل العكسية.<br>• $\\sin^{-1}$ دالة عكسية تُستخدم لإيجاد <b>الزاوية</b> إذا عُلمت قيمة الجيب، بينما $\\csc$ هي <b>مقلوب</b> الجيب العادية.", m: String.raw`y=\text{Arcsin}\,x \;|\; y=\text{Arccos}\,x \;|\; y=\text{Arctan}\,x \quad ; \quad \sin^{-1}(0.5)=30^\circ \quad ; \quad \csc x = \frac{1}{\sin x}`},
@@ -927,9 +1405,6 @@ function buildCards() {
   });
 }
 
-/* ============================================================
-   زر إظهار / إخفاء بطاقات الشرح (لكل الأقسام)
-   ============================================================ */
 function toggleCards(type, btn) {
   const wrap = document.getElementById(type + 'Wrap');
   if (!wrap) return;
@@ -963,7 +1438,7 @@ function viewBook(i) {
   const b = curriculumBooks[i];
   const host = document.getElementById('curriculumViewer');
   const impWrap = document.getElementById('impCardsWrap');
-  if (impWrap) impWrap.hidden = true; // إخفاء بطاقات الشرح عند فتح أي كتاب
+  if (impWrap) impWrap.hidden = true;
   host.innerHTML = `
     <div class="pdf-download-bar" style="margin-top: 30px;">
       <div><h4>${b.icon} كتاب ${b.name}</h4></div>
@@ -1134,6 +1609,10 @@ const skillQuests = [
   ]
 ];
 
+[[2,14,1],[2,16,1],[2,17,0],[3,3,0],[3,6,0],[3,7,2]].forEach(([t,q,a]) => { skillQuests[t][q].ans = a; });
+skillQuests[3][2].opts[2] = '3200 و 12150';
+skillQuests[3][6].opts[0] = '17.1%';
+
 let userSkAnswers = {};
 function loadSkillTest(testIdx) {
   userSkAnswers = {};
@@ -1181,6 +1660,10 @@ function submitSkillTest(testIdx) {
 /* ============================================================
    منطق تشغيل الذكاء الاصطناعي (AI Chat Script)
    ============================================================ */
+function escHtml(t) {
+  return String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
 function toggleAiModal() {
   document.getElementById('aiModal').classList.toggle('show');
 }
@@ -1202,9 +1685,9 @@ function addMsg(who, text) {
 
 async function send() {
   const message = input.value.trim();
-  if (!message) return;
+  if (!message || btn.disabled) return;
   input.value = "";
-  addMsg("me", message);
+  addMsg("me", escHtml(message));
   const wait = addMsg("ai", "…");
   btn.disabled = true;
   try {
@@ -1214,7 +1697,8 @@ async function send() {
       body: JSON.stringify({ message }),
     });
     const data = await res.json();
-    wait.innerHTML = "المساعد: " + (data.reply || data.error || "خطأ غير معروف");
+    wait.textContent = "المساعد: " + (data.reply || data.error || "خطأ غير معروف");
+    wait.style.whiteSpace = "pre-wrap";
     renderMath();
   } catch (err) {
     wait.textContent = "المساعد: تعذر الاتصال بالخدمة";
@@ -1251,7 +1735,7 @@ function resizeWb() {
   const dpr = window.devicePixelRatio || 1;
   wbCanvas.width = wrap.clientWidth * dpr;
   wbCanvas.height = wrap.clientHeight * dpr;
-  wbCtx.scale(dpr, dpr);
+  wbCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
   wbCtx.lineCap = "round";
   wbCtx.lineJoin = "round";
 }
@@ -1296,7 +1780,7 @@ function draw(e) {
   e.preventDefault();
   const pos = getPos(e);
   const size = document.getElementById("wb-size").value;
-  
+
   if (wbTool === "eraser") {
     wbCtx.strokeStyle = "#0f172a";
     wbCtx.lineWidth = Number(size) * 3;
@@ -1304,7 +1788,7 @@ function draw(e) {
     wbCtx.strokeStyle = document.getElementById("wb-color").value;
     wbCtx.lineWidth = Number(size);
   }
-  
+
   wbCtx.lineTo(pos.x, pos.y);
   wbCtx.stroke();
 }
@@ -1327,17 +1811,16 @@ function makeDraggable(modalId, headerId) {
     isDragging = true;
     startX = e.clientX;
     startY = e.clientY;
-    
+
     const rect = modal.getBoundingClientRect();
-    // تحويل الموقع المطلق إلى left/top بدلاً من right/bottom ليسهل التحكم الحر
     modal.style.right = 'auto';
     modal.style.bottom = 'auto';
     modal.style.left = rect.left + 'px';
     modal.style.top = rect.top + 'px';
-    
+
     initialLeft = rect.left;
     initialTop = rect.top;
-    
+
     document.addEventListener('mousemove', onMouseMove);
     document.addEventListener('mouseup', onMouseUp);
   });
@@ -1356,23 +1839,22 @@ function makeDraggable(modalId, headerId) {
     document.removeEventListener('mouseup', onMouseUp);
   }
 
-  // دعم السحب باللمس للأجهزة اللوحية والهواتف
   header.addEventListener('touchstart', (e) => {
     if (e.target.tagName === 'BUTTON' || e.target.classList.contains('modal-ctrl-icon')) return;
     const touch = e.touches[0];
     isDragging = true;
     startX = touch.clientX;
     startY = touch.clientY;
-    
+
     const rect = modal.getBoundingClientRect();
     modal.style.right = 'auto';
     modal.style.bottom = 'auto';
     modal.style.left = rect.left + 'px';
     modal.style.top = rect.top + 'px';
-    
+
     initialLeft = rect.left;
     initialTop = rect.top;
-    
+
     document.addEventListener('touchmove', onTouchMove, {passive: false});
     document.addEventListener('touchend', onTouchEnd);
   });
@@ -1409,9 +1891,384 @@ function resetModalSize(modalId) {
   if (modalId === 'wbModal') setTimeout(resizeWb, 50);
 }
 
-// تفعيل ميزة السحب للنافذتين
 makeDraggable('aiModal', 'aiHeader');
 makeDraggable('wbModal', 'wbHeader');
+
+/* ============================================================
+   قسم التجارب التفاعلية
+   ============================================================ */
+document.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('[data-lab]').forEach(x => x.classList.toggle('active-tool', x === b));
+  document.querySelectorAll('.lab-pane').forEach(p => p.classList.toggle('show', p.id === 'lab-' + b.dataset.lab));
+  if (b.dataset.lab === 'atw') atwoodStart();
+  if (b.dataset.lab === 'fall') freeFall();
+  if (b.dataset.lab === 'hooke') hookeDraw();
+  if (b.dataset.lab === 'flame') flameDraw();
+});
+
+/* ---- 1. المقذوفات ---- */
+let pjRaf = 0;
+const pjC = document.getElementById('pjC'), px = pjC.getContext('2d');
+function projectile() {
+  cancelAnimationFrame(pjRaf);
+  const v = +document.getElementById('pjV').value;
+  const a = +document.getElementById('pjA').value * Math.PI / 180;
+  const g = +document.getElementById('pjG').value;
+  const T = 2 * v * Math.sin(a) / g;
+  const H = (v * Math.sin(a)) ** 2 / (2 * g);
+  const R = v * v * Math.sin(2 * a) / g;
+  document.getElementById('pjT').textContent = T.toFixed(2);
+  document.getElementById('pjH').textContent = H.toFixed(2);
+  document.getElementById('pjR').textContent = R.toFixed(2);
+
+  const W = pjC.width, Hh = pjC.height, pad = 36;
+  const sc = Math.min((W - 2 * pad) / Math.max(R, 1), (Hh - 2 * pad) / Math.max(H, 1));
+  const X = t => pad + v * Math.cos(a) * t * sc;
+  const Y = t => Hh - pad - (v * Math.sin(a) * t - 0.5 * g * t * t) * sc;
+  const dur = Math.min(Math.max(T, 1.5), 5) * 1000, t0 = performance.now();
+
+  (function frame(now) {
+    const k = Math.min((now - t0) / dur, 1), t = k * T;
+    px.clearRect(0, 0, W, Hh);
+    px.strokeStyle = 'rgba(217, 181, 106, 0.5)'; px.lineWidth = 2;
+    px.beginPath(); px.moveTo(pad - 20, Hh - pad); px.lineTo(W - 10, Hh - pad); px.stroke();
+    px.strokeStyle = '#6fd8c9'; px.setLineDash([6, 6]); px.beginPath(); px.moveTo(X(0), Y(0));
+    for (let s = 0; s <= t; s += T / 120) px.lineTo(X(s), Y(s));
+    px.stroke(); px.setLineDash([]);
+    px.fillStyle = '#f3dca3'; px.beginPath(); px.arc(X(t), Y(t), 9, 0, Math.PI * 2); px.fill();
+    if (k < 1) pjRaf = requestAnimationFrame(frame);
+  })(t0);
+}
+document.getElementById('pjGo').onclick = projectile;
+document.getElementById('pjV').oninput = e => { document.getElementById('pjVo').textContent = e.target.value; projectile(); };
+document.getElementById('pjA').oninput = e => { document.getElementById('pjAo').textContent = e.target.value; projectile(); };
+document.getElementById('pjG').onchange = projectile;
+projectile();
+
+/* ---- 2. آلة أتوود ---- */
+let atRaf = 0;
+const atC = document.getElementById('atC'), ax = atC.getContext('2d');
+function atwoodStart() {
+  cancelAnimationFrame(atRaf);
+  const m1 = Math.max(+document.getElementById('atM1').value, 0.1);
+  const m2 = Math.max(+document.getElementById('atM2').value, 0.1);
+  const g = +document.getElementById('atG').value;
+  const a = (m1 - m2) / (m1 + m2) * g;
+  const T = 2 * m1 * m2 / (m1 + m2) * g;
+  document.getElementById('atA').textContent = a.toFixed(2);
+  document.getElementById('atT').textContent = T.toFixed(2);
+
+  const W = atC.width, Hh = atC.height, cx = W / 2, r = 28, lim = 60, t0 = performance.now();
+  (function frame(now) {
+    const t = ((now - t0) / 1000) % 4;
+    const d = Math.max(-lim, Math.min(lim, 0.5 * a * t * t * 14));
+    ax.clearRect(0, 0, W, Hh);
+    ax.strokeStyle = '#d9b56a'; ax.lineWidth = 3; ax.fillStyle = '#0d1222';
+    ax.beginPath(); ax.arc(cx, 60, r, 0, Math.PI * 2); ax.fill(); ax.stroke();
+    const y1 = 150 + d, y2 = 150 - d, bx = [cx - r, cx + r];
+    ax.lineWidth = 2; ax.strokeStyle = '#9aa3b8';
+    ax.beginPath(); ax.moveTo(bx[0], 60); ax.lineTo(bx[0], y1); ax.moveTo(bx[1], 60); ax.lineTo(bx[1], y2); ax.stroke();
+    const box = (x, y, m, col) => {
+      const s = 24 + Math.min(m, 20) * 2;
+      ax.fillStyle = col; ax.fillRect(x - s / 2, y, s, s);
+      ax.fillStyle = '#1a1405'; ax.font = '700 15px Cairo, sans-serif'; ax.textAlign = 'center'; ax.fillText(m + ' kg', x, y + s / 2 + 5);
+    };
+    box(bx[0], y1, m1, '#f3dca3'); box(bx[1], y2, m2, '#6fd8c9');
+    atRaf = requestAnimationFrame(frame);
+  })(t0);
+}
+['atM1', 'atM2', 'atG'].forEach(id => document.getElementById(id).oninput = atwoodStart);
+
+/* ---- 3. السقوط الحر ---- */
+let flRaf = 0;
+const flC = document.getElementById('flC'), fx = flC.getContext('2d');
+function freeFall() {
+  cancelAnimationFrame(flRaf);
+  const h = +document.getElementById('flH').value;
+  const g = +document.getElementById('flG').value;
+  const T = Math.sqrt(2 * h / g);
+  const Vf = g * T;
+  document.getElementById('flT').textContent = T.toFixed(2);
+  document.getElementById('flV').textContent = Vf.toFixed(2);
+
+  const W = flC.width, Hh = flC.height, top = 30, bot = Hh - 30, dur = Math.min(Math.max(T * 500, 900), 3500), t0 = performance.now();
+  (function frame(now) {
+    const k = Math.min((now - t0) / dur, 1), y = top + (bot - top) * (k * k);
+    fx.clearRect(0, 0, W, Hh);
+    fx.strokeStyle = 'rgba(217, 181, 106, 0.4)'; fx.lineWidth = 2;
+    fx.beginPath(); fx.moveTo(W / 2 - 80, bot + 10); fx.lineTo(W / 2 + 80, bot + 10); fx.stroke();
+    fx.strokeStyle = '#6fd8c9'; fx.setLineDash([4, 4]);
+    fx.beginPath(); fx.moveTo(W / 2, top); fx.lineTo(W / 2, y); fx.stroke(); fx.setLineDash([]);
+    fx.fillStyle = '#f3dca3'; fx.beginPath(); fx.arc(W / 2, y, 12, 0, Math.PI * 2); fx.fill();
+    if (k < 1) flRaf = requestAnimationFrame(frame);
+  })(t0);
+}
+document.getElementById('flGo').onclick = freeFall;
+document.getElementById('flH').oninput = e => { document.getElementById('flHo').textContent = e.target.value; freeFall(); };
+document.getElementById('flG').onchange = freeFall;
+
+/* ---- 4. المولات ---- */
+function mol() {
+  const m = +document.getElementById('mlM').value;
+  const M = +document.getElementById('mlMM').value;
+  if (!(M > 0)) {
+    document.getElementById('mlN').textContent = '-';
+    document.getElementById('mlP').textContent = '-';
+    return;
+  }
+  const n = m / M;
+  document.getElementById('mlN').textContent = +n.toPrecision(4);
+  document.getElementById('mlP').textContent = (n * 6.02e23).toExponential(3);
+}
+['mlM', 'mlMM'].forEach(id => document.getElementById(id).oninput = mol);
+mol();
+
+/* ---- 5. الغاز المثالي ---- */
+function gasCalc() {
+  const n = +document.getElementById('gsN').value;
+  const T = +document.getElementById('gsT').value;
+  const V = Math.max(+document.getElementById('gsV').value, 0.1);
+  document.getElementById('gsTo').textContent = T;
+  document.getElementById('gsVo').textContent = V;
+  const P = (n * 0.0821 * T) / V;
+  document.getElementById('gsP').textContent = P.toFixed(2);
+  document.getElementById('gsPk').textContent = (P * 101.325).toFixed(1);
+}
+['gsN', 'gsT', 'gsV'].forEach(id => document.getElementById(id).oninput = gasCalc);
+gasCalc();
+
+/* ---- 6. قانون هوك والنابض ---- */
+const hkC = document.getElementById('hkC'), hx = hkC.getContext('2d');
+function hookeDraw() {
+  const k = +document.getElementById('hkK').value;
+  const x = +document.getElementById('hkX').value;
+  document.getElementById('hkKo').textContent = k;
+  document.getElementById('hkXo').textContent = x.toFixed(2);
+  document.getElementById('hkF').textContent = (k * x).toFixed(1);
+  document.getElementById('hkE').textContent = (0.5 * k * x * x).toFixed(2);
+
+  const W = hkC.width, Hh = hkC.height, mid = Hh / 2, start = 80, end = start + 180 + x * 280;
+  hx.clearRect(0, 0, W, Hh);
+  hx.strokeStyle = '#9aa3b8'; hx.lineWidth = 6;
+  hx.beginPath(); hx.moveTo(start, mid - 50); hx.lineTo(start, mid + 50); hx.stroke();
+  hx.strokeStyle = '#6fd8c9'; hx.lineWidth = 3;
+  hx.beginPath(); hx.moveTo(start, mid);
+  const coils = 14, dx = (end - start) / coils;
+  for (let i = 1; i < coils; i++) hx.lineTo(start + i * dx, mid + (i % 2 === 0 ? -22 : 22));
+  hx.lineTo(end, mid); hx.stroke();
+  hx.fillStyle = '#f3dca3'; hx.fillRect(end, mid - 28, 56, 56);
+}
+['hkK', 'hkX'].forEach(id => document.getElementById(id).oninput = hookeDraw);
+hookeDraw();
+
+/* ---- 7. العدسات ---- */
+function lensCalc() {
+  const f = +document.getElementById('lnF').value;
+  const d = +document.getElementById('lnD').value;
+  document.getElementById('lnFo').textContent = f;
+  document.getElementById('lnDo').textContent = d;
+  if (d === f) {
+    document.getElementById('lnDi').textContent = '∞';
+    document.getElementById('lnM').textContent = '∞';
+    document.getElementById('lnType').textContent = 'في البؤرة (لا تتكون صورة)';
+    return;
+  }
+  const di = (f * d) / (d - f);
+  const m = -di / d;
+  document.getElementById('lnDi').textContent = di.toFixed(1);
+  document.getElementById('lnM').textContent = m.toFixed(2);
+  document.getElementById('lnType').textContent = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
+}
+['lnF', 'lnD'].forEach(id => document.getElementById(id).oninput = lensCalc);
+lensCalc();
+
+/* ---- 8. قانون أوم ---- */
+function ohmCalc() {
+  const V = +document.getElementById('omV').value;
+  const R = Math.max(+document.getElementById('omR').value, 0.1);
+  document.getElementById('omVo').textContent = V;
+  document.getElementById('omRo').textContent = R;
+  const I = V / R;
+  document.getElementById('omI').textContent = I.toFixed(2);
+  document.getElementById('omP').textContent = (V * I).toFixed(1);
+}
+['omV', 'omR'].forEach(id => document.getElementById(id).oninput = ohmCalc);
+ohmCalc();
+
+/* ---- 9. التأثير الكهروضوئي ---- */
+function photoCalc() {
+  const lam = +document.getElementById('phL').value;
+  const phi = +document.getElementById('phW').value;
+  document.getElementById('phLo').textContent = lam;
+  const E = 1240 / lam;
+  const ke = E - phi;
+  document.getElementById('phE').textContent = E.toFixed(2);
+  document.getElementById('phK').textContent = ke >= 0 ? ke.toFixed(2) : '0.00';
+  document.getElementById('phS').textContent = ke >= 0 ? 'ينبعث إلكترون ✅' : 'لا ينبعث ❌';
+}
+['phL', 'phW'].forEach(id => document.getElementById(id).oninput = photoCalc);
+photoCalc();
+
+/* ---- 10. اختبار اللهب ---- */
+const flmC = document.getElementById('flmC'), flmx = flmC.getContext('2d');
+function flameDraw() {
+  const sel = document.getElementById('flElem');
+  const opt = sel.options[sel.selectedIndex];
+  const col = opt.dataset.col, name = opt.dataset.name;
+  document.getElementById('flmName').textContent = name;
+  flmx.clearRect(0, 0, flmC.width, flmC.height);
+  flmx.fillStyle = '#9aa3b8'; flmx.fillRect(flmC.width / 2 - 22, 165, 44, 55);
+  flmx.fillStyle = col;
+  flmx.beginPath();
+  flmx.moveTo(flmC.width / 2, 35);
+  flmx.quadraticCurveTo(flmC.width / 2 + 55, 115, flmC.width / 2, 165);
+  flmx.quadraticCurveTo(flmC.width / 2 - 55, 115, flmC.width / 2, 35);
+  flmx.fill();
+}
+document.getElementById('flElem').onchange = flameDraw;
+flameDraw();
+
+/* ---- 11. التوصيل الكهربائي ---- */
+function condCalc() {
+  const v = document.getElementById('cdSample').value;
+  const map = {
+    nacl_aq: ['مضيء بقوة 💡', 'أيونات حرة الحركة في المحلول'],
+    nacl_s:  ['منطفئ ❌', 'الأيونات مقيدة في الشبكة البلورية الصلبة'],
+    sugar:   ['منطفئ ❌', 'مركب تساهمي لا يتفكك إلى أيونات'],
+    water:   ['خافت جداً / منطفئ', 'تأين ذاتي ضعيف جداً']
+  };
+  document.getElementById('cdLamp').textContent = map[v][0];
+  document.getElementById('cdWhy').textContent = map[v][1];
+}
+document.getElementById('cdSample').onchange = condCalc;
+condCalc();
+
+/* ---- 12. الانصهار ---- */
+function meltCalc() {
+  const v = document.getElementById('mtType').value;
+  if (v === 'ionic') {
+    document.getElementById('mtDeg').textContent = 'مرتفعة جداً (بطيء الانصهار)';
+    document.getElementById('mtBond').textContent = 'تجاذب كهروستاتيكي قوي بين الأيونات';
+  } else {
+    document.getElementById('mtDeg').textContent = 'منخفضة نسبياً (أسرع انصهاراً)';
+    document.getElementById('mtBond').textContent = 'قوى بين جزيئية أضعف من الأيونية';
+  }
+}
+document.getElementById('mtType').onchange = meltCalc;
+meltCalc();
+
+/* ---- 13. المادة المحددة ---- */
+function limitCalc() {
+  const mg = Math.max(+document.getElementById('lmMg').value, 0);
+  const hcl = Math.max(+document.getElementById('lmHcl').value, 0);
+  const h2 = Math.min(mg, hcl / 2);
+  let lim = 'متساويان تماماً';
+  if (mg < hcl / 2) lim = 'المغنيسيوم (Mg)';
+  else if (hcl / 2 < mg) lim = 'حمض الهيدروكلوريك (HCl)';
+  document.getElementById('lmLim').textContent = lim;
+  document.getElementById('lmH2').textContent = h2.toFixed(2);
+}
+['lmMg', 'lmHcl'].forEach(id => document.getElementById(id).oninput = limitCalc);
+limitCalc();
+
+/* ---- 14. سرعة التفاعل ---- */
+function rateCalc() {
+  const T = +document.getElementById('rtT').value;
+  const C = +document.getElementById('rtC').value;
+  document.getElementById('rtTo').textContent = T;
+  document.getElementById('rtCo').textContent = C.toFixed(1);
+  const idx = (C * Math.pow(2, (T - 25) / 10));
+  document.getElementById('rtVal').textContent = idx.toFixed(2) + 'x';
+  document.getElementById('rtDesc').textContent = idx >= 2 ? 'سريع جداً 🔥' : (idx >= 0.8 ? 'متوسط ⚡' : 'بطيء ❄️');
+}
+['rtT', 'rtC'].forEach(id => document.getElementById(id).oninput = rateCalc);
+rateCalc();
+
+/* ---- 15. المرايا الكروية ---- */
+function mirrorCalc() {
+  const kind = document.getElementById('mrKind').value;
+  const fAbs = +document.getElementById('mrF').value;
+  const d = +document.getElementById('mrD').value;
+  document.getElementById('mrFo').textContent = fAbs;
+  document.getElementById('mrDo').textContent = d;
+  const f = kind === 'concave' ? fAbs : -fAbs;
+  if (d === f) {
+    document.getElementById('mrDi').textContent = '∞';
+    document.getElementById('mrM').textContent = '∞';
+    document.getElementById('mrProp').textContent = 'في البؤرة';
+    return;
+  }
+  const di = (f * d) / (d - f);
+  const m = -di / d;
+  document.getElementById('mrDi').textContent = di.toFixed(1);
+  document.getElementById('mrM').textContent = m.toFixed(2);
+  const real = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
+  const size = Math.abs(m) > 1 ? 'مكبرة' : (Math.abs(m) < 1 ? 'مصغرة' : 'مساوية');
+  document.getElementById('mrProp').textContent = real + ' - ' + size;
+}
+['mrKind', 'mrF', 'mrD'].forEach(id => document.getElementById(id).oninput = mirrorCalc);
+mirrorCalc();
+
+/* ---- 16. الكثافة ---- */
+function densCalc() {
+  const m = Math.max(+document.getElementById('dnM').value, 0);
+  const V = Math.max(+document.getElementById('dnV').value, 0.1);
+  const r = m / V;
+  document.getElementById('dnR').textContent = r.toFixed(2);
+  document.getElementById('dnFloat').textContent = r < 1 ? 'يطفو فوق الماء 🛟' : (r > 1 ? 'ينغمر في الماء ⬇️' : 'معلق في الماء');
+}
+['dnM', 'dnV'].forEach(id => document.getElementById(id).oninput = densCalc);
+densCalc();
+
+/* ---- 17. خلط ألوان الضوء ---- */
+function rgbCalc() {
+  const r = +document.getElementById('rgR').value;
+  const g = +document.getElementById('rgG').value;
+  const b = +document.getElementById('rgB').value;
+  document.getElementById('rgRo').textContent = r;
+  document.getElementById('rgGo').textContent = g;
+  document.getElementById('rgBo').textContent = b;
+  const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+  const box = document.getElementById('rgBox');
+  box.style.background = hex;
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+  box.style.color = lum > 140 ? '#111111' : '#ffffff';
+  document.getElementById('rgHex').textContent = hex;
+}
+['rgR', 'rgG', 'rgB'].forEach(id => document.getElementById(id).oninput = rgbCalc);
+rgbCalc();
+
+/* ---- 18. المغناطيسية الكهربائية ---- */
+function emagCalc() {
+  const N = +document.getElementById('emN').value;
+  const I = +document.getElementById('emI').value;
+  document.getElementById('emNo').textContent = N;
+  document.getElementById('emIo').textContent = I.toFixed(1);
+  const str = (N * I) / 10;
+  document.getElementById('emStr').textContent = str.toFixed(1);
+  document.getElementById('emState').textContent = str > 0 ? 'يجذب المشابك 🧲' : 'لا يوجد مجال (I = 0)';
+}
+['emN', 'emI'].forEach(id => document.getElementById(id).oninput = emagCalc);
+emagCalc();
+
+/* ---- 19. الانكسار (قانون سنل) ---- */
+function snellCalc() {
+  const a1 = +document.getElementById('snA').value;
+  const n1 = +document.getElementById('snN1').value;
+  const n2 = +document.getElementById('snN2').value;
+  document.getElementById('snAo').textContent = a1;
+  const sin2 = (n1 * Math.sin(a1 * Math.PI / 180)) / n2;
+  if (sin2 > 1) {
+    document.getElementById('snA2').textContent = 'انعكاس كلي داخلي';
+    document.getElementById('snDir').textContent = 'ينعكس بالكامل داخل الوسط الأول';
+    return;
+  }
+  const a2 = Math.asin(sin2) * 180 / Math.PI;
+  document.getElementById('snA2').textContent = a2.toFixed(1) + '°';
+  document.getElementById('snDir').textContent = n2 > n1 ? 'ينكسر مقترباً من العمود المقام' : (n2 < n1 ? 'ينكسر مبتعداً عن العمود المقام' : 'يمر دون انحراف');
+}
+['snA', 'snN1', 'snN2'].forEach(id => document.getElementById(id).oninput = snellCalc);
+snellCalc();
 
 resolveStaticFiles();
 buildPdfBoxes();
