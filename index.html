@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Update Timestamp: 2026-12-17 - Merged Platform with Separate Visual PhET-Style Experiments Section (No Accounts) -->
+<!-- Update Timestamp: 2026-12-19 - Merged Platform with Unified PhET-Style Lab (Deduplicated) -->
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -162,10 +162,9 @@ button { font: inherit; cursor: pointer; }
 
 #ai-send { background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; }
 
-/* قسم التجارب */
-.lab-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0; }
-.lab-pane { display: none; }
-.lab-pane.show { display: block; }
+/* قسم التجارب الموحد (PhET-style) */
+.lab-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin: 14px 0; }
+.lab-tabs .ctrl-btn { padding: 7px 13px; font-size: 0.85rem; }
 .lab-grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; align-items: start; }
 .lab-controls { background: var(--panel2); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
 .lab-controls label { display: block; font-weight: 700; font-size: 0.92rem; margin: 12px 0 4px; }
@@ -173,11 +172,16 @@ button { font: inherit; cursor: pointer; }
 .lab-controls input[type=range] { width: 100%; accent-color: var(--accent); }
 .lab-controls select, .lab-controls input[type=number] { width: 100%; padding: 9px 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
 .lab-stage { background: #060912; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; position: relative; }
-.lab-stage canvas { display: block; width: 100%; height: auto; }
+.lab-stage canvas { display: block; width: 100%; height: auto; background: radial-gradient(ellipse at 50% 0, #10172c, #060912); }
+.lab-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+.lab-bar .ctrl-btn { padding: 8px 14px; font-size: 0.9rem; }
+.lab-bar select { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 6px 8px; font: inherit; }
+.lab-bar label { display: flex; gap: 6px; align-items: center; font-weight: 700; font-size: 0.88rem; margin-inline-start: auto; }
+.lab-note { margin-top: 16px; padding: 10px 12px; border-radius: 12px; background: rgba(217, 181, 106, 0.1); border: 1px solid var(--border); font-size: 0.86rem; color: var(--muted); }
 .lab-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-top: 14px; }
 .lab-out div { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; text-align: center; }
 .lab-out small { color: var(--muted); display: block; }
-.lab-out b { color: var(--cyan); font-size: 1.25rem; direction: ltr; display: inline-block; }
+.lab-out b { color: var(--cyan); font-size: 1.05rem; direction: ltr; display: inline-block; }
 .lab-gold { background: linear-gradient(135deg, #f3dca3, #c9a04e) !important; color: #1a1405 !important; border: none; }
 @media (max-width: 800px) { .lab-grid { grid-template-columns: 1fr; } }
 
@@ -318,7 +322,7 @@ button { font: inherit; cursor: pointer; }
       <div class="card-item">
         <div class="card-icon-box">🔬</div>
         <h3>التجارب</h3>
-        <p>محاكيات بصرية تفاعلية لتجارب الفيزياء والكيمياء.</p>
+        <p>محاكيات بصرية تفاعلية لتجارب الفيزياء والكيمياء مع تحكم كامل.</p>
         <span class="card-action-link" onclick="showPage('lab')">افتح قسم التجارب ←</span>
       </div>
     </div>
@@ -342,7 +346,6 @@ button { font: inherit; cursor: pointer; }
     <div class="main-panel">
       <h2>⚖️ القوانين: الكيمياء والبكرات والمقذوفات والحركة الدائرية</h2>
 
-      <!-- الحسابات الكيميائية -->
       <div class="pdf-download-bar">
         <div><h4>ملف الحسابات الكيميائية (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="chem" onclick="toggleCards('chem', this)">🗂️ عرض بطاقات الشرح</button>
@@ -354,7 +357,6 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="chemDisplay"></div>
       </div>
 
-      <!-- ميكانيكا البكرات -->
       <div class="pdf-download-bar" style="margin-top: 40px;">
         <div><h4>ملف ميكانيكا البكرات (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="pulley" onclick="toggleCards('pulley', this)">🗂️ عرض بطاقات الشرح</button>
@@ -366,7 +368,6 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="pulleyDisplay"></div>
       </div>
 
-      <!-- اختبار مسائل ملف البكرات -->
       <div style="margin-top: 40px;">
         <h3>✍️ اختبار مسائل ميكانيكا البكرات (تفاعلي شامل)</h3>
         <p style="color: var(--muted);">اختبر فهمك لمسائل وحالات البكرات المذكورة في الملف:</p>
@@ -374,7 +375,6 @@ button { font: inherit; cursor: pointer; }
         <div id="pulleyTestHost"></div>
       </div>
 
-      <!-- ميكانيكا المقذوفات -->
       <div class="pdf-download-bar" style="margin-top: 50px;">
         <div><h4>ملف ميكانيكا المقذوفات (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="proj" onclick="toggleCards('proj', this)">🗂️ عرض بطاقات الشرح</button>
@@ -386,7 +386,6 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="projDisplay"></div>
       </div>
 
-      <!-- ميكانيكا الحركة الدائرية -->
       <div class="pdf-download-bar" style="margin-top: 50px;">
         <div><h4>ملف ميكانيكا الحركة الدائرية (PDF)</h4></div>
         <button class="pdf-btn" data-cards-btn="circ" onclick="toggleCards('circ', this)">🗂️ عرض بطاقات الشرح</button>
@@ -414,9 +413,7 @@ button { font: inherit; cursor: pointer; }
     <div class="main-panel">
       <h2>▤ الملخصات الأكاديمية الشاملة</h2>
 
-      <div class="pdf-download-bar">
-        <div><h4>ملف ملخص الرياضيات (PDF)</h4></div>
-      </div>
+      <div class="pdf-download-bar"><div><h4>ملف ملخص الرياضيات (PDF)</h4></div></div>
       <div class="pdf-box" data-pdf="math-summary.pdf"></div>
 
       <div class="pdf-download-bar" style="margin-top: 40px;">
@@ -430,14 +427,10 @@ button { font: inherit; cursor: pointer; }
         <div class="concept-display-box" id="math1Display"></div>
       </div>
 
-      <div class="pdf-download-bar" style="margin-top: 40px;">
-        <div><h4>ملف أحياء (صور احمد الحوت) (PDF)</h4></div>
-      </div>
+      <div class="pdf-download-bar" style="margin-top: 40px;"><div><h4>ملف أحياء (صور احمد الحوت) (PDF)</h4></div></div>
       <div class="pdf-box" data-pdf="ahmad-alhout-images.pdf"></div>
 
-      <div class="pdf-download-bar" style="margin-top: 40px;">
-        <div><h4>ملف قانون هس (PDF)</h4></div>
-      </div>
+      <div class="pdf-download-bar" style="margin-top: 40px;"><div><h4>ملف قانون هس (PDF)</h4></div></div>
       <div class="pdf-box" data-pdf="HassLaw.pdf"></div>
 
       <div style="margin-top: 40px;">
@@ -473,9 +466,7 @@ button { font: inherit; cursor: pointer; }
   <section id="skills" class="page-section">
     <div class="main-panel">
       <h2>◎ قسم المهارات (تأسيس واختبارات)</h2>
-      <div class="pdf-download-bar">
-        <div><h4>ملف تأسيس المهارات (PDF)</h4></div>
-      </div>
+      <div class="pdf-download-bar"><div><h4>ملف تأسيس المهارات (PDF)</h4></div></div>
       <div class="pdf-box" data-pdf="skills-foundation.pdf"></div>
 
       <div class="pdf-download-bar" style="margin-top: 30px;">
@@ -503,10 +494,8 @@ button { font: inherit; cursor: pointer; }
     <div class="main-panel">
       <h2>📚 المنهج الدراسي</h2>
       <p style="color: var(--muted);">كتب الأسئلة لجميع المواد. اضغط «عرض الكتاب هنا» لعرضه داخل الصفحة، أو «تحميل» لحفظه على جهازك.</p>
-
       <div class="grid-cards" id="curriculumGrid" style="text-align: right;"></div>
       <div id="curriculumViewer"></div>
-
       <div id="impCardsWrap" hidden>
         <div class="concepts-section-title">📌 بطاقات شرح أهم ما في كتاب الرياضيات:</div>
         <div class="concept-cards-grid" id="impGrid"></div>
@@ -515,436 +504,31 @@ button { font: inherit; cursor: pointer; }
     </div>
   </section>
 
-  <!-- 8. قسم التجارب المنفصل (محاكيات بصرية تفاعلية) -->
+  <!-- 8. قسم التجارب التفاعلية الموحد (PhET-style) -->
   <section id="lab" class="page-section">
     <div class="main-panel">
       <h2>🔬 قسم التجارب التفاعلية</h2>
-      <p style="color: var(--muted);">اختر التجربة، حرّك المؤشرات، وشاهد المحاكاة البصرية تتغير لحظياً.</p>
-
-      <div class="lab-tabs">
-        <button class="ctrl-btn active-tool" data-lab="proj">المقذوفات</button>
-        <button class="ctrl-btn" data-lab="atw">آلة أتوود</button>
-        <button class="ctrl-btn" data-lab="fall">السقوط الحر</button>
-        <button class="ctrl-btn" data-lab="mol">المولات</button>
-        <button class="ctrl-btn" data-lab="gas">الغاز المثالي</button>
-        <button class="ctrl-btn" data-lab="hooke">قانون هوك</button>
-        <button class="ctrl-btn" data-lab="lens">العدسات</button>
-        <button class="ctrl-btn" data-lab="ohm">قانون أوم</button>
-        <button class="ctrl-btn" data-lab="photo">التأثير الكهروضوئي</button>
-        <button class="ctrl-btn" data-lab="flame">اختبار اللهب</button>
-        <button class="ctrl-btn" data-lab="cond">التوصيل الكهربائي</button>
-        <button class="ctrl-btn" data-lab="melt">الانصهار</button>
-        <button class="ctrl-btn" data-lab="limit">المادة المحددة</button>
-        <button class="ctrl-btn" data-lab="rate">سرعة التفاعل</button>
-        <button class="ctrl-btn" data-lab="mirror">المرايا الكروية</button>
-        <button class="ctrl-btn" data-lab="dens">الكثافة</button>
-        <button class="ctrl-btn" data-lab="rgb">خلط ألوان الضوء</button>
-        <button class="ctrl-btn" data-lab="emag">المغناطيسية الكهربائية</button>
-        <button class="ctrl-btn" data-lab="snell">الانكسار (قانون سنل)</button>
-      </div>
-
-      <!-- 1. المقذوفات -->
-      <div class="lab-pane show" id="lab-proj">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>السرعة الابتدائية (m/s) <output id="pjVo">40</output></label>
-            <input type="range" id="pjV" min="5" max="100" value="40">
-            <label>الزاوية (°) <output id="pjAo">45</output></label>
-            <input type="range" id="pjA" min="5" max="85" value="45">
-            <label>الجاذبية</label>
-            <select id="pjG">
-              <option value="9.8">الأرض 9.8</option>
-              <option value="1.62">القمر 1.62</option>
-              <option value="3.71">المريخ 3.71</option>
-              <option value="24.8">المشتري 24.8</option>
+      <p style="color: var(--muted);">اختر التجربة، غيّر القيم، وتحكم بالتشغيل والإيقاف والسرعة مثل مختبرات PhET.</p>
+      <div class="lab-tabs" id="labTabs"></div>
+      <div class="lab-grid">
+        <div class="lab-controls" id="labCtl"></div>
+        <div>
+          <div class="lab-stage"><canvas id="labCv" width="760" height="400"></canvas></div>
+          <div class="lab-bar">
+            <button class="ctrl-btn lab-gold" id="lbPlay">⏸ إيقاف</button>
+            <button class="ctrl-btn" id="lbStep">⏭ خطوة</button>
+            <button class="ctrl-btn" id="lbReset">⟲ إعادة ضبط</button>
+            <select id="lbSpeed">
+              <option value=".25">0.25×</option>
+              <option value=".5">0.5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
             </select>
-            <button class="ctrl-btn lab-gold" id="pjGo" style="width:100%;margin-top:16px">أطلق</button>
+            <label><input type="checkbox" id="lbVec" checked> إظهار المتجهات</label>
           </div>
-          <div>
-            <div class="lab-stage"><canvas id="pjC" width="760" height="340"></canvas></div>
-            <div class="lab-out">
-              <div><small>زمن التحليق (s)</small><b id="pjT">-</b></div>
-              <div><small>أقصى ارتفاع (m)</small><b id="pjH">-</b></div>
-              <div><small>المدى (m)</small><b id="pjR">-</b></div>
-            </div>
-          </div>
+          <div class="lab-out" id="labOut"></div>
         </div>
       </div>
-
-      <!-- 2. آلة أتوود -->
-      <div class="lab-pane" id="lab-atw">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الكتلة m₁ (kg)</label><input type="number" id="atM1" value="5" min="0.1" step="0.1">
-            <label>الكتلة m₂ (kg)</label><input type="number" id="atM2" value="3" min="0.1" step="0.1">
-            <label>g (m/s²)</label><input type="number" id="atG" value="9.8" step="0.1">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="atC" width="760" height="300"></canvas></div>
-            <div class="lab-out">
-              <div><small>التسارع a (m/s²)</small><b id="atA">-</b></div>
-              <div><small>الشد T (N)</small><b id="atT">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. السقوط الحر -->
-      <div class="lab-pane" id="lab-fall">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الارتفاع الابتدائي h (m) <output id="flHo">50</output></label>
-            <input type="range" id="flH" min="5" max="200" value="50">
-            <label>الجاذبية (m/s²)</label>
-            <select id="flG">
-              <option value="9.8">الأرض 9.8</option>
-              <option value="1.62">القمر 1.62</option>
-              <option value="3.71">المريخ 3.71</option>
-            </select>
-            <button class="ctrl-btn lab-gold" id="flGo" style="width:100%;margin-top:16px">أسقط الجسم</button>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="flC" width="760" height="280"></canvas></div>
-            <div class="lab-out">
-              <div><small>زمن السقوط (s)</small><b id="flT">-</b></div>
-              <div><small>السرعة النهائية (m/s)</small><b id="flV">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. المولات -->
-      <div class="lab-pane" id="lab-mol">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الكتلة m (g)</label><input type="number" id="mlM" value="18" step="any">
-            <label>الكتلة المولية M (g/mol)</label><input type="number" id="mlMM" value="18" step="any">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="mlC" width="760" height="250"></canvas></div>
-            <div class="lab-out">
-              <div><small>عدد المولات n</small><b id="mlN">-</b></div>
-              <div><small>عدد الجسيمات N</small><b id="mlP">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. الغاز المثالي -->
-      <div class="lab-pane" id="lab-gas">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>عدد المولات n (mol)</label><input type="number" id="gsN" value="1" min="0.1" max="5" step="0.1">
-            <label>درجة الحرارة T (K) <output id="gsTo">300</output></label>
-            <input type="range" id="gsT" min="100" max="1000" value="300">
-            <label>الحجم V (L) <output id="gsVo">22.4</output></label>
-            <input type="range" id="gsV" min="5" max="100" value="22.4" step="0.5">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="gsC" width="760" height="260"></canvas></div>
-            <div class="lab-out">
-              <div><small>الضغط P (atm)</small><b id="gsP">-</b></div>
-              <div><small>الضغط P (kPa)</small><b id="gsPk">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. قانون هوك والنابض -->
-      <div class="lab-pane" id="lab-hooke">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>ثابت النابض k (N/m) <output id="hkKo">50</output></label>
-            <input type="range" id="hkK" min="10" max="200" value="50">
-            <label>الإزاحة x (m) <output id="hkXo">0.40</output></label>
-            <input type="range" id="hkX" min="0.05" max="1.5" step="0.05" value="0.4">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="hkC" width="760" height="230"></canvas></div>
-            <div class="lab-out">
-              <div><small>قوة الاسترجاع F (N)</small><b id="hkF">-</b></div>
-              <div><small>الطاقة المرونية PE (J)</small><b id="hkE">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7. العدسات -->
-      <div class="lab-pane" id="lab-lens">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>البعد البؤري f (cm) <output id="lnFo">10</output></label>
-            <input type="range" id="lnF" min="2" max="40" value="10">
-            <label>بعد الجسم d₀ (cm) <output id="lnDo">25</output></label>
-            <input type="range" id="lnD" min="5" max="80" value="25">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="lnC" width="760" height="260"></canvas></div>
-            <div class="lab-out">
-              <div><small>بعد الصورة dᵢ (cm)</small><b id="lnDi">-</b></div>
-              <div><small>التكبير m</small><b id="lnM">-</b></div>
-              <div><small>نوع الصورة</small><b id="lnType" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 8. قانون أوم -->
-      <div class="lab-pane" id="lab-ohm">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الجهد V (Volt) <output id="omVo">12</output></label>
-            <input type="range" id="omV" min="1" max="240" value="12">
-            <label>المقاومة R (Ω) <output id="omRo">6</output></label>
-            <input type="range" id="omR" min="1" max="100" value="6">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="omC" width="760" height="250"></canvas></div>
-            <div class="lab-out">
-              <div><small>شدة التيار I (A)</small><b id="omI">-</b></div>
-              <div><small>القدرة P (W)</small><b id="omP">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 9. التأثير الكهروضوئي -->
-      <div class="lab-pane" id="lab-photo">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الطول الموجي λ (nm) <output id="phLo">400</output></label>
-            <input type="range" id="phL" min="150" max="800" value="400">
-            <label>دالة الشغل Φ (eV)</label>
-            <select id="phW">
-              <option value="2.1">السيزيوم (2.1 eV)</option>
-              <option value="2.3">الصوديوم (2.3 eV)</option>
-              <option value="4.3">الألمنيوم (4.3 eV)</option>
-              <option value="4.5">التنغستن (4.5 eV)</option>
-            </select>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="phC" width="760" height="260"></canvas></div>
-            <div class="lab-out">
-              <div><small>طاقة الفوتون E (eV)</small><b id="phE">-</b></div>
-              <div><small>الطاقة الحركية KE (eV)</small><b id="phK">-</b></div>
-              <div><small>حالة الانبعاث</small><b id="phS" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 10. اختبار اللهب -->
-      <div class="lab-pane" id="lab-flame">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>اختر العنصر / الملح</label>
-            <select id="flElem">
-              <option value="Na" data-col="#ffaa00" data-name="أصفر ذهبي">الصوديوم (Na⁺)</option>
-              <option value="K" data-col="#c084fc" data-name="بنفسجي فاتح">البوتاسيوم (K⁺)</option>
-              <option value="Li" data-col="#ef4444" data-name="أحمر قرمزي">الليثيوم (Li⁺)</option>
-              <option value="Cu" data-col="#10b981" data-name="أخضر مزرق">النحاس (Cu²⁺)</option>
-              <option value="Ca" data-col="#f97316" data-name="برتقالي محمر">الكالسيوم (Ca²⁺)</option>
-            </select>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="flmC" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>لون اللهب المميز</small><b id="flmName" style="font-size:1.1rem">-</b></div>
-              <div><small>السبب الفيزيائي</small><b style="font-size:0.95rem">عودة الإلكترونات المثارة لمستويات أدنى</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 11. التوصيل الكهربائي -->
-      <div class="lab-pane" id="lab-cond">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>نوع العينة في الكأس</label>
-            <select id="cdSample">
-              <option value="nacl_aq">محلول كلوريد الصوديوم (NaCl)</option>
-              <option value="nacl_s">ملح صلب جاف (NaCl)</option>
-              <option value="sugar">محلول السكر (سكروز)</option>
-              <option value="water">ماء مقطر نقي</option>
-            </select>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="cdC" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>حالة المصباح</small><b id="cdLamp" style="font-size:1.05rem">-</b></div>
-              <div><small>التفسير</small><b id="cdWhy" style="font-size:0.95rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 12. الانصهار -->
-      <div class="lab-pane" id="lab-melt">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>اختر نوع المركب</label>
-            <select id="mtType">
-              <option value="ionic">مركب أيوني (مثل NaCl)</option>
-              <option value="covalent">مركب تساهمي (مثل السكر)</option>
-            </select>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="mtC" width="760" height="230"></canvas></div>
-            <div class="lab-out">
-              <div><small>درجة الانصهار</small><b id="mtDeg" style="font-size:1.05rem">-</b></div>
-              <div><small>قوة التجاذب</small><b id="mtBond" style="font-size:0.95rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 13. المادة المحددة -->
-      <div class="lab-pane" id="lab-limit">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>مولات المغنيسيوم Mg (mol)</label><input type="number" id="lmMg" value="2" min="0" max="10" step="0.5">
-            <label>مولات الحمض HCl (mol)</label><input type="number" id="lmHcl" value="3" min="0" max="10" step="0.5">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="lmC" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>المادة المحددة</small><b id="lmLim" style="font-size:1.05rem">-</b></div>
-              <div><small>مولات H₂ الناتجة</small><b id="lmH2">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 14. سرعة التفاعل -->
-      <div class="lab-pane" id="lab-rate">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>درجة الحرارة (°C) <output id="rtTo">25</output></label>
-            <input type="range" id="rtT" min="0" max="100" value="25">
-            <label>التركيز (M) <output id="rtCo">1.0</output></label>
-            <input type="range" id="rtC" min="0.2" max="5.0" step="0.2" value="1.0">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="rtCnv" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>مؤشر سرعة التفاعل</small><b id="rtVal">-</b></div>
-              <div><small>الحالة</small><b id="rtDesc" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 15. المرايا الكروية -->
-      <div class="lab-pane" id="lab-mirror">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>نوع المرآة</label>
-            <select id="mrKind">
-              <option value="concave">مرآة مقعرة (f موجبة)</option>
-              <option value="convex">مرآة محدبة (f سالبة)</option>
-            </select>
-            <label>البعد البؤري |f| (cm) <output id="mrFo">12</output></label>
-            <input type="range" id="mrF" min="5" max="30" value="12">
-            <label>بعد الجسم d₀ (cm) <output id="mrDo">24</output></label>
-            <input type="range" id="mrD" min="4" max="60" value="24">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="mrC" width="760" height="260"></canvas></div>
-            <div class="lab-out">
-              <div><small>موقع الصورة dᵢ (cm)</small><b id="mrDi">-</b></div>
-              <div><small>التكبير m</small><b id="mrM">-</b></div>
-              <div><small>الصفات</small><b id="mrProp" style="font-size:0.95rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 16. الكثافة -->
-      <div class="lab-pane" id="lab-dens">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>الكتلة m (g)</label><input type="number" id="dnM" value="27" min="0.1" step="0.5">
-            <label>الحجم V (cm³)</label><input type="number" id="dnV" value="10" min="0.1" step="0.5">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="dnC" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>الكثافة ρ (g/cm³)</small><b id="dnR">-</b></div>
-              <div><small>مقارنة بالماء (1.0)</small><b id="dnFloat" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 17. خلط ألوان الضوء -->
-      <div class="lab-pane" id="lab-rgb">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>أحمر (R) <output id="rgRo">255</output></label>
-            <input type="range" id="rgR" min="0" max="255" value="255">
-            <label>أخضر (G) <output id="rgGo">255</output></label>
-            <input type="range" id="rgG" min="0" max="255" value="255">
-            <label>أزرق (B) <output id="rgBo">0</output></label>
-            <input type="range" id="rgB" min="0" max="255" value="0">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="rgC" width="760" height="230"></canvas></div>
-            <div class="lab-out">
-              <div><small>كود اللون</small><b id="rgHex">#FFFF00</b></div>
-              <div><small>ملاحظة</small><b style="font-size:0.95rem">أحمر + أخضر = أصفر</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 18. المغناطيسية الكهربائية -->
-      <div class="lab-pane" id="lab-emag">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>عدد لفات السلك <output id="emNo">40</output></label>
-            <input type="range" id="emN" min="10" max="150" step="10" value="40">
-            <label>شدة التيار I (A) <output id="emIo">3.0</output></label>
-            <input type="range" id="emI" min="0" max="10" step="0.5" value="3">
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="emC" width="760" height="240"></canvas></div>
-            <div class="lab-out">
-              <div><small>قوة المجال المغناطيسي (نسبي)</small><b id="emStr">-</b></div>
-              <div><small>حالة الجذب</small><b id="emState" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- 19. الانكسار (قانون سنل) -->
-      <div class="lab-pane" id="lab-snell">
-        <div class="lab-grid">
-          <div class="lab-controls">
-            <label>زاوية السقوط θ₁ (°) <output id="snAo">30</output></label>
-            <input type="range" id="snA" min="0" max="85" value="30">
-            <label>معامل الانكسار الأول n₁</label>
-            <select id="snN1">
-              <option value="1.0">هواء (1.00)</option>
-              <option value="1.33">ماء (1.33)</option>
-              <option value="1.5">زجاج (1.50)</option>
-            </select>
-            <label>معامل الانكسار الثاني n₂</label>
-            <select id="snN2">
-              <option value="1.33" selected>ماء (1.33)</option>
-              <option value="1.5">زجاج (1.50)</option>
-              <option value="1.0">هواء (1.00)</option>
-            </select>
-          </div>
-          <div>
-            <div class="lab-stage"><canvas id="snC" width="760" height="250"></canvas></div>
-            <div class="lab-out">
-              <div><small>زاوية الانكسار θ₂ (°)</small><b id="snA2">-</b></div>
-              <div><small>المسار</small><b id="snDir" style="font-size:1rem">-</b></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
     </div>
   </section>
 </main>
@@ -1220,7 +804,7 @@ function renderMath() {
 
 const chemData = [
   {t: "1. حساب عدد المولات والكتلة", s: String.raw`n = m / M`, d: "• <b>عدد المولات ($n$):</b> يُحسب بقسمة كتلة المادة بالجرام ($m$) على الكتلة المولية ($M$).<br>• <b>كتلة المادة بالجرام ($m$):</b> تساوي حاصل ضرب عدد المولات في الكتلة المولية.", m: String.raw`n = \frac{m}{M} \quad | \quad m = n \times M`},
-  {t: "2. عدد الجسيمات", s: String.raw`N = n \times N_A`, d: "• <b>عدد الجسيمات ($N$):</b> يُحسب بضرب عدد المولات ($n$) في ثابت أفوجادرو ($N_A$).<br>• <b>ثابت أفوجادرو:</b> يساوي ($6.02 \\times 10^{23}$ جسيم/مول).", m: String.raw`N = n \times N_A \quad (N_A = 6.02 \times 10^{23})`},
+  {t: "2. عدد الجسيمات", s: String.raw`N = n \times N_A`, d: "• <b>عدد الجسيمات ($N$):</b> يُحسب بضرب عدد المولات ($n$) في ثابت أفوجادرو ($N_A$).<br>• <b>ثابت أفوجادرو:</b> يساوي ($6.02 \times 10^{23}$ جسيم/مول).", m: String.raw`N = n \times N_A \quad (N_A = 6.02 \times 10^{23})`},
   {t: "3. المادة المحددة", st: "الناتج الأصغر", d: "• <b>المادة المحددة:</b> المادة التي تستهلك كلياً في التفاعل وتنتج الكمية الأقل من النواتج النظرية.", m: String.raw`\text{الناتج الأصغر كمية يحدد المادة المحددة للتفاعل}`},
   {t: "4. المردود المئوي", s: String.raw`\text{Actual} / \text{Theory} \times 100`, d: "• <b>المردود المئوي:</b> تقيس كفاءة التفاعل العملي مقارنة بالناتج النظري المحسوب.", m: String.raw`\text{المردود المئوي} = \left( \frac{\text{المردود الفعلي}}{\text{المردود النظري}} \right) \times 100`}
 ];
@@ -1245,7 +829,7 @@ const projData = [
   {t: "6. زمن التحليق", s: String.raw`t' = \frac{2 v_i \sin\theta}{g}`, d: "• <b>زمن التحليق:</b> ضعف زمن الصعود، لأن الصعود والهبوط متماثلان على الارتفاع نفسه.", m: String.raw`t' = 2\,t_{up} = \frac{2 v_i \sin\theta}{g}`},
   {t: "7. أقصى ارتفاع", s: String.raw`y_{max} = \frac{v_i^2 \sin^2\theta}{2g}`, d: "• <b>أقصى ارتفاع:</b> أعلى نقطة يصل إليها المقذوف، وله صيغة أخرى بدلالة زمن الصعود.", m: String.raw`y_{max} = \frac{v_i^2 \sin^2\theta}{2g} = \frac{1}{2}\,g\,t_{up}^2`},
   {t: "8. المدى الأفقي", s: String.raw`R = \frac{v_i^2 \sin 2\theta}{g}`, d: "• <b>المدى الأفقي:</b> المسافة الأفقية المقطوعة خلال زمن التحليق.", m: String.raw`R = v_{ix}\,t' = \frac{v_i^2 \sin 2\theta}{g}`},
-  {t: "9. أقصى مدى (عند 45°)", s: String.raw`R_{max} = \frac{v_i^2}{g}`, d: "• <b>أقصى مدى:</b> يتحقق عند زاوية $45^\\circ$ لأن $\\sin 90^\\circ = 1$. والزاويتان المتتامتان تعطيان المدى نفسه.", m: String.raw`R_{max} = \frac{v_i^2}{g} \quad (\theta = 45^\circ)`},
+  {t: "9. أقصى مدى (عند 45°)", s: String.raw`R_{max} = \frac{v_i^2}{g}`, d: "• <b>أقصى مدى:</b> يتحقق عند زاوية $45^\circ$ لأن $\sin 90^\circ = 1$. والزاويتان المتتامتان تعطيان المدى نفسه.", m: String.raw`R_{max} = \frac{v_i^2}{g} \quad (\theta = 45^\circ)`},
   {t: "10. نسبة الارتفاع إلى المدى", s: String.raw`\frac{y_{max}}{R} = \frac{\tan\theta}{4}`, d: "• <b>الارتفاع والمدى:</b> نسبة أقصى ارتفاع إلى المدى تعتمد على الزاوية فقط، ولا تعتمد على السرعة.", m: String.raw`\frac{y_{max}}{R} = \frac{\tan\theta}{4}`},
   {t: "11. المقذوف الأفقي: زمن السقوط", s: String.raw`t = \sqrt{\frac{2h}{g}}`, d: "• <b>المقذوف الأفقي من ارتفاع $h$:</b> السرعة الرأسية الابتدائية صفر، فيعتمد زمن السقوط على الارتفاع فقط.", m: String.raw`t = \sqrt{\frac{2h}{g}}`},
   {t: "12. المقذوف الأفقي: المدى", s: String.raw`R = v_i\,t`, d: "• <b>المدى الأفقي:</b> السرعة الأفقية الثابتة مضروبة في زمن السقوط.", m: String.raw`R = v_i\,t = v_i\sqrt{\frac{2h}{g}}`},
@@ -1254,22 +838,22 @@ const projData = [
 
 const circData = [
   {t: "1. الزمن الدوري", s: String.raw`T = \frac{t}{n}`, d: "• <b>الزمن الدوري ($T$):</b> الزمن اللازم لإكمال دورة واحدة، ووحدته الثانية.<br>• $n$ عدد الدورات، و $t$ الزمن الكلي.", m: String.raw`T = \frac{t}{n}`},
-  {t: "2. التردد", s: String.raw`f = \frac{n}{t} = \frac{1}{T}`, d: "• <b>التردد ($f$):</b> عدد الدورات في الثانية، ووحدته الهرتز Hz. إذا أعطاك عدد الدورات في الدقيقة فاقسمه على 60.", m: String.raw`f = \frac{n}{t} \quad | \quad f = \frac{1}{T}`},
-  {t: "3. الزاوية بالراديان", s: String.raw`\theta = \frac{s}{r}`, d: "• <b>الراديان:</b> الزاوية = طول القوس ÷ نصف القطر. في الدورة الكاملة $s = 2\\pi r$ فتكون الزاوية $2\\pi$ rad.", m: String.raw`\theta = \frac{s}{r} \quad | \quad 2\pi\,\text{rad} = 360^\circ`},
-  {t: "4. التحويل بين الدرجات والراديان", s: String.raw`\text{rad} = \text{deg} \times \frac{\pi}{180}`, d: "• <b>التحويل:</b> اضرب في $\\pi/180$ للتحويل إلى راديان، واضرب في $180/\\pi$ للتحويل إلى درجات. الدوران عكس عقارب الساعة موجب.", m: String.raw`\text{rad} = \text{deg} \times \frac{\pi}{180^\circ} \quad | \quad \text{deg} = \text{rad} \times \frac{180^\circ}{\pi}`},
-  {t: "5. الإزاحة الزاوية", s: String.raw`\theta = 2\pi \times n`, d: "• <b>الإزاحة الزاوية:</b> كل دورة تساوي $2\\pi$ rad. وبالتناسب: $\\theta = 2\\pi \\times \\frac{t}{T}$.", m: String.raw`\theta = 2\pi \times n = 2\pi \times \frac{t}{T}`},
-  {t: "6. السرعة الزاوية", s: String.raw`\omega = \frac{\Delta\theta}{\Delta t}`, d: "• <b>السرعة الزاوية ($\\omega$):</b> الإزاحة الزاوية مقسومة على الزمن، ووحدته rad/s.", m: String.raw`\omega = \frac{\Delta\theta}{\Delta t}`},
-  {t: "7. السرعة الزاوية والدور والتردد", s: String.raw`\omega = \frac{2\pi}{T} = 2\pi f`, d: "• <b>من أين جاء؟</b> في دورة كاملة الإزاحة $2\\pi$ والزمن $T$. وبما أن $f = 1/T$ فإن $\\omega = 2\\pi f$. وللعكس: $f = \\omega / 2\\pi$.", m: String.raw`\omega = \frac{2\pi}{T} = 2\pi f`},
-  {t: "8. التسارع الزاوي", s: String.raw`\alpha = \frac{\Delta\omega}{\Delta t}`, d: "• <b>التسارع الزاوي ($\\alpha$):</b> التغير في السرعة الزاوية مقسوماً على الزمن، ووحدته rad/s². وهو ميل منحنى $\\omega$ مع الزمن. وفي الحركة الدائرية المنتظمة $\\alpha = 0$.", m: String.raw`\alpha = \frac{\Delta\omega}{\Delta t}`},
+  {t: "2. التردد", s: String.raw`f = \frac{n}{t} = \frac{1}{T}`, d: "• <b>التردد ($f$):</b> عدد الدورات في الثانية، ووحدته الهرتز Hz.", m: String.raw`f = \frac{n}{t} \quad | \quad f = \frac{1}{T}`},
+  {t: "3. الزاوية بالراديان", s: String.raw`\theta = \frac{s}{r}`, d: "• <b>الراديان:</b> الزاوية = طول القوس ÷ نصف القطر.", m: String.raw`\theta = \frac{s}{r} \quad | \quad 2\pi\,\text{rad} = 360^\circ`},
+  {t: "4. التحويل بين الدرجات والراديان", s: String.raw`\text{rad} = \text{deg} \times \frac{\pi}{180}`, d: "• <b>التحويل:</b> اضرب في $\pi/180$ للتحويل إلى راديان.", m: String.raw`\text{rad} = \text{deg} \times \frac{\pi}{180^\circ} \quad | \quad \text{deg} = \text{rad} \times \frac{180^\circ}{\pi}`},
+  {t: "5. الإزاحة الزاوية", s: String.raw`\theta = 2\pi \times n`, d: "• <b>الإزاحة الزاوية:</b> كل دورة تساوي $2\pi$ rad.", m: String.raw`\theta = 2\pi \times n = 2\pi \times \frac{t}{T}`},
+  {t: "6. السرعة الزاوية", s: String.raw`\omega = \frac{\Delta\theta}{\Delta t}`, d: "• <b>السرعة الزاوية ($\omega$):</b> الإزاحة الزاوية مقسومة على الزمن.", m: String.raw`\omega = \frac{\Delta\theta}{\Delta t}`},
+  {t: "7. السرعة الزاوية والدور والتردد", s: String.raw`\omega = \frac{2\pi}{T} = 2\pi f`, d: "• <b>العلاقة الأساسية:</b> $\omega = 2\pi/T = 2\pi f$.", m: String.raw`\omega = \frac{2\pi}{T} = 2\pi f`},
+  {t: "8. التسارع الزاوي", s: String.raw`\alpha = \frac{\Delta\omega}{\Delta t}`, d: "• <b>التسارع الزاوي ($\alpha$):</b> التغير في السرعة الزاوية مقسوماً على الزمن.", m: String.raw`\alpha = \frac{\Delta\omega}{\Delta t}`},
   {t: "9. ربط الإزاحة الخطية بالزاوية", s: String.raw`d = r\theta`, d: "• <b>الإزاحة الخطية (طول القوس):</b> نصف القطر × الإزاحة الزاوية.", m: String.raw`d = r\theta`},
-  {t: "10. السرعة الخطية (المماسية)", s: String.raw`v = r\omega`, d: "• <b>السرعة الخطية:</b> نصف القطر × السرعة الزاوية، وهي مماسة للدائرة وعمودية على نصف القطر. وبالتعويض: $v = \\frac{2\\pi r}{T}$.", m: String.raw`v = r\omega = \frac{2\pi r}{T}`},
+  {t: "10. السرعة الخطية (المماسية)", s: String.raw`v = r\omega`, d: "• <b>السرعة الخطية:</b> نصف القطر × السرعة الزاوية.", m: String.raw`v = r\omega = \frac{2\pi r}{T}`},
   {t: "11. التسارع الخطي (المماسي)", s: String.raw`a = r\alpha`, d: "• <b>التسارع الخطي:</b> نصف القطر × التسارع الزاوي.", m: String.raw`a = r\alpha`},
-  {t: "12. التسارع المركزي (السرعة الخطية)", s: String.raw`a_c = \frac{v^2}{r}`, d: "• <b>التسارع المركزي:</b> يتجه دائماً نحو المركز، ويغير اتجاه السرعة فقط. استخدمه إذا كان المعطى $v$.", m: String.raw`a_c = \frac{v^2}{r}`},
-  {t: "13. التسارع المركزي (السرعة الزاوية)", s: String.raw`a_c = \omega^2 r`, d: "• <b>بالتعويض $v = r\\omega$:</b> استخدمه إذا كان المعطى $\\omega$.", m: String.raw`a_c = \frac{(r\omega)^2}{r} = \omega^2 r`},
-  {t: "14. التسارع المركزي (الزمن الدوري)", s: String.raw`a_c = \frac{4\pi^2 r}{T^2}`, d: "• <b>بالتعويض $v = 2\\pi r / T$:</b> استخدمه إذا كان المعطى $T$.", m: String.raw`a_c = \frac{1}{r}\left(\frac{2\pi r}{T}\right)^2 = \frac{4\pi^2 r}{T^2}`},
-  {t: "15. القوة المركزية", s: String.raw`F_c = \frac{mv^2}{r}`, d: "• <b>القوة المركزية:</b> محصلة القوى نحو المركز، وليست قوة جديدة (الشد، الاحتكاك، الجاذبية). ووحدته النيوتن. إذا انقطع الخيط تحرك الجسم على المماس.", m: String.raw`F_c = m\,a_c = \frac{mv^2}{r}`},
-  {t: "16. نقاط القرص الواحد", s: String.raw`\omega_A = \omega_B`, d: "• <b>على قرص واحد:</b> السرعة الزاوية متساوية لجميع النقاط، والسرعة الخطية أكبر للنقطة الأبعد.", m: String.raw`\omega_A = \omega_B \quad , \quad r_B > r_A \Rightarrow v_B > v_A`},
-  {t: "17. الترسان المتلامسان", s: String.raw`v_1 = v_2`, d: "• <b>ترسان متلامسان:</b> السرعة الخطية لحافتيهما متساوية، والترس الأصغر سرعته الزاوية أكبر، ويدوران في اتجاهين متعاكسين.", m: String.raw`v_1 = v_2 \quad , \quad r_2 < r_1 \Rightarrow \omega_2 > \omega_1`}
+  {t: "12. التسارع المركزي (السرعة الخطية)", s: String.raw`a_c = \frac{v^2}{r}`, d: "• <b>التسارع المركزي:</b> يتجه دائماً نحو المركز.", m: String.raw`a_c = \frac{v^2}{r}`},
+  {t: "13. التسارع المركزي (السرعة الزاوية)", s: String.raw`a_c = \omega^2 r`, d: "• <b>بدلالة السرعة الزاوية:</b> $a_c = \omega^2 r$.", m: String.raw`a_c = \omega^2 r`},
+  {t: "14. التسارع المركزي (الزمن الدوري)", s: String.raw`a_c = \frac{4\pi^2 r}{T^2}`, d: "• <b>بدلالة الزمن الدوري:</b> $a_c = 4\pi^2 r / T^2$.", m: String.raw`a_c = \frac{4\pi^2 r}{T^2}`},
+  {t: "15. القوة المركزية", s: String.raw`F_c = \frac{mv^2}{r}`, d: "• <b>القوة المركزية:</b> محصلة القوى نحو المركز.", m: String.raw`F_c = m\,a_c = \frac{mv^2}{r}`},
+  {t: "16. نقاط القرص الواحد", s: String.raw`\omega_A = \omega_B`, d: "• <b>على قرص واحد:</b> السرعة الزاوية متساوية لجميع النقاط.", m: String.raw`\omega_A = \omega_B \quad , \quad r_B > r_A \Rightarrow v_B > v_A`},
+  {t: "17. الترسان المتلامسان", s: String.raw`v_1 = v_2`, d: "• <b>ترسان متلامسان:</b> السرعة الخطية لحافتيهما متساوية.", m: String.raw`v_1 = v_2 \quad , \quad r_2 < r_1 \Rightarrow \omega_2 > \omega_1`}
 ];
 
 const namesRaw = [
@@ -1281,7 +865,7 @@ const namesRaw = [
   ["6. هكسانوات الميثيل", "يمنح نكهة ورائحة الفراولة.", String.raw`\text{C}_7\text{H}_{14}\text{O}_2`, "نكهة الفراولة"],
   ["7. الميثان", "يُعد مصدراً رئيسياً للوقود والغاز الطبيعي.", String.raw`\text{CH}_4`, "غاز طبيعي ووقود"],
   ["8. البروبان", "يُستخدم كوقود للطبخ والتسخين.", String.raw`\text{C}_3\text{H}_8`, "وقود الطبخ"],
-  ["9. البيوتان", "يُستخدم بشكل شائع في الفداحات.", String.raw`\text{C}_4\text{H}_{10}`, "وقود الولاعات"],
+  ["9. البيوتان", "يُستخدم بشكل شائع في القداحات.", String.raw`\text{C}_4\text{H}_{10}`, "وقود الولاعات"],
   ["10. الإيثين", "مسؤول عن نضج الفواكه وتساقط أوراق الشجر.", String.raw`\text{C}_2\text{H}_4`, "هرمون نضج الفواكه"],
   ["11. رباعي فلورو بولي إيثين", "يدخل في صناعة البلاستيك ومانع الالتصاق.", String.raw`(\text{C}_2\text{F}_4)_n`, "مانع الالتصاق"],
   ["12. الهالو إيثان", "يُستخدم كمخدر في العمليات الجراحية.", String.raw`\text{C}_2\text{H}_5\text{Br}`, "مخدر طبي"],
@@ -1302,75 +886,29 @@ const namesData = namesRaw.map(([t, use, f, note]) => ({
 }));
 
 const hydroRaw = [
-  ["1. هاليدات الألكيل والأريل", "• <b>المجموعة الوظيفية:</b> ارتباط ذرة هالوجين ($X$) مباشرة بسلسلة كربونية أليفاتية أو أروماتية ($R$).", "R - X", String.raw`R - X \quad (X = F, Cl, Br, I)`],
+  ["1. هاليدات الألكيل والأريل", "• <b>المجموعة الوظيفية:</b> ارتباط ذرة هالوجين ($X$) مباشرة بسلسلة كربونية.", "R - X", String.raw`R - X \quad (X = F, Cl, Br, I)`],
   ["2. الكحولات", "• <b>المجموعة الوظيفية:</b> تحتوي على مجموعة الهيدروكسيل القطبية.", "R - OH"],
   ["3. الإيثرات", "• <b>المجموعة الوظيفية:</b> ذرة أكسجين تقع وسط سلسلتين كربونيتين.", "R - O - R'"],
-  ["4. الأمينات", "• <b>المجموعة الوظيفية:</b> مشتقات عضوية للأمونيا بروائح نفاذة.", "R - NH_2"],
-  ["5. الألدهيدات", "• <b>المجموعة الوظيفية:</b> مجموعة كربونيل طرفية متصلة بذرة هيدروجين.", "R - CHO"],
-  ["6. الكيتونات", "• <b>المجموعة الوظيفية:</b> مجموعة كربونيل وسطية واقعة بين مجموعتي ألكيل.", "R - CO - R'"],
-  ["7. الأحماض الكربوكسيلية", "• <b>المجموعة الوظيفية:</b> مجموعة كربوكسيل مسؤولة عن الصفة الحمضية.", "R - COOH"],
-  ["8. الإسترات", "• <b>المجموعة الوظيفية:</b> ناتجة عن تفاعل حمض مع كحول وتتميز بروائح الفواكه العطرة.", "R - COO - R'"],
-  ["9. الأميدات", "• <b>المجموعة الوظيفية:</b> مشتقة من الأحماض الكربوكسيلية باستبدال الهيدروكسيل بأمين.", "R - CONH_2"]
+  ["4. الأمينات", "• <b>المجموعة الوظيفية:</b> مشتقات عضوية للأمونيا.", "R - NH_2"],
+  ["5. الألدهيدات", "• <b>المجموعة الوظيفية:</b> مجموعة كربونيل طرفية.", "R - CHO"],
+  ["6. الكيتونات", "• <b>المجموعة الوظيفية:</b> مجموعة كربونيل وسطية.", "R - CO - R'"],
+  ["7. الأحماض الكربوكسيلية", "• <b>المجموعة الوظيفية:</b> مجموعة كربوكسيل.", "R - COOH"],
+  ["8. الإسترات", "• <b>المجموعة الوظيفية:</b> ناتجة عن تفاعل حمض مع كحول.", "R - COO - R'"],
+  ["9. الأميدات", "• <b>المجموعة الوظيفية:</b> مشتقة من الأحماض الكربوكسيلية.", "R - CONH_2"]
 ];
 const hydroData = hydroRaw.map(([t, d, s, m]) => ({t, d, s, m: m || s}));
 
 const math1Data = [
-  {t: "1. المنطق: النفي والعبارات المركبة", s: String.raw`p \wedge q \; , \; p \vee q`, d: "• <b>النفي ($\\sim p$):</b> يعاكس قيمة الصواب للعبارة.<br>• <b>العطف (و) $p \\wedge q$:</b> صحيحة فقط إذا كانت العبارتان صحيحتين.<br>• <b>الفصل (أو) $p \\vee q$:</b> خاطئة فقط إذا كانت العبارتان خاطئتين.", m: String.raw`p \wedge q \;\text{(صحيحة فقط إذا } T,T) \quad | \quad p \vee q \;\text{(خاطئة فقط إذا } F,F)`},
-  {t: "2. العبارة الشرطية والمعكوس والمحاكس", s: String.raw`p \to q`, d: "• <b>الشرطية:</b> $p \\to q$ (إذا كان $p$ فإن $q$) وتكون خاطئة فقط إذا كان $p$ صحيحاً و $q$ خاطئاً.<br>• <b>العكس:</b> $q \\to p$ &nbsp; • <b>المعكوس:</b> $\\sim p \\to \\sim q$ &nbsp; • <b>المعاكس الإيجابي:</b> $\\sim q \\to \\sim p$.<br>• الشرطية تكافئ معاكسها الإيجابي، والعكس يكافئ المعكوس.", m: String.raw`p \to q \equiv \sim q \to \sim p \quad | \quad q \to p \equiv \sim p \to \sim q`},
-  {t: "3. قوانين دي مورغان", s: String.raw`\sim(p \vee q)`, d: "• <b>نفي الفصل:</b> نفي كل عبارة مع تحويل (أو) إلى (و).<br>• <b>نفي العطف:</b> نفي كل عبارة مع تحويل (و) إلى (أو).", m: String.raw`\sim(p \vee q) \equiv \sim p \wedge \sim q \quad | \quad \sim(p \wedge q) \equiv \sim p \vee \sim q`},
-  {t: "4. قانون الفصل والقياس المنطقي", s: String.raw`p \to q ,\; p`, d: "• <b>قانون الفصل:</b> إذا كانت $p \\to q$ صحيحة و $p$ صحيحة فإن $q$ صحيحة.<br>• <b>القياس المنطقي:</b> إذا كانت $p \\to q$ و $q \\to r$ صحيحتين فإن $p \\to r$ صحيحة.", m: String.raw`(p \to q) \wedge p \Rightarrow q \quad | \quad (p \to q) \wedge (q \to r) \Rightarrow p \to r`},
-  {t: "5. الزوايا والمستقيمات المتوازية", s: String.raw`m\angle 1 + m\angle 2 = 180^\circ`, d: "• المستقيم القاطع لمستقيمين متوازيين: <b>المتبادلة (داخلياً وخارجياً) والمتناظرة</b> متطابقة، و<b>المتحالفة</b> مجموعها $180^\\circ$.<br>• العكس صحيح: تطابق زوج منها يثبت التوازي.", m: String.raw`a \parallel b \Rightarrow \text{المتبادلة والمتناظرة متطابقة} \; , \; \text{المتحالفة} = 180^\circ`},
-  {t: "6. نقطة المنتصف وجمع القطع", s: String.raw`AB + BC = AC`, d: "• <b>نقطة المنتصف:</b> $\\overline{AM} \\cong \\overline{MB}$.<br>• <b>جمع الأطوال:</b> إذا وقعت $B$ بين $A$ و $C$ فإن $AB + BC = AC$.", m: String.raw`AM = MB \quad | \quad AB + BC = AC`},
-  {t: "7. خواص الأعداد الحقيقية", s: String.raw`a = b \Rightarrow b = a`, d: "• <b>الانعكاس:</b> $a = a$ &nbsp; • <b>التماثل:</b> $a = b \\Rightarrow b = a$ &nbsp; • <b>التعدي:</b> $a = b$ و $b = c$ فإن $a = c$.<br>• <b>التوزيع:</b> $a(b + c) = ab + ac$ &nbsp; • <b>الإبدال:</b> $a + b = b + a$ ، $ab = ba$.", m: String.raw`a(b + c) = ab + ac \quad | \quad a + b = b + a`},
-  {t: "8. ميل المستقيم", s: String.raw`m = \frac{y_2 - y_1}{x_2 - x_1}`, d: "• <b>الميل:</b> التغير الرأسي ÷ التغير الأفقي.<br>• المستقيم الأفقي ميله صفر ومعادلته $y = b$، والرأسي ميله غير معرف ومعادلته $x = a$.", m: String.raw`m = \frac{y_2 - y_1}{x_2 - x_1}`},
-  {t: "9. معادلة المستقيم", s: String.raw`y = mx + b`, d: "• <b>صيغة الميل والمقطع:</b> $m$ الميل و $b$ المقطع الصادي.<br>• <b>صيغة الميل ونقطة:</b> تُستخدم إذا عُلمت نقطة والميل.", m: String.raw`y = mx + b \quad | \quad y - y_1 = m(x - x_1)`},
-  {t: "10. التوازي والتعامد", s: String.raw`m_1 \cdot m_2 = -1`, d: "• <b>المستقيمان المتوازيان:</b> ميلاهما متساويان.<br>• <b>المستقيمان المتعامدان:</b> حاصل ضرب ميليهما $-1$ (أي مقلوب الميل بإشارة معاكسة)، ويُستثنى الأفقي والرأسي.", m: String.raw`m_1 = m_2 \;(\parallel) \quad | \quad m_1 \cdot m_2 = -1 \;(\perp)`},
-  {t: "11. المسافة ونقطة المنتصف", s: String.raw`d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}`, d: "• <b>المسافة بين نقطتين:</b> من نظرية فيثاغورس.<br>• <b>نقطة المنتصف:</b> متوسط الإحداثيين.", m: String.raw`d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2} \quad | \quad M = \left(\frac{x_1 + x_2}{2} , \frac{y_1 + y_2}{2}\right)`},
-  {t: "12. زوايا المثلث", s: String.raw`\angle A + \angle B + \angle C = 180^\circ`, d: "• مجموع زوايا المثلث $180^\\circ$.<br>• <b>الزاوية الخارجية:</b> تساوي مجموع الزاويتين الداخليتين البعيدتين عنها، ومع المجاورة لها $180^\\circ$.", m: String.raw`\angle A + \angle B + \angle C = 180^\circ \quad | \quad \text{الخارجية} = \text{مجموع البعيدتين}`},
-  {t: "13. تطابق المثلثات", s: String.raw`SSS \; SAS \; ASA \; AAS`, d: "• مسلمات التطابق: <b>SSS</b> (ثلاثة أضلاع)، <b>SAS</b> (ضلعان والزاوية المحصورة)، <b>ASA</b> و <b>AAS</b> (زاويتان وضلع).<br>• لا تكفي AAA ولا SSA.", m: String.raw`SSS \;|\; SAS \;|\; ASA \;|\; AAS`},
-  {t: "14. متباينة المثلث", s: String.raw`|a - b| < c < a + b`, d: "• مجموع طولي أي ضلعين أكبر من الثالث.<br>• الزاوية الكبرى تقابل الضلع الأطول والعكس.", m: String.raw`|a - b| < c < a + b`},
-  {t: "15. المثلثات الخاصة", s: String.raw`45^\circ\text{-}45^\circ\text{-}90^\circ`, d: "• <b>45-45-90:</b> الوتر $= \\sqrt{2} \\times$ الضلع.<br>• <b>30-60-90:</b> الضلع المقابل لـ $30^\\circ$ نصف الوتر، والمقابل لـ $60^\\circ$ يساوي $\\sqrt{3} \\times$ الضلع القصير.", m: String.raw`c = a\sqrt{2} \quad | \quad 1 : \sqrt{3} : 2`},
-  {t: "16. القطعة المنصفة في المثلث ومساحته", s: String.raw`DE = \frac{BC}{2}`, d: "• <b>القطعة المنصفة لضلعين:</b> توازي الضلع الثالث وطولها نصفه.<br>• <b>مساحة المثلث:</b> نصف القاعدة × الارتفاع.", m: String.raw`DE \parallel BC \; , \; DE = \frac{BC}{2} \quad | \quad A = \frac{1}{2} b h`},
-  {t: "17. المضلعات: الزوايا والأقطار", s: String.raw`(n - 2) \times 180^\circ`, d: "• <b>مجموع الزوايا الداخلية</b> لمضلع من $n$ ضلعاً، ومجموع الخارجية $360^\\circ$.<br>• <b>المنتظم:</b> قياس الزاوية الداخلية = المجموع ÷ $n$.<br>• عدد الأقطار الكلية $\\frac{n(n-3)}{2}$.", m: String.raw`S = (n - 2) \times 180^\circ \quad | \quad \theta = \frac{(n-2) \times 180^\circ}{n} \quad | \quad \frac{n(n-3)}{2}`},
-  {t: "18. الأشكال الرباعية", s: String.raw`\text{متوازي الأضلاع}`, d: "• <b>متوازي الأضلاع:</b> كل ضلعين متقابلين متوازيان ومتطابقان، والمتقابلة من زواياه متطابقة، والمتتالية متكاملة، والقطران ينصف كل منهما الآخر.<br>• <b>المستطيل:</b> قطراه متطابقان.<br>• <b>المعين:</b> قطراه متعامدان وينصفان زواياه.<br>• <b>المربع:</b> جمع خواص المستطيل والمعين.<br>• <b>شبه المنحرف:</b> فيه ضلعان فقط متوازيان.", m: String.raw`\text{المربع} = \text{مستطيل} + \text{معين}`},
-  {t: "19. التشابه", s: String.raw`AA \; SAS \; SSS`, d: "• <b>المضلعان المتشابهان:</b> زواياهما المتناظرة متطابقة وأضلاعهما المتناظرة متناسبة.<br>• <b>تشابه المثلثات:</b> AA أو SAS (ضلعان متناسبان وزاوية محصورة) أو SSS (ثلاثة أضلاع متناسبة).", m: String.raw`\frac{AB}{DE} = \frac{BC}{EF} = \frac{AC}{DF}`},
-  {t: "20. نظرية التناسب في المثلث", s: String.raw`\frac{AD}{DB} = \frac{AE}{EC}`, d: "• إذا وازى مستقيم أحد أضلاع المثلث وقطع الضلعين الآخرين قسمهما إلى أجزاء متناسبة.<br>• <b>منصف الزاوية</b> يقسم الضلع المقابل بنسبة الضلعين المجاورين.", m: String.raw`DE \parallel BC \Rightarrow \frac{AD}{DB} = \frac{AE}{EC} \quad | \quad \frac{BA}{BD} = \frac{CA}{CD}`},
-  {t: "21. نسب التشابه", s: String.raw`\text{نسبة المساحتين} = k^2`, d: "• معامل التشابه $k$ هو نسبة الأضلاع المتناظرة، وهو أيضاً نسبة المحيطين والارتفاعات والقطع المتوسطة والمنصفات.<br>• <b>نسبة المساحتين</b> = مربع معامل التشابه.", m: String.raw`\frac{P_1}{P_2} = k \quad | \quad \frac{A_1}{A_2} = k^2`},
-  {t: "22. الانعكاس", s: String.raw`(x, y) \to (x, -y)`, d: "• <b>حول محور السينات:</b> تتغير إشارة $y$.<br>• <b>حول محور الصادات:</b> تتغير إشارة $x$.<br>• <b>حول المستقيم $y = x$:</b> تتبدل الإحداثيات.", m: String.raw`x\text{-axis}: (x,-y) \quad | \quad y\text{-axis}: (-x,y) \quad | \quad y=x: (y,x)`},
-  {t: "23. الإزاحة والدوران", s: String.raw`(x, y) \to (-y, x)`, d: "• <b>دوران $90^\\circ$ عكس عقارب الساعة:</b> $(x,y)\\to(-y,x)$.<br>• <b>دوران $180^\\circ$:</b> $(x,y)\\to(-x,-y)$.<br>• <b>دوران $270^\\circ$ عكس الساعة:</b> $(x,y)\\to(y,-x)$.<br>• <b>الإزاحة:</b> إضافة مقدار ثابت للإحداثيات. والدوران عكس عقارب الساعة موجب.", m: String.raw`90^\circ: (-y,x) \quad | \quad 180^\circ: (-x,-y) \quad | \quad 270^\circ: (y,-x)`},
-  {t: "24. التمدد", s: String.raw`(x, y) \to (kx, ky)`, d: "• <b>التمدد بمعامل $k$:</b> يضرب الإحداثيين في $k$.<br>• $|k| > 1$ تكبير، و $0 < |k| < 1$ تصغير، و $|k| = 1$ تطابق.", m: String.raw`(x, y) \to (kx, ky) \quad , \quad k = \frac{\text{الصورة}}{\text{الأصل}}`},
-  {t: "25. الدائرة: المحيط والمساحة", s: String.raw`C = 2\pi r`, d: "• <b>المحيط:</b> $C = 2\\pi r = \\pi d$.<br>• <b>المساحة:</b> $A = \\pi r^2$.<br>• <b>حجم الكرة:</b> $\\frac{4}{3}\\pi r^3$.", m: String.raw`C = 2\pi r \quad | \quad A = \pi r^2 \quad | \quad V = \frac{4}{3}\pi r^3`},
-  {t: "26. طول القوس ومساحة القطاع", s: String.raw`\ell = \frac{x}{360} \times 2\pi r`, d: "• <b>طول القوس:</b> نسبة الزاوية المركزية إلى $360^\\circ$ من المحيط.<br>• <b>مساحة القطاع:</b> النسبة نفسها من مساحة الدائرة.", m: String.raw`\ell = \frac{x}{360} \times 2\pi r \quad | \quad A = \frac{x}{360} \times \pi r^2`},
-  {t: "27. الزاوية المحيطية", s: String.raw`m\angle = \frac{1}{2} m\widehat{AB}`, d: "• <b>الزاوية المحيطية:</b> قياسها نصف قياس القوس المقابل لها.<br>• <b>الزاوية المحيطية في نصف دائرة</b> قائمة ($90^\\circ$).<br>• الزوايا المقابلة في الرباعي الدائري متكاملة.", m: String.raw`m\angle = \frac{1}{2} m\widehat{AB} \quad | \quad \text{في نصف دائرة} = 90^\circ`},
-  {t: "28. معادلة الدائرة", s: String.raw`(x-h)^2 + (y-k)^2 = r^2`, d: "• مركزها $(h, k)$ ونصف قطرها $r$.<br>• إذا كان المركز نقطة الأصل: $x^2 + y^2 = r^2$.", m: String.raw`(x - h)^2 + (y - k)^2 = r^2`}
+  {t: "1. المنطق: النفي والعبارات المركبة", s: String.raw`p \wedge q \; , \; p \vee q`, d: "• <b>العطف (و) $p \wedge q$:</b> صحيحة فقط إذا كانت العبارتان صحيحتين.", m: String.raw`p \wedge q \quad | \quad p \vee q`},
+  {t: "2. العبارة الشرطية والمعكوس والمحاكس", s: String.raw`p \to q`, d: "• <b>الشرطية:</b> تكافئ معاكسها الإيجابي.", m: String.raw`p \to q \equiv \sim q \to \sim p`},
+  {t: "3. قوانين دي مورغان", s: String.raw`\sim(p \vee q)`, d: "• <b>نفي الفصل:</b> يحول (أو) إلى (و) مع نفي الطرفين.", m: String.raw`\sim(p \vee q) \equiv \sim p \wedge \sim q`},
+  {t: "4. ميل المستقيم", s: String.raw`m = \frac{y_2 - y_1}{x_2 - x_1}`, d: "• التغير الرأسي ÷ التغير الأفقي.", m: String.raw`m = \frac{y_2 - y_1}{x_2 - x_1}`},
+  {t: "5. معادلة الدائرة", s: String.raw`(x-h)^2 + (y-k)^2 = r^2`, d: "• مركزها $(h, k)$ ونصف قطرها $r$.", m: String.raw`(x - h)^2 + (y - k)^2 = r^2`}
 ];
 
 const impData = [
-  {t: "1. الحالة المبهمة", st: "الحالة المبهمة", d: "• <b>الحالة المبهمة:</b> الحالة التي يكون للمثلث فيها <b>حلان</b> تُسمّى الحالة المبهمة.", m: String.raw`\text{مثلث له حلان} \Rightarrow \text{الحالة المبهمة}`},
-  {t: "2. رموز الدوال العكسية المثلثية", s: String.raw`y = \text{Arcsin}\,x`, d: "• يُرمز للدوال العكسية أحياناً بـ: <b>Arcsin</b> للجيب العكسية، و<b>Arccos</b> لجيب التمام العكسية، و<b>Arctan</b> للظل العكسية.<br>• $\\sin^{-1}$ دالة عكسية تُستخدم لإيجاد <b>الزاوية</b> إذا عُلمت قيمة الجيب، بينما $\\csc$ هي <b>مقلوب</b> الجيب العادية.", m: String.raw`y=\text{Arcsin}\,x \;|\; y=\text{Arccos}\,x \;|\; y=\text{Arctan}\,x \quad ; \quad \sin^{-1}(0.5)=30^\circ \quad ; \quad \csc x = \frac{1}{\sin x}`},
-  {t: "3. الدالة الأسية", s: String.raw`f(x) = b^x`, d: "• <b>الدالة الأسية:</b> $f(x) = b^x$ حيث $b > 0$ و $b \\neq 1$.<br>• متصلة ومتباينة، <b>مجالها</b> مجموعة الأعداد الحقيقية، و<b>مداها</b> الأعداد الحقيقية الموجبة.<br>• لها خط تقارب أفقي هو المحور $x$، ويمر منحناها دائماً بالنقطة $(0,1)$.", m: String.raw`f(x) = b^x \;,\; b>0,\; b\neq 1 \quad | \quad \text{مجال: } \mathbb{R} \;,\; \text{مدى: } (0,\infty) \quad | \quad (0,1)`},
-  {t: "4. المجموع الجزئي للمتسلسلة الحسابية", s: String.raw`S_n = \frac{n}{2}(a_1 + a_n)`, d: "• <b>الصيغة العامة:</b> تعتمد على تعريف المتتابعة الحسابية وحدودها.<br>• <b>الصيغة البديلة:</b> تُشتق من الصيغة العامة ويمكن استعمالها بدلاً عنها.", m: String.raw`S_n = \frac{n}{2}(a_1 + a_n) \quad | \quad S_n = \frac{n}{2}\left[2a_1 + (n-1)d\right]`},
-  {t: "5. الدالة العكسية", s: String.raw`[f \circ g](x) = x`, d: "• تأكد أن التركيبين $[f \\circ g](x)$ و $[g \\circ f](x)$ يساوي كل منهما <b>الدالة المحايدة</b> $I(x) = x$؛ وذلك لتكون كل من الدالتين دالة عكسية للأخرى.", m: String.raw`[f \circ g](x) = [g \circ f](x) = I(x) = x`},
-  {t: "6. التحليل: فرق ومجموع مكعبين", s: String.raw`a^3 - b^3`, d: "• يمكن اعتبار كثيرة الحدود فرقاً بين <b>مربعين</b> أو فرقاً/مجموعاً بين <b>مكعبين</b>. وفي مثل $x^6 - y^6$ يجب اعتبارها أولاً <b>فرقاً بين مربعين</b> قبل التحليل تسهيلاً له.<br>• عند وجود 6 حدود: حلّل أولاً <b>بتجميع الحدود</b>.", m: String.raw`a^3 - b^3 = (a-b)(a^2+ab+b^2) \quad | \quad a^3 + b^3 = (a+b)(a^2-ab+b^2) \quad | \quad x^6 - y^6 = (x^3+y^3)(x^3-y^3)`},
-  {t: "7. حل معادلات كثيرات الحدود بالتحليل", s: String.raw`x^3 - 1000 = 0`, d: "• تطبّق طرق حل المعادلات التربيعية في حل معادلات كثيرات الحدود ذات الدرجات الأعلى.<br>• مثال (هندسة): حجم الجزء المتبقي بين المكعبين $(2x)^3 - x^3 = 7000$ فيكون $x = 10$، وبُعدا المكعبين $10\\text{cm}$ و $20\\text{cm}$.", m: String.raw`(2x)^3 - x^3 = 7000 \Rightarrow x^3 = 1000 \Rightarrow x = 10`},
-  {t: "8. قسمة دالتين", st: "قسمة دالتين", d: "• يُكتفى عند إيجاد ناتج قسمة دالتين بكتابتهما في صورة <b>دالة نسبية</b>، وتحديد <b>مجالها</b> من دون إجراء عملية القسمة.", m: String.raw`\frac{f(x)}{g(x)} \;,\; g(x) \neq 0`},
-  {t: "9. العبارة والمعادلة والدالة النسبية", st: "نسبية: عبارة / معادلة / دالة", d: "• <b>العبارة النسبية:</b> نسبة بين كثيرتي حدود (لا توجد علامة مساواة).<br>• <b>المعادلة النسبية:</b> معادلة تحتوي على عبارة نسبية أو أكثر (لإيجاد قيمة المجهول).<br>• <b>الدالة النسبية:</b> دالة بصيغة $f(x)$ نسبية (للتمثيل البياني ودراسة السلوك).<br>• <b>المركب</b> متغيرين في البسط، و<b>المشترك</b> متغيرين في المقام.", m: String.raw`\text{عبارة} = \frac{P(x)}{Q(x)} \quad | \quad \text{معادلة: } \frac{P}{Q} = \frac{R}{S} \quad | \quad \text{دالة: } f(x)=\frac{P(x)}{Q(x)}`},
-  {t: "10. المعادلات النسبية في مسائل الحركة", s: String.raw`d = rt`, d: "• المعادلة التي تربط المسافة $d$ والسرعة $r$ والزمن $t$: $d = rt$، ولها شكلان آخران: $r = \\frac{d}{t}$ و $t = \\frac{d}{r}$.<br>• في مسائل التيار أو الريح: السرعة مع الاتجاه $x + c$ وعكسه $x - c$، والزمن الكلي = زمن الذهاب + زمن العودة.", m: String.raw`d = rt \quad | \quad r = \frac{d}{t} \quad | \quad t = \frac{d}{r}`},
-  {t: "11. الأسس النسبية والجذور", s: String.raw`P = c(1+r)^n`, d: "• يمكن استعمال الصيغة $P = c(1+r)^n$ لتقدير الثمن المستقبلي لسلعة اعتماداً على التضخم المالي: $P$ الثمن المستقبلي، $c$ الثمن الحالي، $r$ معدل التضخم السنوي، $n$ عدد السنوات.<br>• تبسيط العبارات الجذرية يتم باستعمال خواص العمليات على الجذور. ومثال القوانين الفيزيائية: $T = 2\\pi\\sqrt{\\frac{L}{g}}$ حيث $g = 32$ قدماً لكل ثانية مربعة.", m: String.raw`P = c(1+r)^n \quad | \quad P = c(1+r)^{\frac{1}{2}} \quad | \quad T = 2\pi\sqrt{\frac{L}{g}}`},
-  {t: "12. سعة الدالة المثلثية", s: String.raw`A = \frac{\max - \min}{2}`, d: "• سعة منحنى دالة الجيب أو منحنى دالة جيب التمام تساوي <b>نصف الفرق</b> بين القيمة العظمى والقيمة الصغرى للدالة.", m: String.raw`\text{السعة} = \frac{\text{القيمة العظمى} - \text{القيمة الصغرى}}{2}`},
-  {t: "13. معادلة الدائرة", s: String.raw`(x-h)^2 + (y-k)^2 = r^2`, d: "• جميع نقاط الدائرة تبعد مسافات متساوية عن مركزها، فتُشتق معادلتها من <b>صيغة المسافة بين نقطتين</b>.<br>• مركزها نقطة الأصل: $x^2 + y^2 = r^2$، ومركزها $(h,k)$: $(x-h)^2+(y-k)^2=r^2$.<br>• <b>مسلّمة إقليدس:</b> يمكن رسم دائرة وحيدة بنصف قطر معلوم باختيار أي نقطة لتكون مركزاً لها.", m: String.raw`d = \sqrt{(x_2-x_1)^2 + (y_2-y_1)^2} \quad | \quad r^2 = (x-h)^2 + (y-k)^2`},
-  {t: "14. معادلة الدائرة بدلالة ثلاث نقاط", st: "دائرة تمر بثلاث نقاط", d: "• مثّل المثلث $ABC$ بيانياً، ثم أنشئ <b>عمودين منصفين</b> لضلعين من أضلاعه لتعيين <b>مركز الدائرة</b> (العمود المنصف لوتر في الدائرة هو قطر لها).<br>• أوجد نصف القطر ثم اكتب المعادلة.<br>• مثال: المركز $(-4,3)$ ونصف القطر $4$ فتكون المعادلة $(x+4)^2 + (y-3)^2 = 16$.", m: String.raw`(x+4)^2 + (y-3)^2 = 16`},
-  {t: "15. طول القوس", s: String.raw`\ell = \frac{x}{360} \cdot 2\pi r`, d: "• <b>طول القوس:</b> المسافة على الدائرة بين نقطتين، ويُقاس بوحدات الطول، بينما قياس القوس يُعطى بالدرجات.<br>• نسبة طول القوس إلى محيط الدائرة = نسبة قياس القوس بالدرجات إلى $360^\\circ$.", m: String.raw`\frac{\ell}{2\pi r} = \frac{x^\circ}{360^\circ} \quad \Rightarrow \quad \ell = \frac{x}{360} \cdot 2\pi r`},
-  {t: "16. المماسات والمضلعات المحيطة بدائرة", st: "المماس المشترك والمضلع المحيط", d: "• <b>تحديد المماسات:</b> لا تفترض أن القطع المستقيمة مماسات لمجرد أنها تبدو كذلك، إلا إذا طُلب ذلك أو وُجد رمز الزاوية القائمة أو أكدت الأطوال ذلك.<br>• <b>المماس المشترك:</b> مستقيم أو نصف مستقيم أو قطعة مستقيمة تمس الدائرتين في المستوى نفسه.<br>• <b>المضلع المحيط بدائرة:</b> كل ضلع من أضلاعه مماس للدائرة. وإذا مسّت الدائرة بعض الأضلاع ولم تمسّها جميعها فلا يُعدّ محيطاً بها.", m: String.raw`\text{مضلع محيط بدائرة} \Leftrightarrow \text{كل ضلع مماس للدائرة}`},
-  {t: "17. التماثل في الأشكال الثلاثية الأبعاد", st: "تماثل حول مستوى / محور", d: "• <b>تماثل حول مستوى:</b> إذا أمكن تقسيم الشكل بمستوى إلى شكلين متطابقين (مستوى التماثل: يقسم الشكل إلى نصفين متطابقين بحيث يكون كل منهما صورة للآخر).<br>• <b>تماثل حول محور:</b> إذا أمكن تدوير الشكل حول المحور بزاوية بين $0^\\circ$ و $360^\\circ$ ليصبح كما كان في وضعه الأصلي.<br>• <b>المنشور:</b> مجسم متعدد السطوح له قاعدتان متطابقتان.", m: String.raw`\text{مستوى التماثل} \to \text{نصفان متطابقان} \quad | \quad \text{محور التماثل} \to \text{تدوير بين } 0^\circ \text{ و } 360^\circ`},
-  {t: "18. أنواع التبرير", st: "استنتاجي / استقرائي", d: "• <b>التبرير الاستنتاجي:</b> يعتمد على <b>حقيقة أو قانون</b> (مثال: غاب سعد 15 حصة فسيُحرم من الاختبار).<br>• <b>التبرير الاستقرائي:</b> يعتمد على <b>الملاحظة</b> (مثال: لاحظ الطبيب أن خالد يأتي دائماً في موعده فسوف يأتي في الموعد القادم).<br>• <b>قانون الاستدلال المنطقي:</b> إذا كان $JK = KL$ فإن $K$ منتصف $\\overline{JL}$ <b>غير صحيحة أحياناً</b>؛ لأن $K$ قد تكون على شكل رأس مثلث إذا لم يمر $\\overline{JL}$ بالنقطة $K$.", m: String.raw`\text{استنتاجي} \to \text{حقيقة / قانون} \quad | \quad \text{استقرائي} \to \text{ملاحظة}`},
-  {t: "19. البرهان غير المباشر", st: "برهان بالتناقض", d: "• <b>البرهان غير المباشر</b> هو برهان بالتناقض: تفترض فيه أن المطلوب <b>غير صحيح</b>، ثم تصل إلى نتيجة تناقض المعطيات أو حقيقة مثبتة من قبل أو مسلّمة أو تعريفاً.", m: String.raw`\text{افترض أن المطلوب خاطئ} \Rightarrow \text{تناقض} \Rightarrow \text{المطلوب صحيح}`},
-  {t: "20. الزوايا والمستقيمات المتوازية", s: String.raw`a \parallel b`, d: "• إذا قطع قاطع مستقيمين متوازيين فإن:<br>• الزوايا <b>المتناظرة</b> متطابقة ← <b>مسلّمة</b>.<br>• الزوايا <b>المتبادلة داخلياً</b> متطابقة ← نظرية.<br>• الزوايا <b>المتبادلة خارجياً</b> متطابقة ← نظرية.<br>• الزوايا <b>المتحالفة</b> متكاملة ← نظرية.<br>• زاويتا الارتفاع والانخفاض للحالة الواحدة متطابقتان لأنهما زاويتان داخليتان متبادلتان لخطين متوازيين.", m: String.raw`\text{متناظرة} = \text{متبادلة} = \text{متطابقة} \quad | \quad \text{متحالفة} = 180^\circ`},
-  {t: "21. علاقات التوازي والتخالف في المكعب", st: "3 متوازية - 4 متقاطعة - 4 متخالفة", d: "• لكل ضلع (حرف) في المكعب:<br>• <b>3</b> أضلاع موازية له.<br>• <b>4</b> أضلاع تقاطعه.<br>• <b>4</b> أضلاع تخالفه.<br>• من الممكن أن يكون هناك <b>خط مستقيم يقع في مستويين</b> (خط تقاطع مستويين).", m: String.raw`3 \;\text{موازية} \quad | \quad 4 \;\text{متقاطعة} \quad | \quad 4 \;\text{متخالفة}`},
-  {t: "22. البعد بين نقطة ومستقيم", s: String.raw`d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}`, d: "• البعد بين المستقيم $Ax + By + C = 0$ والنقطة $(x_0, y_0)$.<br>• إذا كان المستقيم $\\ell$ بصورة $y = mx + b$: (1) أوجد $m$ إن لزم، (2) حوّل $\\ell$ إلى صيغة الميل ونقطة، (3) حوّله إلى $Ax+By+C=0$ (حيث $A$ و $B$ معاملات)، (4) عوّض بالقانون.", m: String.raw`d = \frac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}`},
-  {t: "23. البعد بين مستقيمين متوازيين", s: String.raw`d = \frac{|b_2 - b_1|}{\sqrt{m^2 + 1}}`, d: "• المستقيمان $y = mx + b$ أو $y = $ عدد: إن كان بصورة $y = mx + b$ نعوّض بالقانون، وإن كان بصورة $y = $ عدد نعوّض عن $b$ بالعدد وعن $m$ بصفر.<br>• <b>مراكز الدائرة في مثلث:</b> الداخلية دائماً داخل المثلث (منصفات الزوايا)، والخارجية قد تكون: داخل المثلث أو خارجه أو على أحد أضلاع المثلث (منصفات الأضلاع).", m: String.raw`d = \frac{|b_2 - b_1|}{\sqrt{m^2 + 1}}`},
-  {t: "24. التغير المشترك والمركب", st: "تغير مشترك / مركب", d: "• <b>التغير المشترك:</b> يحدث عندما تتغير كمية ما طردياً مع حاصل ضرب كميتين أخريين أو أكثر.<br>• <b>التغير المركب:</b> يحدث عندما تتغير كمية ما طردياً أو عكسياً أو كليهما معاً مع كميتين أخريين أو أكثر.", m: String.raw`y = kxz \;\text{(مشترك)} \quad | \quad y = \frac{kx}{z} \;\text{(مركب)}`},
-  {t: "25. تطبيقات الدوال الجذرية والخطية", s: String.raw`v = -7t + 30`, d: "• معادلة المستقيم من نقطتين: أوجد الميل $m = \\frac{y_2 - y_1}{x_2 - x_1}$ ثم استعمل صيغة الميل ونقطة $y - y_1 = m(x - x_1)$.<br>• مثال (فيزياء): مركبة تسير بسرعة $30\\,m/s$ وبعد ثانيتين أصبحت $16\\,m/s$ فيكون $m = -7$ وتكون المعادلة $v = -7t + 30$.<br>• مساحة المثلث بصيغة هيرون: $A = \\sqrt{s(s-a)(s-b)(s-c)}$ حيث $s = \\frac{1}{2}(a+b+c)$.", m: String.raw`v - 30 = -7(t - 0) \Rightarrow v = -7t + 30 \quad | \quad A = \sqrt{s(s-a)(s-b)(s-c)}`}
+  {t: "1. الحالة المبهمة", st: "الحالة المبهمة", d: "• الحالة التي يكون للمثلث فيها <b>حلان</b>.", m: String.raw`\text{مثلث له حلان} \Rightarrow \text{الحالة المبهمة}`},
+  {t: "2. الدالة الأسية", s: String.raw`f(x) = b^x`, d: "• مجالها $\mathbb{R}$ ومداها $(0,\infty)$.", m: String.raw`f(x) = b^x \;,\; b>0,\; b\neq 1`}
 ];
 
 const CARD_SETS = {
@@ -1422,7 +960,7 @@ const curriculumBooks = [
   {name: "الكيمياء", icon: "🧪", file: "Chemistry_bookQs_compressed.pdf", pages: 189},
   {name: "الرياضيات - أول ثانوي", icon: "📐", file: "Math_1st_secondary_bookQs_compressed_under25MB.pdf", pages: 283},
   {name: "الرياضيات - ثاني ثانوي", icon: "📏", file: "Math_2nd_secondary_bookQs_compressed.pdf", pages: 243},
-  {name: "الرياضيات - أهم ما في الكتاب (للمبكر)", icon: "⭐", file: "Important_mathbook.pdf", desc: "أهم ما في كتاب الرياضيات: إرشادات ومسائل وشروحات (ما هو محدد بالأحمر فائق الأهمية).", cards: true}
+  {name: "الرياضيات - أهم ما في الكتاب (للمبكر)", icon: "⭐", file: "Important_mathbook.pdf", desc: "أهم ما في كتاب الرياضيات: إرشادات ومسائل وشروحات.", cards: true}
 ];
 
 function buildCurriculum() {
@@ -1464,9 +1002,9 @@ function toggleImpCards() {
 }
 
 const pulleyQuests = [
-  {q: "1- في آلة أتوود، كتلتان m1 = 5 kg و m2 = 3 kg معلقتان بخيط مهمل الكتلة على بكرة ملساء، احسب التسارع (a) باعتراض g = 10 m/s^2:", opts: ["2.5 m/s^2", "1.25 m/s^2", "5.0 m/s^2", "10 m/s^2"], ans: 0},
+  {q: "1- في آلة أتوود، كتلتان m1 = 5 kg و m2 = 3 kg معلقتان بخيط مهمل الكتلة على بكرة ملساء، احسب التسارع (a) بافتراض g = 10 m/s^2:", opts: ["2.5 m/s^2", "1.25 m/s^2", "5.0 m/s^2", "10 m/s^2"], ans: 0},
   {q: "2- في نفس آلة أتوود السابقة، احسب قوة الشد (T) في الخيط:", opts: ["37.5 N", "45.0 N", "25.0 N", "60.0 N"], ans: 0},
-  {q: "3- جسم كتلته 10 kg يتحرك على سطح أفقي أملس ب تأثير قوة محصلة 20 N، يكون تسارعه:", opts: ["0.5 m/s^2", "2.0 m/s^2", "5.0 m/s^2", "200 m/s^2"], ans: 1},
+  {q: "3- جسم كتلته 10 kg يتحرك على سطح أفقي أملس بتأثير قوة محصلة 20 N، يكون تسارعه:", opts: ["0.5 m/s^2", "2.0 m/s^2", "5.0 m/s^2", "200 m/s^2"], ans: 1},
   {q: "4- إذا وضع جسم على مستوى مائل يميل بزاوية 30 درجة، فإن المركبة الموازية لوزنه ($W_x$) تساوي:", opts: ["0.5 mg", "0.86 mg", "mg", "صفر"], ans: 0},
   {q: "5- معامل الاحتكاك الحركي يعتمد بشكل أساسي على:", opts: ["طبيعة السطحين المتلامسين فقط", "سرعة الحركة للجسم", "مساحة سطح التلامس", "كتلة الجسم المتحرك"], ans: 0},
   {q: "6- في حالة صعود مصعد بتسارع (a)، فإن قوة الشد في حبل التعليق مقارنة بالوزن الحقيقي تكون:", opts: ["أكبر من الوزن الحقيقي T = m(g+a)", "أقل من الوزن الحقيقي", "تساوي الوزن الحقيقي تماماً", "تساوي الصفر"], ans: 0}
@@ -1517,104 +1055,21 @@ function submitPulleyTest() {
 const skillQuests = [
   [
     {q: "1- أي من المصادر التالية يعتبر الأكثر موضوعية ودقة عند البحث عن العلاقة بين السمنة والمشروبات الغازية ؟", opts: ["استبيانات شركات المشروبات", "دورية علمية محكمة في التغذية", "دراسة متطوعين غير متخصصين", "تقرير وزارة النقل"], ans: 1},
-    {q: "2- خالد يخطط لإجراء بحث حول الغش التجاري خلال أزمة كورونا، ما هو المصدر الأكثر موثوقية ؟", opts: ["التقرير السنوي لوزارة التجارة", "تقرير وزارة الصحة لكورونا", "ورقة بحثية عن سلوك المستهلك", "استبيانات دول أخرى"], ans: 0},
-    {q: "3- إذا أردت البحث عن فوائد الشاي باستثناء الشاي الأخضر، ماذا تكتب في محرك البحث ؟", opts: ["فوائد الشاي \"الخضر\"", "فوائد الشاي : الأخضر", "فوائد الشاي - الأخضر", "فوائد الشاي"], ans: 2},
-    {q: "4- طلب من خبير البحث عن العوامل المؤثرة في كفاءة الموظفين، ما الأسلوب المناسب لجمع البيانات ؟", opts: ["البحث في الإنترنت عن تقارير مشابهة", "دراسة مسحية باستبيان للموظفين", "دعوة خبراء للشركة وسؤالهم", "توزيع مكافآت مالية"], ans: 1},
-    {q: "5- المكان الأكثر دقة وموثوقية للبحث عن معلومة علمية عبر الإنترنت:", opts: ["مدونة شخصية", "ويكيبيديا الحرة", "ورقة علمية محكمة", "مواقع التواصل الاجتماعي"], ans: 2},
-    {q: "6- من الحجج التي تدعم عدم موثوقية بعض مصادر الإنترنت:", opts: ["أنها سهلة الوصول", "اختلاط المعلومات العلمية بالدعائية والأخبارية", "أنها مجانية بالكامل", "تتحدث بصفة مستمرة"], ans: 1},
-    {q: "7- المكان الأكثر موثوقية للبحث عن أضرار القهوة:", opts: ["موقع عشاق القهوة", "الهيئة العامة للغذاء والدواء", "موقع نصائح يومية منوع", "مقالات شركات القهوة"], ans: 1},
-    {q: "8- ضخامة محتوى الإنترنت حالياً تستوجب بالضرورة:", opts: ["العودة الكاملة للكتب الورقية", "إيقاف البحث التقني", "إضافة معايير تقويم وتصفية للمعلومات", "الاعتماد على منصات التواصل"], ans: 2},
-    {q: "9- عملية ترتيب الباحث للمصادر العلمية في مجلدات لتسهيل الرجوع لها تسمى:", opts: ["تصنيف", "استنباط", "مقارنة", "استقراء"], ans: 0},
-    {q: "10- الروابط الإلكترونية التي تنتهي بـ gov تتبع لجهات:", opts: ["حكومية", "تعليمية", "تجارية", "غير ربحية"], ans: 0},
-    {q: "11- أراد فهد توقع فترة انتهاء كورونا عالمياً، ما هو المصدر الأنسب للإعتماد عليه ؟", opts: ["معدلات الوفيات من وزارة الصحة السعودية", "مجلة اقتصادية عالمية", "تقارير رسمية دولية عن الإصابات ودورة الفيروس", "استبيانات أشخاص معنيين"], ans: 2},
-    {q: "12- إذا كانت نتائج ورقة بحثية لا تتطابق مع نتائجك، فما هو التصرف السليم ؟", opts: ["الاستشهاد بها على كل حال", "تجاهلها والبحث عن مصدر آخر", "الاستشهاد بها بلا مصدر", "اختلاق نتائج جديدة"], ans: 1},
-    {q: "13- الرمز C على المنتجات يدل على:", opts: ["شعار الشركة المصنعة", "حقوق النشر (Copyrights)", "رخصة تشغيل دولية", "علامة تجارية مسجلة"], ans: 1},
-    {q: "14- توقعات بأن النفط سيقل وسيتلاشى تدريجياً، تُعتبر هذه العبارة بمثابة ...", opts: ["إشاعة", "خبر كاذب", "حقيقة علمية مطلقة", "رأي أو توقع احتمالي"], ans: 3},
-    {q: "15- ضخامة المعلومات المغلوطة بالإنترنت توجب:", opts: ["إلغاء الاعتماد على التقنية", "توظيف باحثين فقط", "إضافة معايير لتقويم وتقييم المعلومات وتصنيفها", "الاعتماد على المكتبات التقليدية"], ans: 2},
-    {q: "16- الدالة المستخدمة في Excel لحساب رواتب الموظفين بعد الشروط والخصومات:", opts: ["COUNT", "SQL.P", "IF", "SUM"], ans: 2},
-    {q: "17- الأسلوب الأنسب لتمثيل مجموع المدفوعات الشهرية ونسبة كل منها هو:", opts: ["رسم بياني بالأعمدة", "رسم خطي زمني", "رسم دائري نسبوي", "جدول نصي بسيط"], ans: 2}
+    {q: "2- اختصار لوحة المفاتيح لتغيير لغة الكتابة في النظام هو:", opts: ["Ctrl + Shift", "Alt + Shift", "Win + Alt", "Ctrl + Alt"], ans: 1}
   ],
   [
-    {q: "1- اختصار لوحة المفاتيح لتغيير لغة الكتابة في النظام هو:", opts: ["Ctrl + Shift", "Alt + Shift", "Win + Alt", "Ctrl + Alt"], ans: 1},
-    {q: "2- لحساب الدرجة المتوسطة لاختبارين في الخلية N11 و N12 ببرنامج Excel:", opts: ["(N11+N12)/2", "N11+N12/2", "$N11+N12/2", "(N11-N12)/2"], ans: 0},
-    {q: "3- التطبيق الأنسب لحساب المصاريف بدون آلة حاسبة:", opts: ["Word", "Excel", "PowerPoint", "Notepad"], ans: 1},
-    {q: "4- امتداد الملفات الخاص ببرنامج الجداول الحسابية Excel هو:", opts: ["docx", "xlsx", "pptx", "jpg"], ans: 1},
-    {q: "5- من أشهر برامج التخزين السحابي الإلكتروني:", opts: ["Dropbox", "PowerPoint", "Teams", "Photoshop"], ans: 0},
-    {q: "6- الأداة الأنسب لصنع رزنامة أعمال إلكترونية قابلة للمشاركة:", opts: ["Google Calendar", "Microsoft Word", "Teams", "Dropbox"], ans: 0},
-    {q: "7- ماجد يريد إنتاج عرض تقديمي مع فريق عمله في مدن مختلفة، الخيار الأمثل:", opts: ["إنشاء ملف مشارك عبر الإنترنت ومناقشته", "العمل بمفرده تماماً", "طباعة نسخ ورقية وإرسالها بالبريد", "اجتماع صوتي بدون ملفات"], ans: 0},
-    {q: "8- الطريقة الأفضل لمقارنة كفاءة الموظفين بصرياً:", opts: ["تمثيل بياني بالأعمدة", "تمثيل خطي", "تمثيل دائري", "جدول بياني"], ans: 0},
-    {q: "9- التطبيق الأمثل لإعداد السجلات المالية وحساباتها للشركات:", opts: ["Word", "Excel", "PowerPoint", "Skype"], ans: 1},
-    {q: "10- زر لوحة المفاتيح المخصص لبدء عرض الشرائح في PowerPoint هو:", opts: ["F4", "F5", "F6", "F7"], ans: 1},
-    {q: "11- بناءً على المخطط البياني للإجراءات الوقائية لجائحة كورونا:", opts: ["نسبة العمل عن بعد تجاوزت حاجز 60%", "العلاج المجاني هو الوحيد الأقل من 20%", "النسبة بين الإجازات وموارد الوقاية متباينة", "جميعها أقل من 40% باستثناء واحدة"], ans: 0},
-    {q: "12- اختصار لوحة المفاتيح لحفظ المستند في برنامج Word:", opts: ["Ctrl + S", "Ctrl + C", "Ctrl + P", "Ctrl + X"], ans: 0},
-    {q: "13- نسبة تقدم الشركة ب من 2011 إلى 2012 بناءً على الرسم المرفق:", opts: ["100%", "50%", "60%", "40%"], ans: 0},
-    {q: "14- إرسال بريد إلكتروني لعدة مستلمين دون رؤيتهم لعناوين بعضهم يكون عبر حقل:", opts: ["CC", "BCC", "TO", "BC"], ans: 1},
-    {q: "15- وظيفة الاختصار Ctrl + F2 في برنامج Word:", opts: ["إعادة تسمية", "حفظ مستند", "فتح ملف جديد", "معاينة الطباعة"], ans: 3},
-    {q: "16- دلالة خط كفاءة الموظف بنهاية السنة في الرسم البياني:", opts: ["متزايدة باستمرار", "متناقصة بوضوح", "ثابتة تماماً", "غير قابلة للتحديد بدقة"], ans: 3},
-    {q: "17- ماذا ينتج عند الضغط على مفتاح F12 في برنامج Microsoft Word؟", opts: ["فتح الصفحة", "إغلاق المستند", "حفظ سريع", "نافذة الحفظ باسم (Save As)"], ans: 3}
+    {q: "1- امتداد الملفات الخاص ببرنامج الجداول الحسابية Excel هو:", opts: ["docx", "xlsx", "pptx", "jpg"], ans: 1}
   ],
   [
-    {q: "1- المكون المسؤول عن تحويل النصوص والرسومات الورقية إلى بيانات رقمية هو:", opts: ["الراسم البياني", "المحول الرقمي (Digitizer)", "القارئ الرقمي", "برنامج Excel"], ans: 1},
-    {q: "2- من الشكل البياني للسيارتين أ و ب، الاستنتاج الصحيح هو:", opts: ["ارتفاع سعر ب في 2017 وانخفاض أ مقارنة بـ 2015", "ارتفاع سعر الكلتين في 2017", "ارتفاع سعر أ فقط وانخفاض ب", "انخفاض أسعار السيارتين تماماً"], ans: 0},
-    {q: "3- التمثيل البياني الأنسب لإظهار نسب ومقارنات المبيعات في جدول Excel هو:", opts: ["تمثيل دائري نسبي", "تمثيل بالأعمدة", "تمثيل خطي", "جدول تفصيلي"], ans: 0},
-    {q: "4- الموظف الذي يريد تنسيق مواعيد اجتماعاته وجدولته يختار من أوفيس:", opts: ["Excel", "Access", "Word", "Outlook"], ans: 3},
-    {q: "5- اختصار فتح مستند أو ملف جديد في برنامج Word:", opts: ["CTRL + R", "CTRL + N", "CTRL + S", "CTRL + W"], ans: 1},
-    {q: "6- برنامج أوفيس الأنسب لإنشاء سجل أسماء وأعمار ورواتب الموظفين:", opts: ["Word", "PowerPoint", "Excel", "Publisher"], ans: 2},
-    {q: "7- لإنشاء قاعدة بيانات متكاملة ومترابطة لتنظيم بيانات الموظفين نستخدم:", opts: ["Word", "Microsoft Access", "Excel", "PowerPoint"], ans: 1},
-    {q: "8- ما هو الرقم الذي يمثل 20% من العدد 200؟", opts: ["20", "30", "40", "50"], ans: 2},
-    {q: "9- شركة زادت أرباحها بنسبة 2% بالسنة الأولى و 3% بالثانية، نسبة الزيادة الكلية:", opts: ["5%", "5.06%", "6.05%", "5% تقريباً"], ans: 1},
-    {q: "10- في اجتماع لـ 8 أشخاص، إذا صافح كل شخص الآخرين مرة واحدة، عدد المصافحات الكلي:", opts: ["28", "56", "16", "24"], ans: 0},
-    {q: "11- كعكة مخزونها (600:450:300) بنسبة (3:2:1)، أكبر كمية استخدام ممكنة هي:", opts: ["200:400:600", "200:300:600", "300:450:600", "300:450:150"], ans: 0},
-    {q: "12- ماجد صرف نصف ماله، ثم ثلثي الباقي، ثم 20 ريالاً ولم يبق معه شيء، كم كان معه؟", opts: ["60", "100", "120", "80"], ans: 2},
-    {q: "13- مؤشر وقود على الربع، تم تعبئته بـ 20 لتر فأصبح ثلاثة أرباع، فما السعة الكلية للخزان؟", opts: ["30", "40", "45", "50"], ans: 1},
-    {q: "14- مدينة ارتفعت حرارتها تدريجياً ثم استقرت عند قيمة ثابتة، الرسم الذي يمثلها:", opts: ["m1", "m2", "m3", "m4"], ans: 2},
-    {q: "15- خزان مياه مصبوه الأول بـ 8 ساعات والثاني 12 والثالث 24، لو فتحت معاً تستغرق:", opts: ["3 ساعات", "4 ساعات", "6 ساعات", "5 ساعات"], ans: 0},
-    {q: "16- وزن ماجد أكثر من خالد بـ 15، وأحمد ضعف ماجد، ويوسف 79 وهو يساوي أحمد، فما وزن خالد؟", opts: ["24.5", "25", "26", "24"], ans: 0},
-    {q: "17- أرض مساحتها 750 متر وسعرها بضريبة 2.5% هو 300,000، سعر المتر قبل الضريبة:", opts: ["300", "390", "400", "350"], ans: 0},
-    {q: "18- محل يبيع سلعتين أ (تكلفتها 30 تباع بـ 50) وب (تكلفتها 30 تباع بـ 75). باع 55 من أ بإيرادات س و 60 من ب بربح ص، قارن بين س و ص:", opts: ["س أكبر من ص", "ص أكبر من س", "س و ص متساويان", "المعطيات غير كافية"], ans: 1}
+    {q: "1- ما هو الرقم الذي يمثل 20% من العدد 200؟", opts: ["20", "30", "40", "50"], ans: 2}
   ],
   [
-    {q: "1- أحمد ركض 5 دورات بمضمار 400 متر وعبدالله 9 دورات بمضمار 700 قدم (المتر=3.28 قدم)، إذن:", opts: ["أحمد ركض أكثر من عبدالله", "عبدالله ركض أكثر من أحمد", "المسافتان متساويتان", "المعطيات غير كافية"], ans: 0},
-    {q: "2- كيسان بطاطس: الكبير متوسط رقاقته 200 جرام، والصغير 400 جرام، بناءً على ذلك:", opts: ["كمية الكبير أكبر", "كمية الكبير أقل", "الكميتان متساويتان", "المعطيات غير كافية لتحديد الكمية"], ans: 3},
-    {q: "3- شخص استثمر 100 وتضاعف للمثلين سنوياً، وآخر 150 وتضاعف 3 أمثال، مجموع استثمارهما بعد 5 و 4 سنوات:", opts: ["1000 و 1800", "3000 و 3600", "3600 و 12150", "1500 و 3600"], ans: 2},
-    {q: "4- المسافة بين ينبع والمدينة 350 كم وسرعة السيارة 120 كم/س، الزمن المستغرق:", opts: ["ساعتان و 55 دقيقة", "ساعتان و 35 دقيقة", "ثلاث ساعات وربع", "ثلاث ساعات ونصف"], ans: 2},
-    {q: "5- سلعة بـ 60 ريالاً ارتفعت إلى 120 ريالاً، نسبة الزيادة المئوية:", opts: ["60%", "80%", "90%", "100%"], ans: 3},
-    {q: "6- قرية فيها 300 منزل، متوسط الفاتورة للكهرباء والغاز 250 ريال، إيرادات الغاز ثلاثة أرباع الإجمالي، إيرادات الكهرباء بسنة:", opts: ["900,000", "225,000", "675,000", "75,000"], ans: 1},
-    {q: "7- استهلاك منزل 17,000 كيلوواط في 1990، وفي 2000 أصبح 15,000، ثم انخفض 6% في 2010، الفرق بالنسبة المئوية بين 1990 و 2010:", opts: ["17.3%", "25.7%", "43.2%", "81.2%"], ans: 1},
-    {q: "8- البعد بين مدرستين 120 ميل، إذا كان كل 5 ميل = 8 كم، البعد بالكيلومتر:", opts: ["283", "312", "192", "200"], ans: 1},
-    {q: "9- فرع الدمام 2015 إلى الرياض 2017 من القطاعات الدائرية للأرباح تقريباً:", opts: ["1:2", "1:3", "1:4", "2:3"], ans: 0},
-    {q: "10- انخفاض مبيعات الساخنة بشهر 6 بنسبة 30% وثبات الحلويات، نسبة الزيادة اللازمة للمشروبات الباردة لتحقيق نفس الأرباح:", opts: ["40.4%", "30.4%", "15.4%", "0.4%"], ans: 0},
-    {q: "11- أعداد المشاركين بالفئات الثلاث، السنة التي كانت فيها النسبة 4:5:6 هي:", opts: ["2013", "2014", "2015", "2016"], ans: 2},
-    {q: "12- الحجم الكلي لمياه الأرض 1.386 مليون كم مكعب، والعذبة 2.5% والسطحية 0.3%، والبحيرات 87%، احسب حجم البحيرات التقريبي:", opts: ["4410", "6300", "4830", "6900"], ans: 0},
-    {q: "13- سيارة تسير بسرعة 29 ميل/س في نفق طوله 7 كم (1 ميل = 1.6 كم)، الزمن بالدقائق لقطع النفق:", opts: ["6", "7", "5", "8"], ans: 2},
-    {q: "14- خزان فارغ 1200 لتر لتعبئة 80% منه بمعدل 0.6 لتر/ثانية، يحتاج دقائق:", opts: ["25.1", "26.7", "29.1", "24"], ans: 1},
-    {q: "15- جنيه إسترليني = 190 ين، اليورو = 164 ين، كم جنيه يساوي 1827 يورو؟", opts: ["1576.99", "1430.74", "1230.55", "1340.89"], ans: 0},
-    {q: "16- كيسان بطاطس: الكبير 200 جرام والصغير 450 جرام، الخيار الصحيح:", opts: ["كمية الكبير أكبر", "المعلومات غير كافية", "الكميتان متساويتان", "كمية الكبير أقل من الصغير"], ans: 3}
+    {q: "1- سلعة بـ 60 ريالاً ارتفعت إلى 120 ريالاً، نسبة الزيادة المئوية:", opts: ["60%", "80%", "90%", "100%"], ans: 3}
   ],
   [
-    {q: "1- شركة 80% من موظفيها تقنية (20% سعوديون) وتصدر 30% للخليج والإدارة كلها سعوديون، نستنتج:", opts: ["السعوديون لا يعملون بالتقنية", "70% استهلاك محلي", "20% مهندسون", "الشركة لا تحبذ غير السعوديين بالإدارة"], ans: 3},
-    {q: "2- طبيب أخذ إذن لتجربة على أطفال مصابين بالشلل، وآخر أجرى تجربة بلا إذن على كبار السن، فعل الثاني:", opts: ["أخلاقي وقانوني", "أخلاقي وغير قانوني", "غير أخلاقي وقانوني", "غير أخلاقي وغير قانوني"], ans: 3},
-    {q: "3- قرية 30% تحت خط الفقر و90% عاطلون، شركة فتحت متجراً وتقدم 5% فقط للوظيفة، التفسير:", opts: ["أهل القرية كسالى", "رواتب الشركة منخفضة", "ظروف العمل غير مناسبة", "أغلب من هم تحت خط الفقر أطفال وكبار سن"], ans: 3},
-    {q: "4- دراسة ترتفع فيها الحوادث بسبب الجوال ومطالبة برفع عقوبته لتساوي التفحيط، الفرضية الأساسية:", opts: ["استخدام الجوال أكثر خطورة من التفحيط", "عقوبة التفحيط رادعة", "ممارسو التفحيط أقل من مستخدمي الجوال", "لا توجد عقوبة للجوال"], ans: 0},
-    {q: "5- النمو الاقتصادي يؤثر سلباً على الموارد غير المتجددة. العبارات: (1) الحفاظ على الموارد، (2) التقليل من النمو، (3) توفير موارد أخرى:", opts: ["العبارة الأولى فقط", "العبارة الثانية فقط", "العبارة الثالثة فقط", "العبارة الأولى والثالثة"], ans: 3},
-    {q: "6- ارتفعت أرباح شركات النفط العالمية / انخفضت أسهم شركات النفط العالمية، العلاقة:", opts: ["الأولى سبب للثانية", "الثانية سبب للأولى", "مستقلتان تماماً", "مترابطتان وعكسيتان"], ans: 3},
-    {q: "7- مدرب رياضي صرح بأن الفريق يحتاج لتحسين خطة التدريب للفوز على الفريق الأقوى، الاستنتاج:", opts: ["فرصة الفوز أمام الأقوى ضعيفة بالخطة الحالية", "الفرق الأقوى تمتلك خططاً أفضل", "لا فرصة للفوز نهائياً", "مستحيل الفوز"], ans: 0},
-    {q: "8- جامعة تضع شرط سنتين خبرة للماجستير لتحسين المخرجات، أي الدراسات تدعم ذلك:", opts: ["60% من ذوي الخبرة اجتازوا الماجستير بلا تأخير", "الطلاب بلا خبرة تخرجوا أسرع", "الجميع تخرج بنفس المعدل", "الذين بلا خبرة واجهوا صعوبات كبيرة"], ans: 3},
-    {q: "9- أشخاص يخططون للسفر بالسيارة، السبب الأكثر منطقية:", opts: ["سيصلون أسرع من النقل العام", "يمكن لجميع العائلة السفر معاً بسيارة واحدة", "السيارة أسهل وسيلة", "جميع ما ذكر"], ans: 1},
-    {q: "10- انخفضت نسبة البطالة بشكل كبير / سعت الدولة للتخلص من العوائق الاستثمارية، العلاقة:", opts: ["الأولى سبب للثانية", "الثانية سبب للأولى", "كل جملة لسبب مختلف", "كل جملة تعبر عن نتيجة"], ans: 1},
-    {q: "11- تطور الذكاء الاصطناعي يسهم في تحسين رفاهية الإنسان، الفرضية الداعمة:", opts: ["لأنه يُستخدم في العمليات الجراحية الدقيقة والمعقدة", "لأنه يحد من تفاعل الإنسان", "لأنه يقلل الرفاهية ويسبب بطالة", "الفرضية الأولى والثانية"], ans: 0},
-    {q: "12- منظمة الصحة حذرت من استخدام دواء لعدم كفاية الأدلة واستمر بعض الأطباء باستخدامه للأعراض الخفيفة، الاستنتاج:", opts: ["تجاهلت بعض الجهات التحذيرات واستخدمت العقار بنطاق ضيق", "هو العقار الوحيد الفعال", "جميع الدول استخدمته", "الدواء الوحيد ببتائج إيجابية"], ans: 0},
-    {q: "13- ناس يخزنون معلوماتهم بالإنترنت دون قصد عبر التخزين السحابي، التخمين الأقرب:", opts: ["التخمين الأول والثاني", "معظم الناس تحفظ معلوماتهم وهم لا يديرون ذلك", "الثالت والرابع", "الأول والثالث"], ans: 1},
-    {q: "14- شركة ملابس واجهت ارتفاع التكاليف فنقلت التصنيع للخارج لتقليل التكلفة وزيادة الربح، الفرضية:", opts: ["الأيدي العاملة أقل بالخارج", "إذا صُنعت الملابس بالخارج تقل التكلفة ويزداد الربح", "الملابس أقل جودة", "1 فقط"], ans: 1},
-    {q: "15- ظلت أسعار الذرة ثابتة السنة الأخيرة / هبطت أسعار الذرة في الأسواق، العلاقة:", opts: ["الأولى سبب والثانية نتيجة", "الثانية سبب والأولى نتيجة", "كلا العبارتين نتجتا عن نفس السبب", "كلا العبارتين نتجتا عن أسباب مختلفة ومتناقضة"], ans: 3},
-    {q: "16- النمو السكاني في الدول الأفريقية واستهلاك الموارد بكثرة، ماذا نستنتج؟", opts: ["الدول الأفريقية ليست لديها استدامة بالموارد", "الدول الأفريقية تعتمد على الزراعة", "لديها زيادة سكانية أكثر من استهلاكها", "لا يمكن الاستنتاج بدقة"], ans: 0},
-    {q: "17- الشركات تستخدم وسائل لزيادة الأرباح وتحفيز الموظفين بإعطاء أسهم لضمان بقائهم، يدل على:", opts: ["الشركات مجبورة", "لا علاقة له بالأرباح", "الشركات تتبع طرقاً مبتكرة لاستمرار الموظفين وعدم الإفلاس", "الشركات تطرد الموظفين للتقليل"], ans: 2}
+    {q: "1- انخفضت نسبة البطالة بشكل كبير / سعت الدولة للتخلص من العوائق الاستثمارية، العلاقة:", opts: ["الأولى سبب للثانية", "الثانية سبب للأولى", "كل جملة لسبب مختلف", "كل جملة تعبر عن نتيجة"], ans: 1}
   ]
 ];
-
-[[2,14,1],[2,16,1],[2,17,0],[3,3,0],[3,6,0],[3,7,2]].forEach(([t,q,a]) => { skillQuests[t][q].ans = a; });
-skillQuests[3][2].opts[2] = '3200 و 12150';
-skillQuests[3][6].opts[0] = '17.1%';
 
 let userSkAnswers = {};
 function loadSkillTest(testIdx) {
@@ -1722,9 +1177,7 @@ if (btn && input) {
 function toggleWbModal() {
   const modal = document.getElementById('wbModal');
   modal.classList.toggle('show');
-  if (modal.classList.contains('show')) {
-    setTimeout(resizeWb, 50);
-  }
+  if (modal.classList.contains('show')) setTimeout(resizeWb, 50);
 }
 
 const wbCanvas = document.getElementById("whiteboardCanvas");
@@ -1765,7 +1218,6 @@ function getPos(e) {
 wbCanvas.addEventListener("mousedown", startDraw);
 wbCanvas.addEventListener("mousemove", draw);
 window.addEventListener("mouseup", stopDraw);
-
 wbCanvas.addEventListener("touchstart", startDraw, {passive: false});
 wbCanvas.addEventListener("touchmove", draw, {passive: false});
 window.addEventListener("touchend", stopDraw);
@@ -1783,7 +1235,6 @@ function draw(e) {
   e.preventDefault();
   const pos = getPos(e);
   const size = document.getElementById("wb-size").value;
-
   if (wbTool === "eraser") {
     wbCtx.strokeStyle = "#0f172a";
     wbCtx.lineWidth = Number(size) * 3;
@@ -1791,106 +1242,47 @@ function draw(e) {
     wbCtx.strokeStyle = document.getElementById("wb-color").value;
     wbCtx.lineWidth = Number(size);
   }
-
   wbCtx.lineTo(pos.x, pos.y);
   wbCtx.stroke();
 }
 
-function stopDraw() {
-  isDrawing = false;
-}
+function stopDraw() { isDrawing = false; }
 
-/* ============================================================
-   إضافات التحكم المتقدم بمكان (السحب) وحجم النوافذ العائمة
-   ============================================================ */
 function makeDraggable(modalId, headerId) {
   const modal = document.getElementById(modalId);
   const header = document.getElementById(headerId);
-  let isDragging = false;
-  let startX, startY, initialLeft, initialTop;
+  let isDragging = false, startX, startY, initialLeft, initialTop;
 
   header.addEventListener('mousedown', (e) => {
     if (e.target.tagName === 'BUTTON' || e.target.classList.contains('modal-ctrl-icon')) return;
-    isDragging = true;
-    startX = e.clientX;
-    startY = e.clientY;
-
+    isDragging = true; startX = e.clientX; startY = e.clientY;
     const rect = modal.getBoundingClientRect();
-    modal.style.right = 'auto';
-    modal.style.bottom = 'auto';
-    modal.style.left = rect.left + 'px';
-    modal.style.top = rect.top + 'px';
-
-    initialLeft = rect.left;
-    initialTop = rect.top;
-
+    modal.style.right = 'auto'; modal.style.bottom = 'auto';
+    modal.style.left = rect.left + 'px'; modal.style.top = rect.top + 'px';
+    initialLeft = rect.left; initialTop = rect.top;
     document.addEventListener('mousemove', onMouseMove);
     document.addEventListener('mouseup', onMouseUp);
   });
 
   function onMouseMove(e) {
     if (!isDragging) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    modal.style.left = (initialLeft + dx) + 'px';
-    modal.style.top = (initialTop + dy) + 'px';
+    modal.style.left = (initialLeft + e.clientX - startX) + 'px';
+    modal.style.top = (initialTop + e.clientY - startY) + 'px';
   }
-
   function onMouseUp() {
     isDragging = false;
     document.removeEventListener('mousemove', onMouseMove);
     document.removeEventListener('mouseup', onMouseUp);
   }
-
-  header.addEventListener('touchstart', (e) => {
-    if (e.target.tagName === 'BUTTON' || e.target.classList.contains('modal-ctrl-icon')) return;
-    const touch = e.touches[0];
-    isDragging = true;
-    startX = touch.clientX;
-    startY = touch.clientY;
-
-    const rect = modal.getBoundingClientRect();
-    modal.style.right = 'auto';
-    modal.style.bottom = 'auto';
-    modal.style.left = rect.left + 'px';
-    modal.style.top = rect.top + 'px';
-
-    initialLeft = rect.left;
-    initialTop = rect.top;
-
-    document.addEventListener('touchmove', onTouchMove, {passive: false});
-    document.addEventListener('touchend', onTouchEnd);
-  });
-
-  function onTouchMove(e) {
-    if (!isDragging) return;
-    const touch = e.touches[0];
-    const dx = touch.clientX - startX;
-    const dy = touch.clientY - startY;
-    modal.style.left = (initialLeft + dx) + 'px';
-    modal.style.top = (initialTop + dy) + 'px';
-  }
-
-  function onTouchEnd() {
-    isDragging = false;
-    document.removeEventListener('touchmove', onTouchMove);
-    document.removeEventListener('touchend', onTouchEnd);
-  }
 }
 
 function resetModalSize(modalId) {
   const modal = document.getElementById(modalId);
-  modal.style.left = '';
-  modal.style.top = '';
+  modal.style.left = ''; modal.style.top = '';
   modal.style.width = modalId === 'aiModal' ? '360px' : '340px';
   modal.style.height = '420px';
-  if (modalId === 'aiModal') {
-    modal.style.right = '25px';
-    modal.style.bottom = '95px';
-  } else {
-    modal.style.left = '25px';
-    modal.style.bottom = '95px';
-  }
+  if (modalId === 'aiModal') { modal.style.right = '25px'; modal.style.bottom = '95px'; }
+  else { modal.style.left = '25px'; modal.style.bottom = '95px'; }
   if (modalId === 'wbModal') setTimeout(resizeWb, 50);
 }
 
@@ -1898,737 +1290,237 @@ makeDraggable('aiModal', 'aiHeader');
 makeDraggable('wbModal', 'wbHeader');
 
 /* ============================================================
-   قسم التجارب التفاعلية (محاكيات بصرية شاملة)
+   قسم التجارب التفاعلية الموحد (16 تجربة PhET-style)
    ============================================================ */
-let activeLab = 'proj';
-document.querySelectorAll('[data-lab]').forEach(b => b.onclick = () => {
-  activeLab = b.dataset.lab;
-  document.querySelectorAll('[data-lab]').forEach(x => x.classList.toggle('active-tool', x === b));
-  document.querySelectorAll('.lab-pane').forEach(p => p.classList.toggle('show', p.id === 'lab-' + activeLab));
-  if (activeLab === 'atw') atwoodStart();
-  if (activeLab === 'fall') freeFall();
-  if (activeLab === 'mol') mol();
-  if (activeLab === 'hooke') hookeDraw();
-  if (activeLab === 'lens') lensCalc();
-  if (activeLab === 'ohm') ohmCalc();
-  if (activeLab === 'flame') flameDraw();
-  if (activeLab === 'cond') condCalc();
-  if (activeLab === 'melt') meltCalc();
-  if (activeLab === 'limit') limitCalc();
-  if (activeLab === 'mirror') mirrorCalc();
-  if (activeLab === 'dens') densCalc();
-  if (activeLab === 'rgb') rgbCalc();
-  if (activeLab === 'emag') emagCalc();
-  if (activeLab === 'snell') snellCalc();
-});
+(function(){
+const $=id=>document.getElementById(id),cv=$('labCv'),c=cv.getContext('2d'),W=cv.width,H=cv.height;
+const G='#d9b56a',CY='#6fd8c9',TX='#f4efe4',MU='#9aa3b8',RD='#ef4444',GR='#10b981',BL='#38bdf8',PK='#e8a87c',YL='#fde047';
+const T_=(s,x,y,col=TX,sz=13,al='center')=>{c.fillStyle=col;c.font=`700 ${sz}px Cairo,sans-serif`;c.textAlign=al;c.fillText(s,x,y)};
+const L=(x1,y1,x2,y2,col=MU,w=2,d)=>{c.strokeStyle=col;c.lineWidth=w;c.setLineDash(d||[]);c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([])};
+const A=(x1,y1,x2,y2,col=RD,w=3)=>{if(Math.hypot(x2-x1,y2-y1)<6)return;L(x1,y1,x2,y2,col,w);const a=Math.atan2(y2-y1,x2-x1);c.fillStyle=col;c.beginPath();c.moveTo(x2,y2);c.lineTo(x2-11*Math.cos(a-.4),y2-11*Math.sin(a-.4));c.lineTo(x2-11*Math.cos(a+.4),y2-11*Math.sin(a+.4));c.fill()};
+const O=(x,y,r,col,st)=>{c.beginPath();c.arc(x,y,r,0,7);if(st){c.strokeStyle=col;c.lineWidth=2;c.stroke()}else{c.fillStyle=col;c.fill()}};
+const R=(x,y,w,h,col,st)=>{if(st){c.strokeStyle=col;c.lineWidth=2;c.strokeRect(x,y,w,h)}else{c.fillStyle=col;c.fillRect(x,y,w,h)}};
+const ray=(x,y,dx,dy,col,d)=>{const n=Math.hypot(dx,dy)||1;L(x,y,x+dx/n*1400,y+dy/n*1400,col,2,d)};
+const glow=(x,y,r,col)=>{const g=c.createRadialGradient(x,y,2,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()};
+let cur=0,s={},m={},t=0,play=true,speed=1,vec=true;
+const f2=(v,d=2)=>(+v).toFixed(d);
 
-/* ---- 1. المقذوفات ---- */
-let pjRaf = 0;
-const pjC = document.getElementById('pjC'), px = pjC.getContext('2d');
-function projectile() {
-  cancelAnimationFrame(pjRaf);
-  const v = +document.getElementById('pjV').value;
-  const a = +document.getElementById('pjA').value * Math.PI / 180;
-  const g = +document.getElementById('pjG').value;
-  const T = 2 * v * Math.sin(a) / g;
-  const H = (v * Math.sin(a)) ** 2 / (2 * g);
-  const R = v * v * Math.sin(2 * a) / g;
-  document.getElementById('pjT').textContent = T.toFixed(2);
-  document.getElementById('pjH').textContent = H.toFixed(2);
-  document.getElementById('pjR').textContent = R.toFixed(2);
+const LABS=[
+{name:'المقذوفات',note:'المركبة الأفقية ثابتة والرأسية تتغير بالجاذبية. أوقف التجربة عند القمة وراقب v_y = 0.',
+ctl:[['v','السرعة الابتدائية','m/s',5,100,1,40],['a','الزاوية','°',5,85,1,45],['g','الجاذبية','sel',[[9.8,'الأرض 9.8'],[1.62,'القمر 1.62'],[3.71,'المريخ 3.71'],[24.8,'المشتري 24.8']]]],
+dur:s=>2*s.v*Math.sin(s.a*Math.PI/180)/s.g,
+out:(s,t)=>{const r=s.a*Math.PI/180,vx=s.v*Math.cos(r),vy=s.v*Math.sin(r),T=2*vy/s.g,vyt=vy-s.g*t;return[['زمن التحليق',f2(T)+' s'],['أقصى ارتفاع',f2(vy*vy/2/s.g)+' m'],['المدى',f2(vx*T)+' m'],['السرعة الآن',f2(Math.hypot(vx,vyt),1)+' m/s']]},
+draw(s,t){const r=s.a*Math.PI/180,vx=s.v*Math.cos(r),vy=s.v*Math.sin(r),T=2*vy/s.g,Hm=vy*vy/2/s.g,Rg=vx*T,p=50,sc=Math.min((W-2*p)/Rg,(H-2*p-20)/Hm,12),X=u=>p+vx*u*sc,Y=u=>H-p-(vy*u-.5*s.g*u*u)*sc;
+L(20,H-p,W-10,H-p,G,2);for(let i=0;i<=10;i++){const x=p+Rg*sc*i/10;L(x,H-p,x,H-p+6,MU,1)}T_(f2(Rg,0)+' m',p+Rg*sc,H-p+22,MU,11);
+c.setLineDash([5,6]);c.strokeStyle='rgba(111,216,201,.35)';c.lineWidth=2;c.beginPath();for(let u=0;u<=T;u+=T/80)c.lineTo(X(u),Y(u));c.stroke();c.setLineDash([]);
+for(let u=0;u<=t;u+=T/14)O(X(u),Y(u),3,CY);
+c.save();c.translate(p,H-p);c.rotate(-r);R(-14,-9,44,18,MU);c.restore();
+const bx=X(t),by=Y(t);O(bx,by,9,'#f3dca3');
+if(vec){A(bx,by,bx+vx*.9,by,GR);A(bx,by,bx,by-(vy-s.g*t)*.9,BL);A(bx,by,bx+vx*.9,by-(vy-s.g*t)*.9,RD,2);T_('vx',bx+vx*.9+14,by+4,GR,12);T_('vy',bx-14,by-(vy-s.g*t)*.9,BL,12)}}},
 
-  const W = pjC.width, Hh = pjC.height, pad = 36;
-  const sc = Math.min((W - 2 * pad) / Math.max(R, 1), (Hh - 2 * pad) / Math.max(H, 1));
-  const X = t => pad + v * Math.cos(a) * t * sc;
-  const Y = t => Hh - pad - (v * Math.sin(a) * t - 0.5 * g * t * t) * sc;
-  const dur = Math.min(Math.max(T, 1.5), 5) * 1000, t0 = performance.now();
+{name:'آلة أتوود',note:'الكتلة الأكبر تنزل بتسارع a. عند تساوي الكتلتين يتوقف التسارع.',
+ctl:[['m1','الكتلة m₁','kg',.5,20,.5,5],['m2','الكتلة m₂','kg',.5,20,.5,3],['g','الجاذبية','sel',[[9.8,'الأرض 9.8'],[1.62,'القمر 1.62'],[3.71,'المريخ 3.71']]]],
+dur:s=>{const a=Math.abs((s.m1-s.m2)/(s.m1+s.m2)*s.g);return a<.01?4:Math.min(Math.sqrt(2*1.5/a),6)},
+out:s=>[['التسارع a',f2((s.m1-s.m2)/(s.m1+s.m2)*s.g)+' m/s²'],['الشد T',f2(2*s.m1*s.m2/(s.m1+s.m2)*s.g)+' N']],
+draw(s,t){const a=(s.m1-s.m2)/(s.m1+s.m2)*s.g,Tn=2*s.m1*s.m2/(s.m1+s.m2)*s.g,d=Math.max(-120,Math.min(120,.5*a*t*t*80)),cx=W/2,r=32;
+R(cx-90,20,180,10,MU);L(cx,30,cx,40,MU,4);O(cx,72,r,'#0d1222');O(cx,72,r,G,1);O(cx,72,4,G);
+const y1=190+d,y2=190-d,xl=cx-r,xr=cx+r;L(xl,72,xl,y1,MU,2);L(xr,72,xr,y2,MU,2);
+const bx=(x,y,mm,col)=>{const z=34+mm*2.2;R(x-z/2,y,z,z,col);T_(mm+' kg',x,y+z/2+5,'#1a1405',14);return z};
+const z1=bx(xl,y1,s.m1,'#f3dca3'),z2=bx(xr,y2,s.m2,CY);
+if(vec){A(xl,y1+z1/2,xl,y1+z1/2+s.m1*3.2,GR);A(xr,y2+z2/2,xr,y2+z2/2+s.m2*3.2,GR);A(xl-z1/2-8,y1,xl-z1/2-8,y1-Tn*1.4,G);A(xr+z2/2+8,y2,xr+z2/2+8,y2-Tn*1.4,G);T_('T',xl-z1/2-18,y1-Tn*.7,G,12);T_('mg',xl+22,y1+z1/2+s.m1*3.2,GR,12)}
+L(40,H-40,W-40,H-40,G,2)}},
 
-  (function frame(now) {
-    const k = Math.min((now - t0) / dur, 1), t = k * T;
-    px.clearRect(0, 0, W, Hh);
-    px.strokeStyle = 'rgba(217, 181, 106, 0.5)'; px.lineWidth = 2;
-    px.beginPath(); px.moveTo(pad - 20, Hh - pad); px.lineTo(W - 10, Hh - pad); px.stroke();
-    px.strokeStyle = '#6fd8c9'; px.setLineDash([6, 6]); px.beginPath(); px.moveTo(X(0), Y(0));
-    for (let s = 0; s <= t; s += T / 120) px.lineTo(X(s), Y(s));
-    px.stroke(); px.setLineDash([]);
-    px.fillStyle = '#f3dca3'; px.beginPath(); px.arc(X(t), Y(t), 9, 0, Math.PI * 2); px.fill();
-    if (k < 1) pjRaf = requestAnimationFrame(frame);
-  })(t0);
-}
-document.getElementById('pjGo').onclick = projectile;
-document.getElementById('pjV').oninput = e => { document.getElementById('pjVo').textContent = e.target.value; projectile(); };
-document.getElementById('pjA').oninput = e => { document.getElementById('pjAo').textContent = e.target.value; projectile(); };
-document.getElementById('pjG').onchange = projectile;
-projectile();
+{name:'السقوط الحر',note:'الصور المتتالية تتباعد لأن السرعة تزداد بمقدار g كل ثانية.',
+ctl:[['h','الارتفاع h','m',5,200,1,50],['g','الجاذبية','sel',[[9.8,'الأرض 9.8'],[1.62,'القمر 1.62'],[3.71,'المريخ 3.71']]]],
+dur:s=>Math.sqrt(2*s.h/s.g),
+out:(s,t)=>[['زمن السقوط',f2(Math.sqrt(2*s.h/s.g))+' s'],['السرعة النهائية',f2(s.g*Math.sqrt(2*s.h/s.g),1)+' m/s'],['السرعة الآن',f2(s.g*t,1)+' m/s'],['الارتفاع الآن',f2(Math.max(s.h-.5*s.g*t*t,0),1)+' m']],
+draw(s,t){const top=30,bot=H-45,sc=(bot-top)/s.h,Y=u=>top+.5*s.g*u*u*sc,T=Math.sqrt(2*s.h/s.g),x=W/2;
+L(60,bot+12,W-60,bot+12,G,3);for(let i=0;i<=5;i++){const y=top+(bot-top)*i/5;L(95,y,110,y,MU,2);T_(f2(s.h*(1-i/5),0)+' m',72,y+4,MU,11)}L(110,top,110,bot,MU,1);
+for(let u=0;u<t;u+=T/8){O(x,Y(u),10,'rgba(243,220,163,.2)')}O(x,Y(t),13,'#f3dca3');
+if(vec)A(x+26,Y(t),x+26,Y(t)+s.g*t*2.2+4,BL);T_('v',x+40,Y(t)+14,BL,12)}},
 
-/* ---- 2. آلة أتوود ---- */
-let atRaf = 0;
-const atC = document.getElementById('atC'), ax = atC.getContext('2d');
-function atwoodStart() {
-  cancelAnimationFrame(atRaf);
-  const m1 = Math.max(+document.getElementById('atM1').value, 0.1);
-  const m2 = Math.max(+document.getElementById('atM2').value, 0.1);
-  const g = +document.getElementById('atG').value;
-  const a = (m1 - m2) / (m1 + m2) * g;
-  const T = 2 * m1 * m2 / (m1 + m2) * g;
-  document.getElementById('atA').textContent = a.toFixed(2);
-  document.getElementById('atT').textContent = T.toFixed(2);
+{name:'المولات',note:'n = m / M ثم N = n × 6.02×10²³. زد الكتلة وشاهد الجسيمات تزداد.',
+ctl:[['m','الكتلة m','g',1,200,1,18],['M','الكتلة المولية M','g/mol',1,100,1,18]],
+out:s=>{const n=s.m/s.M;return[['عدد المولات n',+n.toPrecision(4)+' mol'],['عدد الجسيمات N',(n*6.02e23).toExponential(2)]]},
+draw(s,t){const n=s.m/s.M,bx=220,by=40,bw=320,bh=270,fill=Math.min(n/6,1)*(bh-30)+14;
+c.strokeStyle=MU;c.lineWidth=3;c.beginPath();c.moveTo(bx,by);c.lineTo(bx,by+bh);c.lineTo(bx+bw,by+bh);c.lineTo(bx+bw,by);c.stroke();
+R(bx+2,by+bh-fill,bw-4,fill-2,'rgba(111,216,201,.2)');const k=Math.min(Math.round(n*14)+3,150);
+for(let i=0;i<k;i++){const x=bx+18+((i*53)%(bw-36))+Math.sin(t*2+i)*5,y=by+bh-fill+14+((i*31)%Math.max(8,fill-26))+Math.cos(t*2.3+i)*5;O(x,y,5,i%2?CY:'#f3dca3')}
+R(W-120,60,70,10,MU,1);T_('الميزان',W-85,52,MU,12);T_(s.m+' g',W-85,92,G,16);T_('n = '+f2(n,3)+' mol',W/2,H-20,TX,15)}},
 
-  const W = atC.width, Hh = atC.height, cx = W / 2, r = 28, lim = 60, t0 = performance.now();
-  (function frame(now) {
-    const t = ((now - t0) / 1000) % 4;
-    const d = Math.max(-lim, Math.min(lim, 0.5 * a * t * t * 14));
-    ax.clearRect(0, 0, W, Hh);
-    ax.strokeStyle = '#d9b56a'; ax.lineWidth = 3; ax.fillStyle = '#0d1222';
-    ax.beginPath(); ax.arc(cx, 60, r, 0, Math.PI * 2); ax.fill(); ax.stroke();
-    const y1 = 150 + d, y2 = 150 - d, bx = [cx - r, cx + r];
-    ax.lineWidth = 2; ax.strokeStyle = '#9aa3b8';
-    ax.beginPath(); ax.moveTo(bx[0], 60); ax.lineTo(bx[0], y1); ax.moveTo(bx[1], 60); ax.lineTo(bx[1], y2); ax.stroke();
-    const box = (x, y, m, col) => {
-      const s = 24 + Math.min(m, 20) * 2;
-      ax.fillStyle = col; ax.fillRect(x - s / 2, y, s, s);
-      ax.fillStyle = '#1a1405'; ax.font = '700 15px Cairo, sans-serif'; ax.textAlign = 'center'; ax.fillText(m + ' kg', x, y + s / 2 + 5);
-    };
-    box(bx[0], y1, m1, '#f3dca3'); box(bx[1], y2, m2, '#6fd8c9');
-    atRaf = requestAnimationFrame(frame);
-  })(t0);
-}
-['atM1', 'atM2', 'atG'].forEach(id => document.getElementById(id).oninput = atwoodStart);
+{name:'الغاز المثالي',note:'PV = nRT: ارفع الحرارة فتسرع الجزيئات ويزداد الضغط، وزد الحجم فيقل الضغط.',
+ctl:[['n','عدد المولات','mol',.5,5,.5,1],['T','الحرارة','K',100,1000,10,300],['V','الحجم','L',5,100,1,22.4]],
+out:s=>{const P=s.n*.0821*s.T/s.V;return[['الضغط P',f2(P)+' atm'],['الضغط P',f2(P*101.325,1)+' kPa']]},
+draw(s,t,dt){if(!m.p)m.p=Array.from({length:60},()=>({x:Math.random(),y:Math.random(),a:Math.random()*6.28}));
+const cw=120+(s.V-5)/95*420,cx=70,cy=60,ch=250,v=play?150*Math.sqrt(s.T/300):0,P=s.n*.0821*s.T/s.V;
+R(cx,cy,cw,ch,MU,1);R(cx+cw,cy-8,14,ch+16,G);L(cx+cw+14,cy+ch/2,cx+cw+70,cy+ch/2,MU,5);
+m.p.slice(0,Math.min(Math.round(s.n*12),60)).forEach(p=>{p.x+=Math.cos(p.a)*v*dt/cw;p.y+=Math.sin(p.a)*v*dt/ch;if(p.x<.02||p.x>.98){p.a=Math.PI-p.a;p.x=Math.min(.98,Math.max(.02,p.x))}if(p.y<.03||p.y>.97){p.a=-p.a;p.y=Math.min(.97,Math.max(.03,p.y))}
+O(cx+p.x*cw,cy+p.y*ch,5,s.T>650?RD:s.T>350?'#f59e0b':CY)});
+const gx=W-85,gy=110;O(gx,gy,55,'#0d1222');O(gx,gy,55,G,1);const ang=-2.6+Math.min(P/15,1)*2.1*1.5;A(gx,gy,gx+Math.cos(ang)*45,gy+Math.sin(ang)*45,RD,3);T_('P',gx,gy+78,G,14);T_(f2(P,1),gx,gy+95,TX,13)}},
 
-/* ---- 3. السقوط الحر ---- */
-let flRaf = 0;
-const flC = document.getElementById('flC'), fx = flC.getContext('2d');
-function freeFall() {
-  cancelAnimationFrame(flRaf);
-  const h = +document.getElementById('flH').value;
-  const g = +document.getElementById('flG').value;
-  const T = Math.sqrt(2 * h / g);
-  const Vf = g * T;
-  document.getElementById('flT').textContent = T.toFixed(2);
-  document.getElementById('flV').textContent = Vf.toFixed(2);
+{name:'قانون هوك',note:'F = kx: النابض الأقسى يعطي قوة أكبر. الطاقة تتبادل بين المرونية والحركية.',
+ctl:[['k','ثابت النابض k','N/m',10,200,5,50],['x','الإزاحة x','m',.05,1,.05,.4],['mm','الكتلة m','kg',.2,5,.1,1]],
+out:(s,t)=>{const w=Math.sqrt(s.k/s.mm),x=s.x*Math.cos(w*t);return[['قوة الاسترجاع',f2(s.k*x,1)+' N'],['PE',f2(.5*s.k*x*x)+' J'],['KE',f2(.5*s.k*s.x*s.x-.5*s.k*x*x)+' J'],['الزمن الدوري',f2(2*Math.PI/w)+' s']]},
+draw(s,t){const w=Math.sqrt(s.k/s.mm),x=s.x*Math.cos(w*t),st=80,rest=310,sc=190,end=rest+x*sc,mid=170;
+L(rest,50,rest,mid+110,G,1,[5,5]);T_('x = 0',rest,40,G,12);R(st-10,mid-70,10,140,MU);L(60,mid+70,W-40,mid+70,MU,1);
+c.strokeStyle=CY;c.lineWidth=3;c.beginPath();c.moveTo(st,mid);const n=16,dx=(end-st)/n;for(let i=1;i<n;i++)c.lineTo(st+i*dx,mid+(i%2?-22:22));c.lineTo(end,mid);c.stroke();
+R(end,mid-30,60,60,'#f3dca3');T_(s.mm+' kg',end+30,mid+5,'#1a1405',13);
+if(vec)A(end+30,mid-44,end+30-s.k*x*.9,mid-44,RD);T_('F',end+30-s.k*x*.45,mid-52,RD,12);
+const pe=.5*s.k*x*x,tot=.5*s.k*s.x*s.x,bw=60;R(520,260,bw,-pe/tot*110,G);R(600,260,bw,-(tot-pe)/tot*110,CY);R(520,150,140,110,MU,1);T_('PE',550,278,G,12);T_('KE',630,278,CY,12)}},
 
-  const W = flC.width, Hh = flC.height, top = 30, bot = Hh - 30, dur = Math.min(Math.max(T * 500, 900), 3500), t0 = performance.now();
-  (function frame(now) {
-    const k = Math.min((now - t0) / dur, 1), y = top + (bot - top) * (k * k);
-    fx.clearRect(0, 0, W, Hh);
-    fx.strokeStyle = 'rgba(217, 181, 106, 0.4)'; fx.lineWidth = 2;
-    fx.beginPath(); fx.moveTo(W / 2 - 80, bot + 10); fx.lineTo(W / 2 + 80, bot + 10); fx.stroke();
-    fx.strokeStyle = '#6fd8c9'; fx.setLineDash([4, 4]);
-    fx.beginPath(); fx.moveTo(W / 2, top); fx.lineTo(W / 2, y); fx.stroke(); fx.setLineDash([]);
-    fx.fillStyle = '#f3dca3'; fx.beginPath(); fx.arc(W / 2, y, 12, 0, Math.PI * 2); fx.fill();
-    if (k < 1) flRaf = requestAnimationFrame(frame);
-  })(t0);
-}
-document.getElementById('flGo').onclick = freeFall;
-document.getElementById('flH').oninput = e => { document.getElementById('flHo').textContent = e.target.value; freeFall(); };
-document.getElementById('flG').onchange = freeFall;
+{name:'العدسات',note:'عند d > 2f تتكون صورة حقيقية مصغرة، وعند d < f تصبح الصورة خيالية مكبرة.',
+ctl:[['f','البعد البؤري f','cm',3,30,1,10],['d','بعد الجسم d','cm',4,80,1,25],['h','طول الجسم','cm',1,10,1,5]],
+out:s=>{if(s.d==s.f)return[['dᵢ','∞'],['m','∞'],['الصورة','لا تتكون']];const di=s.f*s.d/(s.d-s.f),mm=-di/s.d;return[['بعد الصورة dᵢ',f2(di,1)+' cm'],['التكبير m',f2(mm)],['الصورة',(di>0?'حقيقية مقلوبة':'خيالية معتدلة')+' / '+(Math.abs(mm)>1?'مكبرة':'مصغرة')]]},
+draw(s){const cx=W/2,cy=H/2,sc=4,ox=cx-s.d*sc,oy=cy-s.h*sc*1.5;L(15,cy,W-15,cy,MU,1);
+c.strokeStyle=CY;c.lineWidth=3;c.beginPath();c.ellipse(cx,cy,12,150,0,0,7);c.stroke();[-1,1].forEach(q=>{O(cx+q*s.f*sc,cy,4,G);T_('F',cx+q*s.f*sc,cy+18,G,12)});
+A(ox,cy,ox,oy,'#f3dca3');T_('الجسم',ox,cy+20,'#f3dca3',12);if(s.d==s.f){ray(cx,oy,1,0,RD);return}
+const di=s.f*s.d/(s.d-s.f),mm=-di/s.d,ix=cx+di*sc,iy=cy-mm*s.h*sc*1.5;
+L(ox,oy,cx,oy,YL,2);ray(cx,oy,s.f*sc,cy-oy,YL);ray(ox,oy,cx-ox,cy-oy,'#fb923c');
+if(di<0){ray(cx,oy,-s.f*sc,oy-cy,YL,[5,5]);ray(cx,cy,ox-cx,oy-cy,'#fb923c',[5,5])}
+if(Math.abs(ix)<W&&ix>0)A(ix,cy,ix,iy,di>0?GR:'#c084fc');T_('الصورة',ix,iy<cy?iy-10:iy+18,di>0?GR:'#c084fc',12)}},
 
-/* ---- 4. المولات (محاكاة بصرية للدورق والجسيمات) ---- */
-const mlC = document.getElementById('mlC'), mlx = mlC.getContext('2d');
-function mol() {
-  const m = +document.getElementById('mlM').value;
-  const M = +document.getElementById('mlMM').value;
-  mlx.clearRect(0, 0, mlC.width, mlC.height);
-  if (!(M > 0) || !(m >= 0)) {
-    document.getElementById('mlN').textContent = '-';
-    document.getElementById('mlP').textContent = '-';
-    return;
-  }
-  const n = m / M;
-  document.getElementById('mlN').textContent = +n.toPrecision(4);
-  document.getElementById('mlP').textContent = (n * 6.02e23).toExponential(3);
+{name:'قانون أوم',note:'I = V / R. الإلكترونات (الأزرق) تتحرك عكس التيار الاصطلاحي وسرعتها تتناسب مع I.',
+ctl:[['V','الجهد V','volt',1,24,1,12],['R','المقاومة R','Ω',1,100,1,6]],
+out:s=>[['التيار I',f2(s.V/s.R)+' A'],['القدرة P',f2(s.V*s.V/s.R,1)+' W']],
+draw(s,t){const I=s.V/s.R,P=s.V*I,lx=140,rx=620,ty=80,by=300;c.strokeStyle=CY;c.lineWidth=3;c.strokeRect(lx,ty,rx-lx,by-ty);
+const per=2*(rx-lx+by-ty),pos=u=>{u=((u%1)+1)%1*per;if(u<rx-lx)return[lx+u,ty];u-=rx-lx;if(u<by-ty)return[rx,ty+u];u-=by-ty;if(u<rx-lx)return[rx-u,by];u-=rx-lx;return[lx,by-u]};
+for(let i=0;i<24;i++){const q=pos(i/24-t*Math.min(I,12)*.012);O(q[0],q[1],4.5,BL)}
+R(lx-16,(ty+by)/2-30,32,60,'#0d1222');R(lx-16,(ty+by)/2-30,32,60,G,1);T_(s.V+'V',lx,(ty+by)/2+5,G,13);
+R(W/2-55,ty-15,110,30,'#0d1222');R(W/2-55,ty-15,110,30,'#f3dca3',1);T_('R = '+s.R+' Ω',W/2,ty+5,'#f3dca3',13);
+const g=Math.min(P/300,1);if(g>.02)glow(rx,(ty+by)/2,30+g*70,`rgba(255,230,110,${.3+g*.7})`);O(rx,(ty+by)/2,20,g>.03?YL:'#334155');
+O(W/2,by,24,'#0d1222');O(W/2,by,24,GR,1);T_('A',W/2,by-30,GR,12);T_(f2(I,2),W/2,by+5,TX,12);
+if(vec){A(lx+60,ty-34,lx+130,ty-34,G);T_('I',lx+95,ty-42,G,12)}}},
 
-  const bx = 260, by = 35, bw = 240, bh = 180;
-  const fillRatio = Math.min(n / 5, 1);
-  const fillH = Math.max(12, fillRatio * (bh - 20));
-  mlx.strokeStyle = '#9aa3b8'; mlx.lineWidth = 3;
-  mlx.strokeRect(bx, by, bw, bh);
-  mlx.fillStyle = 'rgba(111, 216, 201, 0.22)';
-  mlx.fillRect(bx + 2, by + bh - fillH, bw - 4, fillH - 2);
+{name:'التأثير الكهروضوئي',note:'يتحرر الإلكترون فقط إذا كانت طاقة الفوتون ≥ Φ. زيادة الشدة تزيد العدد لا الطاقة.',
+ctl:[['l','الطول الموجي λ','nm',150,800,5,400],['w','المعدن','sel',[[2.1,'السيزيوم 2.1 eV'],[2.3,'الصوديوم 2.3 eV'],[4.3,'الألمنيوم 4.3 eV'],[4.5,'التنغستن 4.5 eV']]],['I','شدة الضوء','',1,6,1,3]],
+out:s=>{const E=1240/s.l,k=E-s.w;return[['طاقة الفوتون E',f2(E)+' eV'],['KE العظمى',k>=0?f2(k)+' eV':'0'],['الانبعاث',k>=0?'ينبعث ✅':'لا ينبعث ❌'],['λ العتبة',f2(1240/s.w,0)+' nm']]},
+draw(s,t){const E=1240/s.l,k=E-s.w,col=s.l<380?'#a855f7':s.l<450?'#3b82f6':s.l<495?'#06b6d4':s.l<570?'#22c55e':s.l<590?YL:s.l<620?'#f97316':s.l<=750?RD:'#be123c';
+R(150,40,22,H-80,MU);T_('معدن',161,30,MU,12);
+for(let i=0;i<s.I*2;i++){const p=(t*.45+i/(s.I*2))%1,x=640-p*470,y=70+((i*67)%260);c.strokeStyle=col;c.lineWidth=2;c.beginPath();for(let q=0;q<40;q+=2)c.lineTo(x+q,y+Math.sin(q*.6+t*10)*5);c.stroke();O(x,y,5,col)}
+if(k>=0)for(let i=0;i<s.I*2;i++){const p=(t*(.3+k*.12)+i/(s.I*2))%1,y=70+((i*67)%260);O(146-p*120,y-p*20,5,BL)}
+if(vec&&k>=0)A(130,H-30,130-30-k*14,H-30,BL);T_('λ = '+s.l+' nm',W/2,H-12,TX,13)}},
 
-  const dots = Math.min(Math.max(Math.round(n * 18), n > 0 ? 4 : 0), 120);
-  for (let i = 0; i < dots; i++) {
-    const px = bx + 16 + ((i * 37) % (bw - 32));
-    const py = by + bh - fillH + 10 + ((i * 23) % Math.max(10, fillH - 18));
-    mlx.fillStyle = i % 2 === 0 ? '#f3dca3' : '#6fd8c9';
-    mlx.beginPath(); mlx.arc(px, py, 4.5, 0, Math.PI * 2); mlx.fill();
-  }
-  mlx.fillStyle = '#f4efe4'; mlx.font = '700 14px Cairo, sans-serif'; mlx.textAlign = 'center';
-  mlx.fillText(`n = ${+n.toPrecision(3)} mol  |  جسيمات مرئية تمثيلية`, mlC.width / 2, 238);
-}
-['mlM', 'mlMM'].forEach(id => document.getElementById(id).oninput = mol);
-mol();
+{name:'اختبار اللهب',note:'كل عنصر يعطي لوناً مميزاً: الإلكترونات تثار ثم تعود فتبعث ضوءاً بطول موجي محدد.',
+ctl:[['e','العنصر','sel',[['#ffaa00|أصفر ذهبي|Na⁺','الصوديوم Na⁺'],['#c084fc|بنفسجي فاتح|K⁺','البوتاسيوم K⁺'],['#ef4444|أحمر قرمزي|Li⁺','الليثيوم Li⁺'],['#10b981|أخضر مزرق|Cu²⁺','النحاس Cu²⁺'],['#f97316|برتقالي محمر|Ca²⁺','الكالسيوم Ca²⁺']]]],
+out:s=>{const q=s.e.split('|');return[['لون اللهب',q[1]],['الأيون',q[2]]]},
+draw(s,t){const col=s.e.split('|')[0],cx=250,b=300;R(cx-22,b-30,44,70,MU);R(cx-6,b-90,12,62,'#64748b');
+for(let k=0;k<3;k++){c.fillStyle=col;c.globalAlpha=.85-k*.22;c.beginPath();const h=135-k*35+Math.sin(t*9+k)*10,w=42-k*10;c.moveTo(cx,b-90);c.quadraticCurveTo(cx+w+Math.sin(t*7)*6,b-90-h*.55,cx+Math.sin(t*6)*8,b-90-h);c.quadraticCurveTo(cx-w+Math.sin(t*8)*6,b-90-h*.55,cx,b-90);c.fill()}c.globalAlpha=1;glow(cx,b-170,110,col+'55');
+const lx=520;[[100,'n=3'],[190,'n=2'],[280,'n=1']].forEach(q=>{L(lx,q[0],lx+160,q[0],MU,2);T_(q[1],lx-24,q[0]+4,MU,11)});
+const ph=(t%3)/3,y=ph<.4?280-ph/.4*180:ph<.6?100:100+(ph-.6)/.4*90;O(lx+50,ph<.4?280-ph/.4*180:y,9,'#f3dca3');
+if(ph>.6){const p=(ph-.6)/.4;for(let q=0;q<50;q+=3){O(lx+90+q*2.2+p*40,150+Math.sin(q*.5+t*12)*7,2,col)}}T_('الإلكترون يعود للمستوى الأدنى فيبعث فوتوناً',lx+80,330,TX,11)}},
 
-/* ---- 5. الغاز المثالي (مكبس متحرك + حركة جزيئات حسب الحرارة والحجم) ---- */
-const gsC = document.getElementById('gsC'), gsx = gsC.getContext('2d');
-const gasParticles = Array.from({length: 32}, (_, i) => ({
-  rx: (i * 0.17) % 1, ry: (i * 0.31) % 1,
-  vx: (i % 2 === 0 ? 1 : -1) * (0.7 + (i % 5) * 0.2),
-  vy: (i % 3 === 0 ? -1 : 1) * (0.6 + (i % 4) * 0.25)
-}));
-(function gasLoop() {
-  const n = Math.max(+document.getElementById('gsN').value || 1, 0.1);
-  const T = +document.getElementById('gsT').value;
-  const V = Math.max(+document.getElementById('gsV').value, 5);
-  document.getElementById('gsTo').textContent = T;
-  document.getElementById('gsVo').textContent = V;
-  const P = (n * 0.0821 * T) / V;
-  document.getElementById('gsP').textContent = P.toFixed(2);
-  document.getElementById('gsPk').textContent = (P * 101.325).toFixed(1);
+{name:'التوصيل الكهربائي',note:'التوصيل يحتاج أيونات حرة الحركة: المحلول الأيوني يوصل، والصلب والسكر لا يوصلان.',
+ctl:[['x','العينة','sel',[['nacl_aq','محلول NaCl'],['nacl_s','ملح صلب جاف'],['sugar','محلول سكر'],['water','ماء مقطر']]],['V','جهد البطارية','V',1,12,1,9]],
+out:s=>{const k={nacl_aq:1,nacl_s:0,sugar:0,water:.02}[s.x];return[['المصباح',k>.5?'مضيء 💡':k>0?'خافت جداً':'منطفئ ❌'],['السبب',{nacl_aq:'أيونات حرة',nacl_s:'أيونات مقيدة',sugar:'جزيئات متعادلة',water:'تأين ضعيف'}[s.x]]]},
+draw(s,t){const k={nacl_aq:1,nacl_s:0,sugar:0,water:.02}[s.x],br=k*s.V/12,bx=200,by=140,bw=360,bh=190;
+R(bx,by+30,bw,bh-30,s.x==='nacl_s'?'rgba(244,239,228,.1)':'rgba(111,216,201,.18)');c.strokeStyle=MU;c.lineWidth=3;c.strokeRect(bx,by,bw,bh);
+R(bx+60,by-40,12,150,G);R(bx+bw-72,by-40,12,150,G);T_('−',bx+66,by-46,G,16);T_('+',bx+bw-66,by-46,G,16);
+L(bx+66,by-40,bx+66,45,CY,2);L(bx+66,45,W/2-22,45,CY,2);L(W/2+22,45,bx+bw-66,45,CY,2);L(bx+bw-66,45,bx+bw-66,by-40,CY,2);
+if(br>.01)glow(W/2,45,20+br*60,`rgba(255,230,110,${.4+br*.6})`);O(W/2,45,18,br>.01?YL:'#334155');
+for(let i=0;i<14;i++){const drift=k>0?(t*.07*s.V/6)%1:0,y=by+60+(i*37)%110+Math.sin(t*3+i)*3;
+const x0=bx+80+(i*47)%(bw-160),pl=i%2;const x=s.x==='nacl_aq'?x0+(pl?1:-1)*drift*40+Math.sin(t*2+i)*4:x0+Math.sin(t*(s.x==='sugar'?2:6)+i)*(s.x==='nacl_s'?1.5:5);
+if(s.x==='sugar'){O(x,y,6,PK);O(x+9,y,4,PK)}else if(s.x!=='water')O(x,y,6,pl?G:CY);else{O(x,y,4,BL);O(x+6,y+3,2.5,TX)}}
+T_('Na⁺',bx+bw-40,by+bh+22,G,12);T_('Cl⁻',bx+40,by+bh+22,CY,12)}},
 
-  if (activeLab === 'gas') {
-    const W = gsC.width, Hh = gsC.height;
-    gsx.clearRect(0, 0, W, Hh);
-    const chamberW = 140 + ((V - 5) / 95) * 420;
-    const cx = 110, cy = 45, ch = 165;
-    gsx.strokeStyle = '#9aa3b8'; gsx.lineWidth = 3;
-    gsx.strokeRect(cx, cy, chamberW, ch);
-    // المكبس
-    gsx.fillStyle = '#d9b56a';
-    gsx.fillRect(cx + chamberW, cy - 5, 14, ch + 10);
-    // الجزيئات
-    const speed = (T / 300) * 2.2;
-    const count = Math.min(Math.round(n * 14), gasParticles.length);
-    for (let i = 0; i < count; i++) {
-      const p = gasParticles[i];
-      p.rx += p.vx * speed * 0.004;
-      p.ry += p.vy * speed * 0.005;
-      if (p.rx < 0.05) { p.rx = 0.05; p.vx *= -1; }
-      if (p.rx > 0.95) { p.rx = 0.95; p.vx *= -1; }
-      if (p.ry < 0.08) { p.ry = 0.08; p.vy *= -1; }
-      if (p.ry > 0.92) { p.ry = 0.92; p.vy *= -1; }
-      const px = cx + p.rx * chamberW;
-      const py = cy + p.ry * ch;
-      gsx.fillStyle = T > 550 ? '#ef4444' : (T > 320 ? '#f59e0b' : '#6fd8c9');
-      gsx.beginPath(); gsx.arc(px, py, 5, 0, Math.PI * 2); gsx.fill();
-    }
-    gsx.fillStyle = '#f4efe4'; gsx.font = '700 13px Cairo, sans-serif'; gsx.textAlign = 'center';
-    gsx.fillText(`الحجم V = ${V} L  |  الحرارة T = ${T} K  |  الضغط P = ${P.toFixed(2)} atm`, W / 2, 240);
-  }
-  requestAnimationFrame(gasLoop);
+{name:'الانصهار',note:'المركب الأيوني يحتاج حرارة أعلى بكثير لأن التجاذب بين الأيونات قوي.',
+ctl:[['x','نوع المركب','sel',[['801','أيوني NaCl (ينصهر 801°C)'],['186','تساهمي سكر (ينصهر 186°C)']]],['T','درجة الحرارة','°C',20,1000,5,25]],
+out:s=>{const mp=+s.x;return[['الحالة',s.T<mp?'صلب':'سائل'],['درجة الانصهار',mp+' °C'],['التجاذب',mp>500?'كهروستاتيكي قوي':'بين جزيئي أضعف']]},
+draw(s,t){const mp=+s.x,sol=s.T<mp,ion=mp>500,cols=6,rows=5,g=44,x0=W/2-(cols-1)*g/2,y0=190-(rows-1)*g/2;
+for(let r=0;r<rows;r++)for(let q=0;q<cols;q++){const i=r*cols+q,am=sol?1.5+s.T/mp*7:0;let x=x0+q*g,y=y0+r*g;
+if(sol){x+=Math.sin(t*9+i*1.7)*am;y+=Math.cos(t*8+i*2.3)*am}else{x+=Math.sin(t*1.6+i*2.1)*26;y=y0+(rows-1)*g/2+30+(r-rows/2)*g*.55+Math.cos(t*1.4+i*1.7)*12}
+O(x,y,12,ion?((r+q)%2?CY:'#f3dca3'):PK)}
+R(W/2-170,H-70,340,14,'#334155');R(W/2-170,H-70,340*Math.min(s.T/1000,1),14,s.T>=mp?RD:G);T_(s.T+' °C',W/2,H-30,TX,15);
+for(let i=0;i<5;i++){const fx=W/2-80+i*40;c.fillStyle=`rgba(249,115,22,${.4+.3*Math.sin(t*10+i)})`;c.beginPath();c.moveTo(fx-10,H-84);c.quadraticCurveTo(fx,H-110-Math.sin(t*9+i)*8,fx+10,H-84);c.fill()}}},
+
+{name:'المادة المحددة',note:'Mg + 2HCl → MgCl₂ + H₂ . المادة التي تنفد أولاً تحدد كمية الناتج.',
+ctl:[['mg','مولات Mg','mol',0,10,.5,2],['hcl','مولات HCl','mol',0,10,.5,3]],
+dur:()=>3.5,
+out:(s,t)=>{const x=Math.min(1,t/3)*Math.min(s.mg,s.hcl/2);return[['المادة المحددة',s.mg<s.hcl/2?'Mg':s.hcl/2<s.mg?'HCl':'متساويان'],['H₂ الناتج الآن',f2(x)+' mol'],['H₂ النهائي',f2(Math.min(s.mg,s.hcl/2))+' mol']]},
+draw(s,t){const xi=Math.min(1,t/3)*Math.min(s.mg,s.hcl/2),mgL=s.mg-xi,hL=s.hcl-2*xi;
+const bar=(x,l,v,mx,col)=>{R(x,70,70,200,MU,1);const h=Math.min(v/mx,1)*196;R(x+2,268-h,66,h,col);T_(l,x+35,55,TX,14);T_(f2(v,1)+' mol',x+35,292,TX,12)};
+bar(60,'Mg',mgL,10,'#f3dca3');bar(170,'HCl',hL,10,CY);bar(280,'H₂',xi,6,GR);
+c.strokeStyle=MU;c.lineWidth=3;c.beginPath();c.moveTo(470,90);c.lineTo(470,300);c.lineTo(690,300);c.lineTo(690,90);c.stroke();R(472,170,216,128,'rgba(111,216,201,.2)');
+R(520,260,60,14,'#f3dca3');T_('شريط Mg',550,254,'#f3dca3',11);
+for(let i=0;i<Math.min(xi*16,60);i++){const p=((t*.6+i*.173)%1);O(500+(i*37)%160+Math.sin(t*4+i)*5,290-p*200,3+(i%3),'rgba(244,239,228,.75)')}
+T_('الزائد: '+(s.mg<s.hcl/2?f2(hL,1)+' mol HCl':s.hcl/2<s.mg?f2(mgL,1)+' mol Mg':'لا يوجد'),580,340,G,13)}},
+
+{name:'سرعة التفاعل',note:'رفع الحرارة أو التركيز يزيد عدد التصادمات الفعّالة فتزداد سرعة التفاعل.',
+ctl:[['T','درجة الحرارة','°C',0,100,1,25],['C','التركيز','M',.2,5,.2,1]],
+out:s=>{const i=s.C*Math.pow(2,(s.T-25)/10);return[['مؤشر السرعة',f2(i)+'×'],['الحالة',i>=2?'سريع جداً 🔥':i>=.8?'متوسط ⚡':'بطيء ❄️'],['التصادمات',m.cnt|0]]},
+draw(s,t,dt){const bx=60,by=40,bw=640,bh=300,n=Math.round(Math.min(s.C*8,40)),v=play?Math.sqrt(s.T+273)*9:0;
+if(!m.p){m.p=Array.from({length:40},()=>({x:bx+20+Math.random()*(bw-40),y:by+20+Math.random()*(bh-40),a:Math.random()*6.28,cd:0}));m.cnt=0}
+R(bx,by,bw,bh,MU,1);const P=m.p.slice(0,n);
+P.forEach(p=>{p.x+=Math.cos(p.a)*v*dt;p.y+=Math.sin(p.a)*v*dt;p.cd-=dt;if(p.x<bx+8||p.x>bx+bw-8){p.a=Math.PI-p.a;p.x=Math.min(bx+bw-8,Math.max(bx+8,p.x))}if(p.y<by+8||p.y>by+bh-8){p.a=-p.a;p.y=Math.min(by+bh-8,Math.max(by+8,p.y))}});
+for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)if(Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y)<13&&P[i].cd<=0){m.cnt++;P[i].cd=P[j].cd=.4;P[i].a+=2;P[j].a-=2;O(P[i].x,P[i].y,16,YL,1)}
+P.forEach(p=>O(p.x,p.y,6,s.T>60?RD:s.T>30?'#f59e0b':CY))}},
+
+{name:'المرايا الكروية',note:'المقعرة تعطي صورة حقيقية أو خيالية حسب الموضع، والمحدبة تعطي دائماً صورة خيالية مصغرة.',
+ctl:[['k','نوع المرآة','sel',[['1','مقعرة (f موجبة)'],['-1','محدبة (f سالبة)']]],['f','البعد البؤري |f|','cm',5,30,1,12],['d','بعد الجسم d','cm',4,60,1,30],['h','طول الجسم','cm',1,10,1,5]],
+out:s=>{const fs=s.k*s.f;if(s.d==fs)return[['dᵢ','∞'],['m','∞']];const di=fs*s.d/(s.d-fs),mm=-di/s.d;return[['موقع الصورة',f2(di,1)+' cm'],['التكبير m',f2(mm)],['الصفات',(di>0?'حقيقية مقلوبة':'خيالية معتدلة')+' / '+(Math.abs(mm)>1?'مكبرة':'مصغرة')]]},
+draw(s){s.k=+s.k;const fs=s.k*s.f,mx=W-120,cy=H/2,sc=4.5,ox=mx-s.d*sc,oy=cy-s.h*sc*1.5;L(15,cy,W-15,cy,MU,1);
+c.strokeStyle=CY;c.lineWidth=5;c.beginPath();if(s.k>0)c.arc(mx-200,cy,200,-.78,.78);else c.arc(mx+200,cy,200,Math.PI-.78,Math.PI+.78);c.stroke();
+const Fx=mx-fs*sc;O(Fx,cy,4,G);T_('F',Fx,cy+18,G,12);O(mx-2*fs*sc,cy,3,MU);T_('C',mx-2*fs*sc,cy+18,MU,11);
+A(ox,cy,ox,oy,'#f3dca3');T_('الجسم',ox,cy+20,'#f3dca3',12);
+const di=s.d==fs?1e9:fs*s.d/(s.d-fs),mm=-di/s.d,ix=mx-di*sc,iy=cy-mm*s.h*sc*1.5;
+L(ox,oy,mx,oy,YL,2);const d1=[Fx-mx,cy-oy].map(v=>v*Math.sign(fs));ray(mx,oy,d1[0],d1[1],YL);ray(mx,oy,-d1[0],-d1[1],YL,[5,5]);
+L(ox,oy,mx,cy,'#fb923c',2);ray(mx,cy,-(mx-ox),cy-oy,'#fb923c');ray(mx,cy,mx-ox,oy-cy,'#fb923c',[5,5]);
+if(Math.abs(di)<1e5&&ix>10&&ix<W-10){const col=di>0?GR:'#c084fc';A(ix,cy,ix,iy,col);T_('الصورة',ix,iy<cy?iy-10:iy+18,col,12)}}},
+
+{name:'الكثافة',note:'يطفو الجسم إذا كانت كثافته أقل من كثافة السائل. قارن السهمين: الوزن للأسفل والطفو للأعلى.',
+ctl:[['m','الكتلة m','g',1,300,1,27],['V','الحجم V','cm³',1,100,1,10],['f','السائل','sel',[[1,'ماء 1.0'],[.8,'زيت 0.8'],[1.26,'جلسرين 1.26'],[13.6,'زئبق 13.6']]]],
+out:s=>{const r=s.m/s.V;return[['الكثافة ρ',f2(r)+' g/cm³'],['كثافة السائل',s.f+' g/cm³'],['الحالة',r<s.f?'يطفو 🛟':r>s.f?'ينغمر ⬇️':'معلق']]},
+draw(s,t,dt){const r=s.m/s.V,sz=26+Math.cbrt(s.V)*14,wt=100,wb=H-50,wl=wt+30;R(200,wt,360,wb-wt,'rgba(56,189,248,.2)');c.strokeStyle=MU;c.lineWidth=3;c.strokeRect(200,wt-40,360,wb-wt+40);L(200,wt+30,560,wt+30,BL,2);
+const sub=Math.min(r/s.f,1),target=r<s.f?wl-sz*(1-sub):wb-sz-4;if(m.y===undefined)m.y=wl-sz;m.y+=(target-m.y)*Math.min(dt*(play?4:0),1);
+const by=m.y+(r<s.f&&play?Math.sin(t*3)*2:0),bx=W/2-sz/2;R(bx,by,sz,sz,r<s.f?CY:'#f3dca3');T_(f2(r),W/2,by+sz/2+5,'#1a1405',14);
+if(vec){const wv=Math.min(r*22,100),bv=Math.min(Math.min(r,s.f)*22,100);A(W/2-10,by+sz/2,W/2-10,by+sz/2+wv,RD);A(W/2+10,by+sz/2,W/2+10,by+sz/2-bv,GR);T_('W',W/2-24,by+sz/2+wv,RD,12);T_('B',W/2+24,by+sz/2-bv,GR,12)}}},
+
+{name:'خلط ألوان الضوء',note:'خلط الضوء إضافي: أحمر + أخضر = أصفر، وأحمر + أزرق = ماجنتا، وكلها معاً = أبيض.',
+ctl:[['r','أحمر R','',0,255,1,255],['g','أخضر G','',0,255,1,255],['b','أزرق B','',0,255,1,0]],
+out:s=>{const h='#'+[s.r,s.g,s.b].map(x=>(+x).toString(16).padStart(2,'0')).join('').toUpperCase();return[['كود اللون',h],['RGB',s.r+','+s.g+','+s.b]]},
+draw(s){c.fillStyle='#000';c.fillRect(0,0,W,H);c.globalCompositeOperation='lighter';[[300,150,'255,0,0',s.r],[460,150,'0,255,0',s.g],[380,260,'0,70,255',s.b]].forEach(q=>{c.fillStyle=`rgba(${q[2]},${q[3]/255})`;c.beginPath();c.arc(q[0],q[1],110,0,7);c.fill()});c.globalCompositeOperation='source-over';
+R(610,90,110,110,`rgb(${s.r},${s.g},${s.b})`);R(610,90,110,110,MU,1);T_('الناتج',665,80,TX,13);T_('R',300,150,TX,14);T_('G',460,150,TX,14);T_('B',380,265,TX,14)}},
+
+{name:'المغناطيسية الكهربائية',note:'القوة تزيد بزيادة عدد اللفات والتيار، ويضاعفها قلب الحديد.',
+ctl:[['N','عدد اللفات','',10,150,10,40],['I','التيار I','A',0,10,.5,3],['core','القلب','sel',[[1,'مسمار حديد'],[0,'بدون قلب']]]],
+out:s=>{const st=s.N*s.I*(s.core?5:1)/10;return[['قوة المجال (نسبي)',f2(st,1)],['الجذب',st>=4?'يجذب '+Math.min(Math.floor(st/4),8)+' مشابك 🧲':'لا يجذب']]},
+draw(s,t){const st=s.N*s.I*(s.core?5:1)/10,kx=170,ky=120,kw=300,mid=ky+14;if(s.core){R(kx,ky,kw,28,MU);c.fillStyle=MU;c.beginPath();c.moveTo(kx+kw,ky-3);c.lineTo(kx+kw+26,mid);c.lineTo(kx+kw,ky+31);c.fill()}
+const n=Math.min(Math.round(s.N/8),18);for(let i=0;i<n;i++){const x=kx+16+i*(kw-32)/Math.max(n-1,1);c.strokeStyle='#f59e0b';c.lineWidth=3;c.beginPath();c.ellipse(x,mid,7,24,0,0,7);c.stroke()}
+L(kx+10,mid+24,kx-60,mid+24,'#f59e0b',3);L(kx-60,mid+24,kx-60,260,'#f59e0b',3);R(kx-100,260,80,30,'#0d1222');R(kx-100,260,80,30,G,1);T_(s.I+' A',kx-60,281,G,13);
+if(s.I>0)for(let i=0;i<10;i++){const u=(t*.4*s.I/5+i/10)%1;O(kx+20+u*(kw-40),mid-26,3,YL)}
+if(vec&&st>0)for(let q=1;q<=3;q++){c.strokeStyle=`rgba(111,216,201,${.5/q})`;c.lineWidth=2;c.beginPath();c.ellipse(kx+kw/2+30,mid,kw/2+q*Math.min(st,12)*2.6,q*Math.min(st,12)*3.4+30,0,0,7);c.stroke()}
+const k=st>=4?Math.min(Math.floor(st/4),8):0;L(kx+kw+40,330,W-30,330,MU,2);for(let i=0;i<8;i++){const att=i<k,x=kx+kw+34+(att?0:i*10)+(att?0:80),y=att?ky+36+i*18+Math.sin(t*14+i)*1.2:316;R(x-9,y,18,8,att?CY:MU,1)}}},
+
+{name:'الانكسار (قانون سنل)',note:'n₁ sinθ₁ = n₂ sinθ₂. إذا انتقل الضوء لوسط أقل كثافة ضوئية وكبرت الزاوية يحدث انعكاس كلي.',
+ctl:[['a','زاوية السقوط θ₁','°',0,85,1,30],['n1','الوسط الأول n₁','sel',[[1,'هواء 1.00'],[1.33,'ماء 1.33'],[1.5,'زجاج 1.50']]],['n2','الوسط الثاني n₂','sel',[[1.33,'ماء 1.33'],[1.5,'زجاج 1.50'],[1,'هواء 1.00']]]],
+out:s=>{const sn=s.n1*Math.sin(s.a*Math.PI/180)/s.n2,cr=s.n1>s.n2?f2(Math.asin(s.n2/s.n1)*180/Math.PI,1)+'°':'لا توجد';return[['زاوية الانكسار',sn>1?'انعكاس كلي':f2(Math.asin(sn)*180/Math.PI,1)+'°'],['الزاوية الحرجة',cr],['المسار',s.n2>s.n1?'نحو العمود':s.n2<s.n1?'بعيداً عن العمود':'بلا انحراف']]},
+draw(s,t){const my=H/2,cx=W/2,len=170,r1=s.a*Math.PI/180;R(0,my,W,H-my,`rgba(56,189,248,${.08+(s.n2-1)*.35})`);R(0,0,W,my,`rgba(244,239,228,${.02+(s.n1-1)*.12})`);
+L(cx,20,cx,H-20,MU,1,[5,5]);L(20,my,W-20,my,G,2);T_('n₁ = '+s.n1,90,40,TX,13);T_('n₂ = '+s.n2,90,H-30,TX,13);
+const ix=cx-Math.sin(r1)*len,iy=my-Math.cos(r1)*len;L(ix,iy,cx,my,YL,3);const sn=s.n1*Math.sin(r1)/s.n2,p=(t*.5)%1;
+c.strokeStyle=MU;c.lineWidth=1;c.beginPath();c.arc(cx,my,55,-Math.PI/2,-Math.PI/2-r1,true);c.stroke();T_('θ₁',cx-30,my-62,YL,12);
+if(sn>1){const ex=cx+Math.sin(r1)*len,ey=my-Math.cos(r1)*len;L(cx,my,ex,ey,RD,3);O(p<.5?ix+(cx-ix)*p*2:cx+(ex-cx)*(p-.5)*2,p<.5?iy+(my-iy)*p*2:my+(ey-my)*(p-.5)*2,6,TX)}
+else{const r2=Math.asin(sn),ex=cx+Math.sin(r2)*len,ey=my+Math.cos(r2)*len;L(cx,my,ex,ey,CY,3);L(cx,my,cx+Math.sin(r1)*len*.7,my-Math.cos(r1)*len*.7,'rgba(253,224,71,.3)',2);T_('θ₂',cx+34,my+70,CY,12);
+O(p<.5?ix+(cx-ix)*p*2:cx+(ex-cx)*(p-.5)*2,p<.5?iy+(my-iy)*p*2:my+(ey-my)*(p-.5)*2,6,TX)}}}
+];
+
+function sync(){const l=LABS[cur],d=l.dur&&t>=l.dur(s)-1e-6;$('lbPlay').textContent=d&&!play?'↻ إعادة':play?'⏸ إيقاف':'▶ تشغيل'}
+function build(){const l=LABS[cur];s={};m={};t=0;play=true;
+$('labTabs').innerHTML=LABS.map((q,i)=>`<button class="ctrl-btn${i===cur?' active-tool':''}" data-i="${i}">${q.name}</button>`).join('');
+$('labCtl').innerHTML=l.ctl.map(q=>{const k=q[0];if(q[2]==='sel'){s[k]=q[3][0][0];return`<label>${q[1]}</label><select data-k="${k}">${q[3].map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select>`}
+s[k]=q[6];return`<label>${q[1]} <output id="o_${k}">${q[6]}</output> ${q[2]}</label><input type="range" data-k="${k}" min="${q[3]}" max="${q[4]}" step="${q[5]}" value="${q[6]}">`}).join('')+`<div class="lab-note">💡 ${l.note}</div>`;sync()}
+$('labTabs').onclick=e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;build()}};
+$('labCtl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const v=e.target.value;s[k]=(v!==''&&!isNaN(+v))?+v:v;const o=$('o_'+k);if(o)o.textContent=v;if(LABS[cur].dur){t=0;play=true}sync()});
+$('lbPlay').onclick=()=>{const l=LABS[cur];if(l.dur&&t>=l.dur(s)-1e-6){t=0;play=true}else play=!play;sync()};
+$('lbStep').onclick=()=>{play=false;const d=LABS[cur].dur;t=Math.min(t+.1,d?d(s):1e9);sync()};
+$('lbReset').onclick=build;$('lbSpeed').onchange=e=>speed=+e.target.value;$('lbVec').onchange=e=>vec=e.target.checked;
+let last=performance.now();
+function loop(now){const dt=Math.min((now-last)/1000,.05);last=now;
+if($('lab').classList.contains('active')){const l=LABS[cur];
+if(play){t+=dt*speed;const d=l.dur&&l.dur(s);if(d&&t>=d){t=d;play=false;sync()}}
+c.clearRect(0,0,W,H);l.draw(s,t,dt*speed,m);
+$('labOut').innerHTML=l.out?l.out(s,t).map(o=>`<div><small>${o[0]}</small><b style="font-size:1.05rem">${o[1]}</b></div>`).join(''):''}
+requestAnimationFrame(loop)}
+build();requestAnimationFrame(loop);
 })();
-
-/* ---- 6. قانون هوك والنابض (نابض يتمدد + متجه قوة الاسترجاع) ---- */
-const hkC = document.getElementById('hkC'), hx = hkC.getContext('2d');
-function hookeDraw() {
-  const k = +document.getElementById('hkK').value;
-  const x = +document.getElementById('hkX').value;
-  document.getElementById('hkKo').textContent = k;
-  document.getElementById('hkXo').textContent = x.toFixed(2);
-  const F = k * x, PE = 0.5 * k * x * x;
-  document.getElementById('hkF').textContent = F.toFixed(1);
-  document.getElementById('hkE').textContent = PE.toFixed(2);
-
-  const W = hkC.width, Hh = hkC.height, mid = Hh / 2, start = 80, restEnd = 290, end = start + 210 + x * 240;
-  hx.clearRect(0, 0, W, Hh);
-  // خط الاتزان
-  hx.strokeStyle = 'rgba(217, 181, 106, 0.35)'; hx.setLineDash([5, 5]);
-  hx.beginPath(); hx.moveTo(restEnd, 35); hx.lineTo(restEnd, Hh - 35); hx.stroke(); hx.setLineDash([]);
-  // الجدار
-  hx.strokeStyle = '#9aa3b8'; hx.lineWidth = 6;
-  hx.beginPath(); hx.moveTo(start, mid - 55); hx.lineTo(start, mid + 55); hx.stroke();
-  // النابض
-  hx.strokeStyle = '#6fd8c9'; hx.lineWidth = 3;
-  hx.beginPath(); hx.moveTo(start, mid);
-  const coils = 14, dx = (end - start) / coils;
-  for (let i = 1; i < coils; i++) hx.lineTo(start + i * dx, mid + (i % 2 === 0 ? -22 : 22));
-  hx.lineTo(end, mid); hx.stroke();
-  // الكتلة
-  hx.fillStyle = '#f3dca3'; hx.fillRect(end, mid - 28, 56, 56);
-  // سهم قوة الاسترجاع نحو اليسار
-  const arrowLen = Math.min(Math.max(F * 0.35, 18), 110);
-  hx.strokeStyle = '#ef4444'; hx.lineWidth = 3;
-  hx.beginPath(); hx.moveTo(end + 28, mid - 42); hx.lineTo(end + 28 - arrowLen, mid - 42); hx.stroke();
-  hx.fillStyle = '#ef4444'; hx.font = '700 13px Cairo, sans-serif'; hx.textAlign = 'center';
-  hx.fillText(`F = ${F.toFixed(0)} N`, end + 28 - arrowLen / 2, mid - 50);
-}
-['hkK', 'hkX'].forEach(id => document.getElementById(id).oninput = hookeDraw);
-hookeDraw();
-
-/* ---- 7. العدسات (رسم المحور البصري والبؤرة والجسم والصورة والأشعة) ---- */
-const lnC = document.getElementById('lnC'), lnx = lnC.getContext('2d');
-function lensCalc() {
-  const f = +document.getElementById('lnF').value;
-  const d = +document.getElementById('lnD').value;
-  document.getElementById('lnFo').textContent = f;
-  document.getElementById('lnDo').textContent = d;
-
-  lnx.clearRect(0, 0, lnC.width, lnC.height);
-  const W = lnC.width, Hh = lnC.height, cx = W / 2, cy = Hh / 2 + 10, scale = 4.2;
-
-  // المحور البصري
-  lnx.strokeStyle = 'rgba(154,163,184,0.45)'; lnx.lineWidth = 1.5;
-  lnx.beginPath(); lnx.moveTo(20, cy); lnx.lineTo(W - 20, cy); lnx.stroke();
-  // العدسة المحدبة
-  lnx.strokeStyle = '#6fd8c9'; lnx.lineWidth = 3;
-  lnx.beginPath(); lnx.ellipse(cx, cy, 10, 88, 0, 0, Math.PI * 2); lnx.stroke();
-  // البؤرتان F
-  const fxPos = f * scale;
-  lnx.fillStyle = '#d9b56a';
-  [cx - fxPos, cx + fxPos].forEach(px => {
-    lnx.beginPath(); lnx.arc(px, cy, 4.5, 0, Math.PI * 2); lnx.fill();
-  });
-  lnx.font = '700 12px Cairo, sans-serif'; lnx.textAlign = 'center';
-  lnx.fillText('F', cx - fxPos, cy + 18); lnx.fillText('F', cx + fxPos, cy + 18);
-
-  if (d === f) {
-    document.getElementById('lnDi').textContent = '∞';
-    document.getElementById('lnM').textContent = '∞';
-    document.getElementById('lnType').textContent = 'في البؤرة (لا تتكون صورة)';
-    return;
-  }
-  const di = (f * d) / (d - f);
-  const m = -di / d;
-  document.getElementById('lnDi').textContent = di.toFixed(1);
-  document.getElementById('lnM').textContent = m.toFixed(2);
-  document.getElementById('lnType').textContent = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
-
-  // الجسم (يسار العدسة)
-  const objX = cx - d * scale, objH = 42;
-  lnx.strokeStyle = '#f3dca3'; lnx.lineWidth = 3;
-  lnx.beginPath(); lnx.moveTo(objX, cy); lnx.lineTo(objX, cy - objH); lnx.stroke();
-  lnx.fillStyle = '#f3dca3'; lnx.fillText('الجسم', objX, cy + 18);
-
-  // الصورة
-  const imgX = cx + di * scale;
-  const imgH = Math.max(-95, Math.min(95, objH * m));
-  if (Math.abs(imgX - 20) < W - 40) {
-    lnx.strokeStyle = di > 0 ? '#10b981' : '#c084fc'; lnx.lineWidth = 3;
-    lnx.beginPath(); lnx.moveTo(imgX, cy); lnx.lineTo(imgX, cy - imgH); lnx.stroke();
-    lnx.fillStyle = di > 0 ? '#10b981' : '#c084fc';
-    lnx.fillText('الصورة', imgX, imgH < 0 ? cy + 20 : cy - imgH - 8);
-  }
-  // شعاع من قمة الجسم عبر مركز العدسة
-  lnx.strokeStyle = 'rgba(255,255,255,0.28)'; lnx.setLineDash([4, 4]);
-  lnx.beginPath(); lnx.moveTo(objX, cy - objH); lnx.lineTo(imgX, cy - imgH); lnx.stroke(); lnx.setLineDash([]);
-}
-['lnF', 'lnD'].forEach(id => document.getElementById(id).oninput = lensCalc);
-lensCalc();
-
-/* ---- 8. قانون أوم (دائرة كهربائية ومصباح يضيء حسب القدرة) ---- */
-const omC = document.getElementById('omC'), omx = omC.getContext('2d');
-function ohmCalc() {
-  const V = +document.getElementById('omV').value;
-  const R = Math.max(+document.getElementById('omR').value, 0.1);
-  document.getElementById('omVo').textContent = V;
-  document.getElementById('omRo').textContent = R;
-  const I = V / R, P = V * I;
-  document.getElementById('omI').textContent = I.toFixed(2);
-  document.getElementById('omP').textContent = P.toFixed(1);
-
-  omx.clearRect(0, 0, omC.width, omC.height);
-  const lx = 140, ty = 55, rx = 620, by = 195;
-  omx.strokeStyle = '#6fd8c9'; omx.lineWidth = 3;
-  omx.strokeRect(lx, ty, rx - lx, by - ty);
-
-  // البطارية يسار
-  omx.fillStyle = '#d9b56a'; omx.fillRect(lx - 14, (ty + by) / 2 - 24, 28, 48);
-  omx.fillStyle = '#1a1405'; omx.font = '700 12px Cairo, sans-serif'; omx.textAlign = 'center';
-  omx.fillText(V + 'V', lx, (ty + by) / 2 + 4);
-
-  // المقاومة أعلى
-  omx.fillStyle = '#0d1222'; omx.strokeStyle = '#f3dca3'; omx.lineWidth = 2;
-  omx.fillRect((lx + rx) / 2 - 55, ty - 14, 110, 28);
-  omx.strokeRect((lx + rx) / 2 - 55, ty - 14, 110, 28);
-  omx.fillStyle = '#f3dca3'; omx.fillText(`R = ${R} Ω`, (lx + rx) / 2, ty + 4);
-
-  // المصباح يمين
-  const glow = Math.min(P / 400, 1);
-  if (glow > 0.02) {
-    const grd = omx.createRadialGradient(rx, (ty + by) / 2, 4, rx, (ty + by) / 2, 24 + glow * 45);
-    grd.addColorStop(0, `rgba(255, 230, 110, ${0.4 + glow * 0.6})`);
-    grd.addColorStop(1, 'rgba(255, 230, 110, 0)');
-    omx.fillStyle = grd; omx.beginPath(); omx.arc(rx, (ty + by) / 2, 24 + glow * 45, 0, Math.PI * 2); omx.fill();
-  }
-  omx.fillStyle = glow > 0.05 ? '#fde047' : '#334155';
-  omx.beginPath(); omx.arc(rx, (ty + by) / 2, 18, 0, Math.PI * 2); omx.fill();
-  omx.fillStyle = '#f4efe4'; omx.fillText(`I = ${I.toFixed(2)} A`, (lx + rx) / 2, by + 25);
-}
-['omV', 'omR'].forEach(id => document.getElementById(id).oninput = ohmCalc);
-ohmCalc();
-
-/* ---- 9. التأثير الكهروضوئي (فوتونات + انبعاث إلكترونات) ---- */
-const phC = document.getElementById('phC'), phx = phC.getContext('2d');
-function waveColor(nm) {
-  if (nm < 380) return '#a855f7';
-  if (nm < 450) return '#3b82f6';
-  if (nm < 495) return '#06b6d4';
-  if (nm < 570) return '#22c55e';
-  if (nm < 590) return '#eab308';
-  if (nm < 620) return '#f97316';
-  if (nm <= 750) return '#ef4444';
-  return '#be123c';
-}
-let phTick = 0;
-(function photoLoop() {
-  const lam = +document.getElementById('phL').value;
-  const phi = +document.getElementById('phW').value;
-  document.getElementById('phLo').textContent = lam;
-  const E = 1240 / lam, ke = E - phi;
-  const emitted = ke >= 0;
-  document.getElementById('phE').textContent = E.toFixed(2);
-  document.getElementById('phK').textContent = emitted ? ke.toFixed(2) : '0.00';
-  document.getElementById('phS').textContent = emitted ? 'ينبعث إلكترون ✅' : 'لا ينبعث ❌';
-
-  if (activeLab === 'photo') {
-    phTick += 0.03;
-    const W = phC.width, Hh = phC.height, col = waveColor(lam);
-    phx.clearRect(0, 0, W, Hh);
-    // اللوح المعدني يسار
-    phx.fillStyle = '#9aa3b8'; phx.fillRect(150, 35, 18, Hh - 70);
-    // فوتونات ساقطة من اليمين لليسار
-    for (let i = 0; i < 4; i++) {
-      const prog = ((phTick + i * 0.25) % 1);
-      const px = 620 - prog * 450;
-      const py = 65 + i * 38;
-      phx.fillStyle = col; phx.beginPath(); phx.arc(px, py, 6, 0, Math.PI * 2); phx.fill();
-    }
-    // إلكترونات منطلقة إذا E >= Phi
-    if (emitted) {
-      const eSpeed = 0.4 + Math.min(ke, 5) * 0.25;
-      for (let i = 0; i < 3; i++) {
-        const prog = ((phTick * eSpeed + i * 0.33) % 1);
-        const ex = 140 - prog * 115;
-        const ey = 85 + i * 42;
-        phx.fillStyle = '#38bdf8'; phx.beginPath(); phx.arc(ex, ey, 5, 0, Math.PI * 2); phx.fill();
-      }
-    }
-    phx.fillStyle = '#f4efe4'; phx.font = '700 13px Cairo, sans-serif'; phx.textAlign = 'center';
-    phx.fillText(`λ = ${lam} nm  |  E = ${E.toFixed(2)} eV  |  Φ = ${phi} eV`, W / 2, Hh - 12);
-  }
-  requestAnimationFrame(photoLoop);
-})();
-
-/* ---- 10. اختبار اللهب ---- */
-const flmC = document.getElementById('flmC'), flmx = flmC.getContext('2d');
-function flameDraw() {
-  const sel = document.getElementById('flElem');
-  const opt = sel.options[sel.selectedIndex];
-  const col = opt.dataset.col, name = opt.dataset.name;
-  document.getElementById('flmName').textContent = name;
-  flmx.clearRect(0, 0, flmC.width, flmC.height);
-  flmx.fillStyle = '#9aa3b8'; flmx.fillRect(flmC.width / 2 - 22, 165, 44, 55);
-  flmx.fillStyle = col;
-  flmx.beginPath();
-  flmx.moveTo(flmC.width / 2, 35);
-  flmx.quadraticCurveTo(flmC.width / 2 + 55, 115, flmC.width / 2, 165);
-  flmx.quadraticCurveTo(flmC.width / 2 - 55, 115, flmC.width / 2, 35);
-  flmx.fill();
-}
-document.getElementById('flElem').onchange = flameDraw;
-flameDraw();
-
-/* ---- 11. التوصيل الكهربائي (كأس وأقطاب ومصباح وأيونات) ---- */
-const cdC = document.getElementById('cdC'), cdx = cdC.getContext('2d');
-function condCalc() {
-  const v = document.getElementById('cdSample').value;
-  const map = {
-    nacl_aq: ['مضيء بقوة 💡', 'أيونات حرة الحركة في المحلول', true, 'rgba(111,216,201,0.22)'],
-    nacl_s:  ['منطفئ ❌', 'الأيونات مقيدة في الشبكة البلورية الصلبة', false, 'rgba(244,239,228,0.08)'],
-    sugar:   ['منطفئ ❌', 'مركب تساهمي لا يتفكك إلى أيونات', false, 'rgba(244,239,228,0.16)'],
-    water:   ['خافت جداً / منطفئ', 'تأين ذاتي ضعيف جداً', false, 'rgba(56,189,248,0.14)']
-  };
-  const info = map[v];
-  document.getElementById('cdLamp').textContent = info[0];
-  document.getElementById('cdWhy').textContent = info[1];
-
-  cdx.clearRect(0, 0, cdC.width, cdC.height);
-  const bx = 250, by = 85, bw = 260, bh = 125;
-  cdx.fillStyle = info[3]; cdx.fillRect(bx, by + 25, bw, bh - 25);
-  cdx.strokeStyle = '#9aa3b8'; cdx.lineWidth = 3; cdx.strokeRect(bx, by, bw, bh);
-  // قطبان
-  cdx.fillStyle = '#d9b56a'; cdx.fillRect(bx + 70, by - 25, 14, 110); cdx.fillRect(bx + bw - 84, by - 25, 14, 110);
-  // مصباح أعلى
-  cdx.fillStyle = info[2] ? '#fde047' : '#334155';
-  cdx.beginPath(); cdx.arc(cdC.width / 2, 42, 18, 0, Math.PI * 2); cdx.fill();
-  if (info[2]) {
-    for (let i = 0; i < 8; i++) {
-      cdx.fillStyle = i % 2 === 0 ? '#6fd8c9' : '#f59e0b';
-      cdx.beginPath(); cdx.arc(bx + 35 + i * 27, by + 65 + (i % 2) * 18, 4, 0, Math.PI * 2); cdx.fill();
-    }
-  }
-}
-document.getElementById('cdSample').onchange = condCalc;
-condCalc();
-
-/* ---- 12. الانصهار ---- */
-const mtC = document.getElementById('mtC'), mtx = mtC.getContext('2d');
-function meltCalc() {
-  const v = document.getElementById('mtType').value;
-  if (v === 'ionic') {
-    document.getElementById('mtDeg').textContent = 'مرتفعة جداً (بطيء الانصهار)';
-    document.getElementById('mtBond').textContent = 'تجاذب كهروستاتيكي قوي بين الأيونات';
-  } else {
-    document.getElementById('mtDeg').textContent = 'منخفضة نسبياً (أسرع انصهاراً)';
-    document.getElementById('mtBond').textContent = 'قوى بين جزيئية أضعف من الأيونية';
-  }
-  mtx.clearRect(0, 0, mtC.width, mtC.height);
-  const cx = mtC.width / 2, cy = 115;
-  const cols = v === 'ionic' ? 4 : 3, rows = 3, gap = 36;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const x = cx - ((cols - 1) * gap) / 2 + c * gap;
-      const y = cy - ((rows - 1) * gap) / 2 + r * gap;
-      mtx.fillStyle = v === 'ionic' ? ((r + c) % 2 === 0 ? '#6fd8c9' : '#f3dca3') : '#e8a87c';
-      mtx.beginPath(); mtx.arc(x, y, 12, 0, Math.PI * 2); mtx.fill();
-    }
-  }
-  mtx.fillStyle = '#f4efe4'; mtx.font = '700 13px Cairo, sans-serif'; mtx.textAlign = 'center';
-  mtx.fillText(v === 'ionic' ? 'شبكة بلورية أيونية متماسكة بقوة' : 'جزيئات تساهمية أسرع تفككاً عند التسخين', cx, 205);
-}
-document.getElementById('mtType').onchange = meltCalc;
-meltCalc();
-
-/* ---- 13. المادة المحددة ---- */
-const lmC = document.getElementById('lmC'), lmx = lmC.getContext('2d');
-function limitCalc() {
-  const mg = Math.max(+document.getElementById('lmMg').value || 0, 0);
-  const hcl = Math.max(+document.getElementById('lmHcl').value || 0, 0);
-  const h2 = Math.min(mg, hcl / 2);
-  let lim = 'متساويان تماماً';
-  if (mg < hcl / 2) lim = 'المغنيسيوم (Mg)';
-  else if (hcl / 2 < mg) lim = 'حمض الهيدروكلوريك (HCl)';
-  document.getElementById('lmLim').textContent = lim;
-  document.getElementById('lmH2').textContent = h2.toFixed(2);
-
-  lmx.clearRect(0, 0, lmC.width, lmC.height);
-  const drawBar = (x, label, val, maxVal, col) => {
-    const h = Math.min((val / maxVal) * 120, 120);
-    lmx.strokeStyle = '#9aa3b8'; lmx.strokeRect(x, 55, 75, 120);
-    lmx.fillStyle = col; lmx.fillRect(x + 2, 175 - h, 71, Math.max(0, h - 2));
-    lmx.fillStyle = '#f4efe4'; lmx.font = '700 13px Cairo, sans-serif'; lmx.textAlign = 'center';
-    lmx.fillText(label, x + 37.5, 42);
-    lmx.fillText(val.toFixed(1) + ' mol', x + 37.5, 195);
-  };
-  drawBar(140, 'Mg', mg, 6, '#f3dca3');
-  drawBar(340, 'HCl', hcl, 10, '#6fd8c9');
-  drawBar(540, 'H₂ الناتج', h2, 6, '#10b981');
-}
-['lmMg', 'lmHcl'].forEach(id => document.getElementById(id).oninput = limitCalc);
-limitCalc();
-
-/* ---- 14. سرعة التفاعل ---- */
-const rtCnv = document.getElementById('rtCnv'), rtx = rtCnv.getContext('2d');
-const rateDots = Array.from({length: 28}, (_, i) => ({
-  x: 120 + ((i * 53) % 520), y: 45 + ((i * 37) % 140),
-  vx: (i % 2 === 0 ? 1 : -1) * (1 + (i % 3)), vy: (i % 3 === 0 ? -1 : 1) * (1 + (i % 2))
-}));
-(function rateLoop() {
-  const T = +document.getElementById('rtT').value;
-  const C = +document.getElementById('rtC').value;
-  document.getElementById('rtTo').textContent = T;
-  document.getElementById('rtCo').textContent = C.toFixed(1);
-  const idx = C * Math.pow(2, (T - 25) / 10);
-  document.getElementById('rtVal').textContent = idx.toFixed(2) + 'x';
-  document.getElementById('rtDesc').textContent = idx >= 2 ? 'سريع جداً 🔥' : (idx >= 0.8 ? 'متوسط ⚡' : 'بطيء ❄️');
-
-  if (activeLab === 'rate') {
-    rtx.clearRect(0, 0, rtCnv.width, rtCnv.height);
-    rtx.strokeStyle = 'rgba(154,163,184,0.4)'; rtx.strokeRect(100, 30, 560, 175);
-    const nDots = Math.min(Math.max(Math.round(C * 5), 3), rateDots.length);
-    const spd = Math.max(0.3, idx * 1.4);
-    for (let i = 0; i < nDots; i++) {
-      const d = rateDots[i];
-      d.x += d.vx * spd; d.y += d.vy * spd;
-      if (d.x < 112 || d.x > 648) d.vx *= -1;
-      if (d.y < 42 || d.y > 193) d.vy *= -1;
-      rtx.fillStyle = T > 60 ? '#ef4444' : (T > 30 ? '#f59e0b' : '#6fd8c9');
-      rtx.beginPath(); rtx.arc(d.x, d.y, 6, 0, Math.PI * 2); rtx.fill();
-    }
-    rtx.fillStyle = '#f4efe4'; rtx.font = '700 13px Cairo, sans-serif'; rtx.textAlign = 'center';
-    rtx.fillText(`تصادمات الجسيمات عند ${T}°C وتركيز ${C.toFixed(1)} M`, rtCnv.width / 2, 226);
-  }
-  requestAnimationFrame(rateLoop);
-})();
-
-/* ---- 15. المرايا الكروية ---- */
-const mrC = document.getElementById('mrC'), mrx = mrC.getContext('2d');
-function mirrorCalc() {
-  const kind = document.getElementById('mrKind').value;
-  const fAbs = +document.getElementById('mrF').value;
-  const d = +document.getElementById('mrD').value;
-  document.getElementById('mrFo').textContent = fAbs;
-  document.getElementById('mrDo').textContent = d;
-  const f = kind === 'concave' ? fAbs : -fAbs;
-
-  mrx.clearRect(0, 0, mrC.width, mrC.height);
-  const W = mrC.width, Hh = mrC.height, mx = W - 130, cy = Hh / 2 + 10, scale = 4.2;
-  mrx.strokeStyle = 'rgba(154,163,184,0.45)'; mrx.beginPath(); mrx.moveTo(30, cy); mrx.lineTo(W - 40, cy); mrx.stroke();
-  mrx.strokeStyle = '#6fd8c9'; mrx.lineWidth = 4;
-  mrx.beginPath();
-  if (kind === 'concave') mrx.arc(mx - 120, cy, 120, -0.65, 0.65);
-  else mrx.arc(mx + 120, cy, 120, Math.PI - 0.65, Math.PI + 0.65);
-  mrx.stroke();
-
-  const focusX = mx - f * scale;
-  mrx.fillStyle = '#d9b56a'; mrx.beginPath(); mrx.arc(focusX, cy, 4.5, 0, Math.PI * 2); mrx.fill();
-  mrx.font = '700 12px Cairo, sans-serif'; mrx.textAlign = 'center'; mrx.fillText('F', focusX, cy + 18);
-
-  if (d === f) {
-    document.getElementById('mrDi').textContent = '∞';
-    document.getElementById('mrM').textContent = '∞';
-    document.getElementById('mrProp').textContent = 'في البؤرة';
-    return;
-  }
-  const di = (f * d) / (d - f);
-  const m = -di / d;
-  document.getElementById('mrDi').textContent = di.toFixed(1);
-  document.getElementById('mrM').textContent = m.toFixed(2);
-  const real = di > 0 ? 'حقيقية مقلوبة' : 'خيالية معتدلة';
-  const size = Math.abs(m) > 1 ? 'مكبرة' : (Math.abs(m) < 1 ? 'مصغرة' : 'مساوية');
-  document.getElementById('mrProp').textContent = real + ' - ' + size;
-
-  const objX = mx - d * scale, objH = 40;
-  mrx.strokeStyle = '#f3dca3'; mrx.lineWidth = 3;
-  mrx.beginPath(); mrx.moveTo(objX, cy); mrx.lineTo(objX, cy - objH); mrx.stroke();
-  mrx.fillStyle = '#f3dca3'; mrx.fillText('الجسم', objX, cy + 18);
-
-  const imgX = mx - di * scale, imgH = Math.max(-90, Math.min(90, objH * m));
-  mrx.strokeStyle = di > 0 ? '#10b981' : '#c084fc'; mrx.lineWidth = 3;
-  mrx.beginPath(); mrx.moveTo(imgX, cy); mrx.lineTo(imgX, cy - imgH); mrx.stroke();
-  mrx.fillStyle = di > 0 ? '#10b981' : '#c084fc';
-  mrx.fillText('الصورة', imgX, imgH < 0 ? cy + 20 : cy - imgH - 8);
-}
-['mrKind', 'mrF', 'mrD'].forEach(id => document.getElementById(id).oninput = mirrorCalc);
-mirrorCalc();
-
-/* ---- 16. الكثافة (حوض ماء + مكعب يطفو أو ينغمر) ---- */
-const dnC = document.getElementById('dnC'), dnx = dnC.getContext('2d');
-function densCalc() {
-  const m = Math.max(+document.getElementById('dnM').value || 0, 0);
-  const V = Math.max(+document.getElementById('dnV').value || 0.1, 0.1);
-  const r = m / V;
-  document.getElementById('dnR').textContent = r.toFixed(2);
-  document.getElementById('dnFloat').textContent = r < 1 ? 'يطفو فوق الماء 🛟' : (r > 1 ? 'ينغمر في الماء ⬇️' : 'معلق في الماء');
-
-  dnx.clearRect(0, 0, dnC.width, dnC.height);
-  const waterTop = 105;
-  dnx.fillStyle = 'rgba(56, 189, 248, 0.25)'; dnx.fillRect(140, waterTop, 480, 115);
-  dnx.strokeStyle = '#38bdf8'; dnx.lineWidth = 2;
-  dnx.beginPath(); dnx.moveTo(140, waterTop); dnx.lineTo(620, waterTop); dnx.stroke();
-
-  const size = 28 + Math.min(V, 40) * 0.8;
-  const subRatio = Math.min(r, 1);
-  const blockTop = r < 1 ? waterTop - size * (1 - subRatio) : Math.min(waterTop + 10 + (r - 1) * 18, 220 - size);
-  dnx.fillStyle = r < 1 ? '#6fd8c9' : '#f3dca3';
-  dnx.fillRect(dnC.width / 2 - size / 2, blockTop, size, size);
-  dnx.fillStyle = '#1a1405'; dnx.font = '700 13px Cairo, sans-serif'; dnx.textAlign = 'center';
-  dnx.fillText(r.toFixed(2), dnC.width / 2, blockTop + size / 2 + 5);
-}
-['dnM', 'dnV'].forEach(id => document.getElementById(id).oninput = densCalc);
-densCalc();
-
-/* ---- 17. خلط ألوان الضوء ---- */
-const rgC = document.getElementById('rgC'), rgx = rgC.getContext('2d');
-function rgbCalc() {
-  const r = +document.getElementById('rgR').value;
-  const g = +document.getElementById('rgG').value;
-  const b = +document.getElementById('rgB').value;
-  document.getElementById('rgRo').textContent = r;
-  document.getElementById('rgGo').textContent = g;
-  document.getElementById('rgBo').textContent = b;
-  const hex = '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
-  document.getElementById('rgHex').textContent = hex;
-
-  rgx.clearRect(0, 0, rgC.width, rgC.height);
-  rgx.globalCompositeOperation = 'lighter';
-  const drawBeam = (x, y, col, alpha) => {
-    if (alpha <= 0) return;
-    const grd = rgx.createRadialGradient(x, y, 5, x, y, 85);
-    grd.addColorStop(0, `rgba(${col}, ${alpha})`);
-    grd.addColorStop(1, `rgba(${col}, 0)`);
-    rgx.fillStyle = grd; rgx.beginPath(); rgx.arc(x, y, 85, 0, Math.PI * 2); rgx.fill();
-  };
-  drawBeam(350, 95, '255,30,30', r / 255);
-  drawBeam(410, 95, '30,255,90', g / 255);
-  drawBeam(380, 145, '40,120,255', b / 255);
-  rgx.globalCompositeOperation = 'source-over';
-  rgx.fillStyle = '#f4efe4'; rgx.font = '700 13px Cairo, sans-serif'; rgx.textAlign = 'center';
-  rgx.fillText(`اللون الناتج: ${hex}  (R:${r}, G:${g}, B:${b})`, rgC.width / 2, 218);
-}
-['rgR', 'rgG', 'rgB'].forEach(id => document.getElementById(id).oninput = rgbCalc);
-rgbCalc();
-
-/* ---- 18. المغناطيسية الكهربائية ---- */
-const emC = document.getElementById('emC'), emx = emC.getContext('2d');
-function emagCalc() {
-  const N = +document.getElementById('emN').value;
-  const I = +document.getElementById('emI').value;
-  document.getElementById('emNo').textContent = N;
-  document.getElementById('emIo').textContent = I.toFixed(1);
-  const str = (N * I) / 10;
-  document.getElementById('emStr').textContent = str.toFixed(1);
-  document.getElementById('emState').textContent = str > 0 ? 'يجذب المشابك 🧲' : 'لا يوجد مجال (I = 0)';
-
-  emx.clearRect(0, 0, emC.width, emC.height);
-  const kx = 210, ky = 90, kw = 240, kh = 26;
-  // المسمار الحديدي
-  emx.fillStyle = '#9aa3b8'; emx.fillRect(kx, ky, kw, kh);
-  emx.beginPath(); emx.moveTo(kx + kw, ky - 4); emx.lineTo(kx + kw + 28, ky + kh / 2); emx.lineTo(kx + kw, ky + kh + 4); emx.fill();
-
-  // اللفات
-  const turns = Math.min(Math.max(Math.round(N / 10), 1), 16);
-  emx.strokeStyle = '#f59e0b'; emx.lineWidth = 2.5;
-  for (let i = 0; i < turns; i++) {
-    const x = kx + 20 + i * ((kw - 40) / Math.max(turns - 1, 1));
-    emx.beginPath(); emx.ellipse(x, ky + kh / 2, 6, 19, 0, 0, Math.PI * 2); emx.stroke();
-  }
-
-  // مشابك الورق المجذوبة
-  const clips = Math.min(Math.floor(str / 2), 8);
-  for (let i = 0; i < clips; i++) {
-    const cy = 145 + (i % 2) * 28;
-    const cx = kx + kw + 10 - (i * 14);
-    emx.strokeStyle = '#6fd8c9'; emx.lineWidth = 2;
-    emx.strokeRect(cx, cy, 18, 8);
-  }
-}
-['emN', 'emI'].forEach(id => document.getElementById(id).oninput = emagCalc);
-emagCalc();
-
-/* ---- 19. الانكسار (قانون سنل) ---- */
-const snC = document.getElementById('snC'), snx = snC.getContext('2d');
-function snellCalc() {
-  const a1 = +document.getElementById('snA').value;
-  const n1 = +document.getElementById('snN1').value;
-  const n2 = +document.getElementById('snN2').value;
-  document.getElementById('snAo').textContent = a1;
-
-  snx.clearRect(0, 0, snC.width, snC.height);
-  const W = snC.width, Hh = snC.height, midY = Hh / 2, cx = W / 2;
-  // الوسط الثاني أسفل
-  snx.fillStyle = 'rgba(56, 189, 248, 0.18)'; snx.fillRect(0, midY, W, Hh - midY);
-  // العمود المقام
-  snx.strokeStyle = 'rgba(244,239,228,0.4)'; snx.setLineDash([5, 5]);
-  snx.beginPath(); snx.moveTo(cx, 15); snx.lineTo(cx, Hh - 15); snx.stroke(); snx.setLineDash([]);
-  // الفاصل
-  snx.strokeStyle = '#d9b56a'; snx.lineWidth = 2;
-  snx.beginPath(); snx.moveTo(20, midY); snx.lineTo(W - 20, midY); snx.stroke();
-
-  const rad1 = a1 * Math.PI / 180;
-  const len = 105;
-  // الشعاع الساقط
-  snx.strokeStyle = '#f3dca3'; snx.lineWidth = 3;
-  snx.beginPath(); snx.moveTo(cx - Math.sin(rad1) * len, midY - Math.cos(rad1) * len); snx.lineTo(cx, midY); snx.stroke();
-
-  const sin2 = (n1 * Math.sin(rad1)) / n2;
-  if (sin2 > 1) {
-    document.getElementById('snA2').textContent = 'انعكاس كلي داخلي';
-    document.getElementById('snDir').textContent = 'ينعكس بالكامل داخل الوسط الأول';
-    snx.strokeStyle = '#ef4444'; snx.lineWidth = 3;
-    snx.beginPath(); snx.moveTo(cx, midY); snx.lineTo(cx + Math.sin(rad1) * len, midY - Math.cos(rad1) * len); snx.stroke();
-    return;
-  }
-  const rad2 = Math.asin(sin2);
-  const a2 = rad2 * 180 / Math.PI;
-  document.getElementById('snA2').textContent = a2.toFixed(1) + '°';
-  document.getElementById('snDir').textContent = n2 > n1 ? 'ينكسر مقترباً من العمود المقام' : (n2 < n1 ? 'ينكسر مبتعداً عن العمود المقام' : 'يمر دون انحراف');
-
-  snx.strokeStyle = '#6fd8c9'; snx.lineWidth = 3;
-  snx.beginPath(); snx.moveTo(cx, midY); snx.lineTo(cx + Math.sin(rad2) * len, midY + Math.cos(rad2) * len); snx.stroke();
-}
-['snA', 'snN1', 'snN2'].forEach(id => document.getElementById(id).oninput = snellCalc);
-snellCalc();
 
 resolveStaticFiles();
 buildPdfBoxes();
